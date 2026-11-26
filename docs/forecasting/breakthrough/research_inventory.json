@@ -1,6 +1,6 @@
 {
  "schema": "TR_RESEARCH_INVENTORY_V2",
- "as_of": "2026-11-26 (principal quant-ML run)",
+ "as_of": "2026-11-26T21:50+05:30",
  "rows": [
   {
    "family": "Matured median vs zero",
@@ -253,6 +253,105 @@
    "result": "feed moved, not dead; XBRL parser + equivalence test",
    "status": "DATA REPAIR (store only; STACK_FWD_v1 unchanged by owner decision)",
    "reopen_condition": "owner decision on v1 consumption"
+  },
+  {
+   "family": "Fundamentals from as-filed XBRL (FUND_PIT_A1: value, quality, investment, payout)",
+   "receipt": "breakthrough/RESEARCH_RESET_20261126.md",
+   "target": "H20 v2 rank IC increment over STACK",
+   "sample": "387 origins 2019-05-27..2026-10-19 (JOINT 351)",
+   "result": "FUND_ALL -0.00004 [-0.0049,+0.0055]; JOINT_RANK -0.0050 [-0.0137,+0.0034]; families VALUE/QUALITY/INVESTMENT/PAYOUT all upper < 0.010",
+   "status": "FUTILE (EXPLORATORY_HISTORICAL; protocol d2289eac)",
+   "reopen_condition": "materially different fundamental information (e.g. analyst expectations) or a survivorship-free document set; not another factor reweighting"
+  },
+  {
+   "family": "Brokerage estimate documents (WP2)",
+   "receipt": "breakthrough/RESEARCH_RESET_20261126.md",
+   "target": "source check (no outcome)",
+   "sample": "2 public PDFs",
+   "result": "owner authorised personal use; DSIJ archive behind login (View All postback -> homepage), public listing stale (Aug 2026); Motilal public JSON 52 recent reports; no bucket enumeration or URL guessing",
+   "status": "BLOCKED_BY_SOURCE (no public point-in-time archive)",
+   "reopen_condition": "licensed PIT estimates, or Prowess if licensed for estimates"
+  },
+  {
+   "family": "Index inclusion/exclusion events (FLOW_EVENT_A1)",
+   "receipt": "breakthrough/RESEARCH_RESET_20261126.md",
+   "target": "signed abnormal H20 return at first pending origin; benchmark overlay",
+   "sample": "2,368 events; 305 first-pending issued rows; 29 announcement clusters",
+   "result": "placebo 80% MDE 3.4 pp vs 2.0 pp gate; no outcome test run",
+   "status": "STOP: UNDERPOWERED (feasibility)",
+   "reopen_condition": "verified pre-2018 releases (history from 2014) or pooled multi-market design"
+  },
+  {
+   "family": "Objective-aligned STACK refit (RANK_OBJ_A1: rank target, date-balanced)",
+   "receipt": "breakthrough/RESEARCH_RESET_20261126.md",
+   "target": "H20 v2 rank IC vs STACK",
+   "sample": "407 exposed origins",
+   "result": "RANK_STACK 0.0615 vs STACK 0.0518; gain +0.0097 [-0.0115,+0.0244], p 0.18, upper 0.022; top-20 -0.15 pp",
+   "status": "NOT_SUPPORTED, not futile (EXPLORATORY_HISTORICAL; protocol 046d854b)",
+   "reopen_condition": "owner decision on a prospective record (slow to resolve 0.010)"
+  },
+  {
+   "family": "Filing-basis selection (A1)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "acquisition clock census",
+   "sample": "see receipt",
+   "result": "1,362 issued rows (1.4%); 2019 8.0%",
+   "status": "CONFIRMED_DEFECT (material 2019 only)",
+   "reopen_condition": "owner: re-fetch 181 issuer-periods; corrected study only after QA"
+  },
+  {
+   "family": "FUND market-cap proxy (A2)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "cap vs exchange MCAP 2024-02+",
+   "sample": "see receipt",
+   "result": "8.0% rows >5% error (adjusted-price carry); rank agreement 0.996/0.985",
+   "status": "CONFIRMED_DEFECT; rank materiality not established",
+   "reopen_condition": "owner decision after full QA"
+  },
+  {
+   "family": "RANK_STACK attribution (A3)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "saved predictions, 407 origins",
+   "sample": "see receipt",
+   "result": "C-A +0.0102 [-0.0033,+0.0218]; B-A +0.0026; D-C -0.0005; top-20 C 0.75",
+   "status": "DESCRIPTIVE (no protocol)",
+   "reopen_condition": "none; 156-origin superiority contract not justified"
+  },
+  {
+   "family": "SEC management guidance (B)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "source feasibility",
+   "sample": "see receipt",
+   "result": "data.sec.gov 200; www.sec.gov/Archives 403 (contactless UA)",
+   "status": "BLOCKED_SOURCE",
+   "reopen_condition": "owner approves declared-contact UA"
+  },
+  {
+   "family": "Wipro guidance via exchange (B)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "source feasibility",
+   "sample": "see receipt",
+   "result": "12/12 releases; 8/11 comparable (73% < 80% gate); fixture +1.42% reproduced",
+   "status": "SOURCE_FEASIBLE, UNDERPOWERED (single issuer)",
+   "reopen_condition": "multi-issuer source"
+  },
+  {
+   "family": "IT exposure transmission (C)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "planning power",
+   "sample": "see receipt",
+   "result": "sector MDE 2.7 pp @31 clusters; within-IT IC MDE 0.12",
+   "status": "BLOCKED_SOURCE + UNDERPOWERED",
+   "reopen_condition": "shock source + many more independent events"
+  },
+  {
+   "family": "FADA retail vs wholesale (D)",
+   "receipt": "breakthrough/PRECISION_20261126.md",
+   "target": "source check",
+   "sample": "see receipt",
+   "result": "listing page shell only; no inventory",
+   "status": "PARKED",
+   "reopen_condition": "lawful inventory + matched wholesale"
   }
  ],
  "version_note": "v1 (19 families, cycle 1) is preserved as research_inventory_v1_cycle1_20261125.json; v2 adds SLB_A1 and the rating census (21 rows); 22nd row SLB_FEE_A1 added in the evening continuation"

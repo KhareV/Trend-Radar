@@ -427,6 +427,91 @@ Evidence: `private-data/research/confirm-repair-20261123/` (scripts, outputs, re
 | Risk (QLIKE) | Holm vs HAR | ridge 0.264 vs HAR 0.290 (receipt) | not Holm-significant in PIT250 | EXPLORATORY_HISTORICAL | owner: register a risk contract? |
 | Probability of gain | Brier skill > 0 | −0.005 (receipt) | — | no skill | none |
 
+**Checkpoint, 26 Nov 2026 16:50 IST (owner's narrow pre-Friday directive).**
+- **Pushed commit verified:** `git ls-remote kharev refs/heads/wip/state-20261126` = local HEAD `5f3e8ffa8620606e2aac41d1fc75b1eaff53f1a4`.
+- **Exposure register:** dated update appended to `holdout_exposure.json` under key `exposure_update_20261126`.
+  - The 12 earlier keys are unchanged. The prior version is kept as `holdout_exposure.v1-asof-20261119.json` (sha256 `4dd67621…`, also in git at `30e4281`); the new file is `609e39c1…`.
+  - It records the 407 v2 origins as EXPOSED (dates and hash listed) and 2026-10-26 as EXPOSED on 26 Nov.
+  - It records the 366 pre-2019 issuance origins as exposed as training labels, and states that no matured origin is unexposed.
+  - It was built from origin lists only. It is uncommitted and not pushed: a new public push needs owner authority.
+- **Disk:** 19 GiB free (26 GiB at 14:00 IST), with the TrendRadar footprint unchanged at 13 GB. The drop is outside this project, which was not touched.
+- **Not done (needs owner authority):** the encrypted off-disk backup of private state, which needs a destination and passphrase from the owner. It covers the research store including the 988 MB GDELT sample, the analyst snapshots, the `nse-pit-gg` raw files, all journals, authority and workspaces, and the secrets encrypted separately. The public source branch is NOT a private-state backup.
+- **Test count wording:** the 183 tests run on 26 Nov are a focused set (the new parser, STACK_FWD v1/v2, REV_FWD, claims inventory). This is not the earlier 284-test focused set and not a full regression.
+- **Next:** stop until the natural Friday run (Fri 27 Nov 18:30 IST). Then work through row 1, then the four manual steps in order, each emit followed by status, stopping on any unexplained refusal. Report count-only.
+
+**Checkpoint, 26 Nov 2026 20:25 IST (owner's research-reset blueprint; receipt `breakthrough/RESEARCH_RESET_20261126.md`).**
+- **Row 18, WP0 crosswalk. DONE.** A1 has no valuation, quality, investment or payout characteristic, and no study in the ledger has tested one. The blueprint's code reading is confirmed.
+- **Row 19, WP1 FUND_PIT_A1. DONE: FUTILE.**
+  - **Source:** the held as-filed exchange XBRL (15,020 documents), not a third-party panel.
+    - Cash-flow statements from Sep 2020; balance sheets from Sep 2022; profit and loss from 2018.
+    - Dissemination stamp leads to the first session.
+  - **QA:**
+    - shares vs exchange issue size: 95.8% within 2%;
+    - assets = equity + liabilities: 100%;
+    - independent check against the PhdSatyam extraction, on rows it marks clean: 91–97% within 1%. On a fixed 60-issuer-year sample: assets 97%, operating cash flow 96%.
+  - **Survivorship:** feature availability tracks later survival (69–98% vs 0–5%). The joint model is therefore linear on ranks with no missingness signal.
+  - **Review and freeze:** pre-freeze `tr-quant-auditor` review PASS_WITH_RESIDUALS, with three mandatory fixes applied. Protocol `d2289eac…`, one run.
+  - **Result**, on 387 origins against STACK:
+    - FUND_ALL −0.00004, upper 0.0048;
+    - JOINT_RANK −0.0050, upper 0.0023 (351 origins);
+    - VALUE, QUALITY, INVESTMENT and PAYOUT all have upper bounds below 0.010.
+  - **Controls:** pass, except the JOINT shuffled-label control at −0.0032 against the frozen 0.003 bound. Its CI covers 0, and the sign is the cost of fitting noise, not leakage. Availability-only +0.0023 (not qualified).
+  - **New code:** `tools/personal/fund_pit_a1.py` and `backend/tests/test_fund_pit_a1.py` (10 tests). Claims inventory and new tests: 87 pass.
+- **Row 20, WP2 brokerage estimates. BLOCKED (owner).**
+  - Two public PDFs were verified. The January INFY FY27E is 76.2 (the blueprint said 76.3). The PDF was created two days after its cover date.
+  - The 2 Apr "Morning India" table lists 360 companies with EPS FY1–3.
+  - A history needs bulk collection from DSIJ, whose terms are unchecked. Nothing more was fetched.
+- **Row 21, WP3 index membership. SOURCE FOUND.** `aditya-jha/nse-historical-membership` is CC0, reliable from 2018-04, with announcement and effective dates. The FLOW_EVENT pilot has not started.
+- **Row 22, CMIE Prowess (VIT Chennai). OWNER.** Access and export rights need checking with the library.
+- **Unchanged:** all five prospective contracts, the journals, the scheduler and the product. No push or commit: the new files and the exposure-register update are local.
+- **Disk:** 13–15 GiB free, fluctuating. The TrendRadar footprint is unchanged at 13 GB; the drop is outside the project.
+- **Next:** stop until the natural Friday run, as in the 16:50 checkpoint.
+
+**Checkpoint, 26 Nov 2026 20:45 IST (owner: "continue and complete this is completely for personal use").** The decision is recorded as authority for personal-use collection from public pages under ADR-FC-01 (c) conduct: honest UA, ≥ 3.5 s pacing, robots.txt respected, no login, CAPTCHA or subscriber bypass, nothing redistributed.
+- **Row 20, WP2. BLOCKED_BY_SOURCE.**
+  - DSIJ's archive sits behind its "View All" postback, which redirected to the homepage; the page offers login. The public listing is stale (newest Morning India 26 Aug 2026).
+  - Motilal's public JSON has 52 recent retail reports.
+  - The bucket was not enumerated and URLs were not guessed.
+  - No public point-in-time estimate history exists.
+- **Row 21, WP3 FLOW_EVENT_A1. STOP: UNDERPOWERED.**
+  - CC0 archive kept at `research/index-membership` (sha `ed33d182…`).
+  - 305 first-pending issued event rows, 29 announcement clusters. Placebo 80% MDE 3.4 pp against the 2.0 pp gate. No outcome test was run.
+- **Row 23, WP4 RANK_OBJ_A1. NOT_SUPPORTED, not futile.**
+  - Same A1 design and blocks (the machinery reproduces ALL_RIDGE exactly). Only the objective changes: within-origin rank target, date-balanced.
+  - Protocol `046d854b…`, one run.
+  - RANK_STACK IC 0.0615 vs STACK 0.0518. Gain +0.0097 [−0.0115, +0.0244], p 0.18, upper 0.022; 55% of origins and 6 of 8 years positive; top-20 −0.15 pp.
+  - **Owner decision open:** a prospective record. It would take years to resolve 0.010.
+- **New code and tests:**
+  - `tools/personal/flow_event_a1.py`, `tools/personal/rank_obj_a1.py`;
+  - `backend/tests/test_flow_event_rank_obj_a1.py` (3 tests).
+- **Unchanged:** contracts, journals, scheduler and product. Nothing committed or pushed.
+- **Next:** stop until the natural Friday run (Fri 27 Nov 18:30 IST).
+
+**Checkpoint, 26 Nov 2026 21:50 IST (owner's precision-first directive; receipt `breakthrough/PRECISION_20261126.md`).** No fit, no new outcome test, no registration.
+- **Row 24, A1 filing-basis selection. CONFIRMED_DEFECT, material in 2019 only.**
+  - 13,524 earlier-public standalone filings were never fetched.
+  - 1,362 issued rows (1.4%) were affected; 2019 8.0%, 2020 2.3%, ≤ 0.3% later.
+  - The `asof_select` fix is tested, not applied. The re-fetch queue is 181 issuer-periods (owner).
+- **Row 25, A2 market-cap proxy. CONFIRMED_DEFECT.**
+  - 8.0% of 30,320 rows have > 5% error.
+  - Cause: the adjusted-price carry, which picks up dividend re-basing, plus unit/identity mismatches.
+  - Valuation-rank agreement is 0.996 / 0.985, so materiality for the ranking result is not established.
+  - The `cap_at_origin` fix is tested.
+- **Row 26, A3 RANK_STACK attribution. Descriptive.**
+  - The gain is the training design: C − A +0.0102. Rank aggregation contributes nothing.
+  - No contract.
+- **Row 27, B SEC guidance. BLOCKED_SOURCE.** `www.sec.gov/Archives` returned 403 for a contactless User-Agent. An owner decision is needed on a declared-contact User-Agent.
+- **Row 28, B Wipro via the exchange. SOURCE_FEASIBLE but UNDERPOWERED.** 12 of 12 releases fetched; 8 of 11 pairs comparable (73%, below the 80% gate). The fixture reproduced at +1.42%.
+- **Row 29, C IT exposure. BLOCKED_SOURCE + UNDERPOWERED.** Planning MDE 2.7 pp sector-level; within-IT IC 0.12.
+- **Row 30, D FADA. PARKED.**
+- **Tests:** 13 new (`test_precision_checks_20261126.py`, `test_sec_guidance_rules.py`).
+- **Correction (closeout review).**
+  - The Wipro actual now comes from explicit "Quarter ended" labels; the ±25% proximity rule is removed. Results are unchanged at 8 of 11.
+  - Market-cap repair is incomplete until a dated share-count history covers issuance, buybacks, rights issues and mergers.
+  - The 181-issuer-period re-fetch waits until after Friday and more free disk.
+- **Unchanged:** contracts, journals, scheduler and product.
+- **Next:** stop until the natural Friday run.
+
 ## 26. Addendum, 24 Nov 2026 (owner implementation mandate: audit findings I01–I16)
 
 The full receipt is `docs/forecasting/final-plan/IMPLEMENTATION_RECEIPT_20261124.md`. It covers dispositions, the fixture map, the end-to-end proof, the final gates and the verdict.

@@ -1,0 +1,92 @@
+{
+ "schema": "TR_HOLDOUT_EXPOSURE_V1",
+ "as_of": "2026-11-19",
+ "status": "DEVELOPMENT_EXPOSED",
+ "summary": "No locked holdout was ever reserved: the whole history (about one year) is too short (preregistration.json: 'locked_test: IMPOSSIBLE'). Every session from 2025-10-16 to 2026-11-09 was therefore development data, and its outcomes were inspected. No confirmation period exists.",
+ "interval_exposed": {
+  "first_session": "2025-10-16",
+  "last_session": "2026-11-09",
+  "origins_with_outcomes_inspected": {
+   "H5": "2026-06-29..2026-10-26 (18 weekly origins)",
+   "H20": "2026-07-20..2026-10-05 (12 weekly origins)"
+  }
+ },
+ "chronology_utc": [
+  {
+   "t": "2026-11-10/11",
+   "event": "earlier price-family research on the same panel (docs/RESEARCH_LEDGER_20261111.md, 18 tests: momentum, sector-relative, low-vol, reversal, random); nothing was supported or rejected",
+   "exposure": "same panel, outcomes inspected"
+  },
+  {
+   "t": "2026-11-18T18:04:07Z",
+   "event": "hindcast pre-registration written and hashed (sha256 90f417ec...); no hindcast result existed",
+   "exposure": "none yet"
+  },
+  {
+   "t": "2026-11-18T~18:09Z",
+   "event": "first hindcast run; results read (MOM63 H20 HAC t 5.9)",
+   "exposure": "outcomes inspected"
+  },
+  {
+   "t": "2026-11-18 (after first results)",
+   "event": "independent quant and security reviews; repairs M1-M5 and amendments D3-D6 registered AFTER results were visible (Holm basis, simulation schedule, costs, family count)",
+   "exposure": "decisions about inference rules were made after seeing results; recorded as POST-RESULT in amendment D5"
+  },
+  {
+   "t": "2026-11-18T18:17:05Z",
+   "event": "repaired re-run (run hindcast-20261118T181705Z); superseded earlier run directories retained",
+   "exposure": "outcomes inspected again"
+  },
+  {
+   "t": "2026-11-19",
+   "event": "research-led model amendment registered; no new model was estimated, so no additional outcome was inspected",
+   "exposure": "none added"
+  }
+ ],
+ "decisions_influenced_by_outcomes": [
+  "multiple-testing p-value basis (HAC-only replaced by max(HAC, thinned))",
+  "simulation schedule, exit costs and EW labelling",
+  "family size accounting",
+  "what the Forecasts page shows (p-values withheld below 6 independent blocks)"
+ ],
+ "decisions_not_influenced": [
+  "feature set, model family and hyper-parameters (fixed in the pre-registration before any result)",
+  "the shortlist of pretrained candidates (chosen from literature and model cards, no NSE outcome was used)"
+ ],
+ "consequence": "Nothing in this period may be presented as blind confirmation. Valid confirmation needs sessions after 2026-11-09 that no analysis has seen (prospective, hash-chained shadow logging from a fresh scan) or a genuinely longer history with a locked later block. Until then: INSUFFICIENT_CONFIRMATION.",
+ "new_candidate_budget": "Any pretrained or neural candidate registered in model-registry.json must be pre-registered (origins, grid, budget) BEFORE it touches data after 2026-11-09, and is counted in the multiple-testing family.",
+ "long_history_update": {
+  "status": "LOCKED_BLOCK_CONSUMED_ONCE",
+  "owner_direction_utc": "2026-11-18 (evening)",
+  "new_data": "history-max store (499 securities + ^NSEI/^CRSLDX; 2007-09 onward calendar)",
+  "pre_registration": "docs/forecasting/preregistration-long.json (registered before any model statistic existed on the long history)",
+  "validation_period": "origins 2019-01..2022-11 (only period used for selection; its outcomes were read and settings chosen from it)",
+  "locked_block": {
+   "origins": "2023-01-02..2025-10-06 depending on horizon (labels end before 2025-10-16)",
+   "opened_once_at": "2026-11-18T~20:00Z (stage 'locked' after frozen-choices.json was written and hashed)",
+   "consequence": "CONSUMED: it may not be used again to choose or tune anything; any further look is post-hoc and counts in the family. Result: NOT_SUPPORTED by the pre-registered rule."
+  },
+  "exposed_recent_year": "2025-10-16..: DEVELOPMENT_EXPOSED (was already inspected in the one-year study); reported separately, not confirmation",
+  "post_locked_decisions": [
+   "none of the locked results changed any model, setting or rule; the verdict rule was applied mechanically (tools/personal/long_report.py)",
+   "the Forecasts page text and the decision to keep v1 as default were written after seeing the locked result"
+  ],
+  "confirmation_status": "INSUFFICIENT_CONFIRMATION: the only unseen evidence from now on is the prospective journal (shadow_run.py); strictly prospective records begin with the first origin whose entry close was still in the future when written",
+  "post_hoc_looks": {
+   "when": "2026-11-19 after the independent review",
+   "what": "feature ablation of the frozen Ridge, RankIC by 63-session block, null distributions (200 random seeds, 30 shuffled-label fits), equal-weight benchmark variants, 60 random top-20 portfolios (tools/personal/long_posthoc.py)",
+   "effect": "descriptive only; no model, setting or verdict changed; they lowered confidence (survivorship signature, benchmark artifact, weak controls)",
+   "counted": "as further exposure of the consumed locked block"
+  }
+ },
+ "extension_update": {
+  "as_of": "2026-11-19",
+  "note": "the extension study (preregistration-long-v3.json) was registered before any foundation-model, PIT-universe or long-walk-forward result existed; it re-uses the consumed locked block and the already-seen year as DEVELOPMENT data (no confirmation claimed)",
+  "looks": [
+   "part A: 6 variants x 5 models over 2012-2025-09 (includes the consumed locked block)",
+   "part B: 4 pretrained models x 103 origins (2019-2026-11), retrospective checkpoints",
+   "part C: combinations chosen on 2019-22; the combination run was executed TWICE (first run omitted TimesFM through a loader defect; amendment V3-D3)"
+  ],
+  "consequence": "no new confirmatory evidence exists; only the prospective journal can confirm"
+ }
+}
