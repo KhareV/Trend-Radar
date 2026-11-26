@@ -509,6 +509,10 @@ Evidence: `private-data/research/confirm-repair-20261123/` (scripts, outputs, re
   - The Wipro actual now comes from explicit "Quarter ended" labels; the ±25% proximity rule is removed. Results are unchanged at 8 of 11.
   - Market-cap repair is incomplete until a dated share-count history covers issuance, buybacks, rights issues and mergers.
   - The 181-issuer-period re-fetch waits until after Friday and more free disk.
+- **SEC follow-up, 22:20 IST.** The owner supplied a dedicated contact for the User-Agent; it is held in an environment variable only, never in the repository.
+  - The retry returned 200. Clock confirmed: Accepted 06:48:16 ET = 16:18:16 IST.
+  - Bounded sample: Accenture 11 of 11 comparable (passes the 80% gate); Cognizant 8 of 11 (73%); Infosys FY2019 regional mix confirmed.
+  - **B is now SOURCE_FEASIBLE. C stays UNDERPOWERED.** No protocol.
 - **Unchanged:** contracts, journals, scheduler and product.
 - **Next:** stop until the natural Friday run.
 

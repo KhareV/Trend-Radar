@@ -25,7 +25,7 @@ This continues the owner's precision-first directive. It is source feasibility a
 | A1 filing-basis selection | **CONFIRMED_DEFECT**; material in 2019 only | 1,362 issued rows (1.4%) affected; 2019 8.0%, 2020 2.3%, ≤ 0.3% later |
 | A2 market-cap proxy | **CONFIRMED_DEFECT**; effect on valuation ranks **MATERIALITY_NOT_ESTABLISHED** | 8.0% of rows > 5% error; rank agreement 0.996 (B/M), 0.985 (E/Y) |
 | A3 RANK_STACK attribution | Reproduced; descriptive attribution only | Gain sits in the training design (C − A +0.0102), not rank aggregation |
-| B SEC guidance (ACN, CTSH, INFY exhibits) | **BLOCKED_SOURCE** (403 at www.sec.gov/Archives) | data.sec.gov metadata reachable; owner decision needed on a declared-contact User-Agent |
+| B SEC guidance (ACN, CTSH, INFY exhibits) | **SOURCE_FEASIBLE** after a declared-contact retry (first attempt 403) | Accenture 11 of 11 comparable (passes gate); Cognizant 8 of 11 (73%) |
 | B Wipro guidance via the exchange | **SOURCE_FEASIBLE**, below the 80% coverage gate; single issuer, so **UNDERPOWERED** | 8 of 11 pairs comparable (73%); fixture +1.42% reproduced |
 | C exposure transmission | **BLOCKED_SOURCE** (shock exhibits) + **UNDERPOWERED** (planning) | MDE 2.7 pp sector-level at 31 clusters; within-IT IC MDE 0.12 |
 | D FADA retail vs wholesale | **PARKED** | No lawful inventory: the listing renders no list without scripts; no matched wholesale |
@@ -224,6 +224,42 @@ The results are unchanged: 8 of 11 comparable, with the same deviations. The pro
 - `press-release-list.php` returns 200 but only a 3.6 KB page shell with no document links. The list is loaded by script, and no data endpoint was sought (no hidden-endpoint search).
 - No lawful inventory and no matched domestic wholesale series exist, so **PARKED** per the directive.
 
+
+## B follow-up: declared-contact SEC access (26 Nov 2026, 22:05–22:20 IST)
+
+**Authority.** The owner supplied a dedicated contact address for SEC's fair-access User-Agent. It is passed only through the `SEC_UA_CONTACT` environment variable at run time, so it is not in any repository file or manifest.
+
+**Access.**
+- **One retry:** the same filing index that refused before (Accenture, 2020-03-19) returned **200**.
+- **Clock confirmed:** the index page states "Accepted 2020-03-19 06:48:16" ET = 16:18:16 IST, matching the submissions JSON's UTC field.
+- **Bounded sample** (pre-declared, serial, ≥ 3.6 s apart, 15 GiB disk floor enforced; the store is now 29 MB):
+  - Accenture: 12 results 8-Ks;
+  - Cognizant: 13 candidates, i.e. 12 scheduled releases plus the 9 Apr 2020 interim update that withdrew guidance;
+  - Infosys: the FY2019 20-F.
+- **No refusals.**
+
+**Extraction** (`tools/personal/sec_guidance_extract.py`). Periods come only from explicit labels:
+- **Accenture:** "expects revenues for the <n> quarter of fiscal <yyyy>". Actuals are taken unrounded from the income statement, in thousands, under its "Three Months Ended <date>" header, cross-checked against the headline quarter word.
+- **Cognizant:** the income-statement header and value in millions. When a guidance label omits the year, the year is the next such quarter after the release's own reported quarter.
+- **Metrics are kept apart:** USD ranges versus constant-currency growth ranges. Cognizant's footnoted "translating to … ($X–$Y billion)" range is kept as a second, distinct meaning.
+- **Tests:** `test_sec_guidance_rules.py` 12 of 12.
+
+| Source | Scheduled pairs | Comparable | Share | Notes |
+|---|---|---|---|---|
+| Accenture (USD) | 11 | **11** | **100%** | Deviations +0.33% to +5.95%. Fixtures reproduced with unrounded actuals: Nov 2019 +2.80% (fixture +2.81%, rounded), Feb 2020 +1.29% (+1.27%), May 2020 +0.38% (+0.46%) |
+| Cognizant | 11 | 8 | 73% | 5 constant-currency (pp, −1.2 to +2.6) and 3 USD (2021: +0.62% to +3.27%). 3 not stated: the 2020 quarters had full-year guidance only. Fixture Q2 2019: translated USD +0.27% (fixture +0.24%, rounded actual), CC +0.3 pp |
+| Wipro (exchange) | 11 | 8 | 73% | See above |
+
+**Gate.** Accenture passes the 80% proceed-to-expanded-census gate. Cognizant and Wipro do not, because of genuine absence and a change of metric, not extraction quality.
+
+**Infosys FY2019 20-F** (accepted 2019-06-19 12:38:08 ET = 22:08:08 IST) confirms the regional mix: 60.5% North America, 24.1% Europe, 12.9% rest of world, 2.5% India. It also gives financial services and insurance as 32.0% of revenue. These are annual marginals, not a joint table, and are not multiplied together.
+
+**Status change.**
+- **B:** SEC access is now **SOURCE_FEASIBLE** with a declared contact. One source, Accenture, passes the coverage gate.
+- **C:** stays **UNDERPOWERED** on the planning numbers. Detecting a sector-level shock needs a 2.7 pp 20-session effect at 31 Accenture releases, about 1.9 pp with Cognizant; detecting an exposure-weighted ordering within IT needs IC ≈ 0.12.
+
+So the sources now work, but the transmission mechanism still lacks enough independent events. **No candidate is READY_FOR_NEW_PROTOCOL.** A protocol would need a materially larger independent event base, such as several external sources with distinct release dates, before power is plausible.
+
 ## Unchanged and open
 
 **Preserved conclusions:**
@@ -234,7 +270,7 @@ The results are unchanged: 8 of 11 comparable, with the same deviations. The pro
 **Rank IC and point MAE.** The rank-copula bounds are conditional on their stated assumptions. They are not universal limits: two forecasts with the same ranks can have different point MAE.
 
 **Owner decisions:**
-1. A declared-contact User-Agent for SEC Archives, which needs the owner's approval to send their email.
+1. ~~A declared-contact User-Agent for SEC Archives~~: supplied and used, see the B follow-up.
 2. Re-fetching the 181 omitted standalone issuer-periods.
 3. Any corrected FUND study (A1/A2), only after full source QA.
 4. Commit and push.

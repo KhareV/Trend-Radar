@@ -30,7 +30,11 @@ import trhome  # noqa: E402
 R = trhome.research()
 OUT = R / "sec-guidance"
 RAW = OUT / "raw"
-UA = "TrendRadar-personal-research/1.0 (local, single-user)"
+import os
+import shutil
+# SEC's fair-access policy asks for a declared contact; it is read from the environment at run time and never stored in the repository
+UA = f"TrendRadar Personal Research {os.environ['SEC_UA_CONTACT']}" if os.environ.get("SEC_UA_CONTACT") else "TrendRadar-personal-research/1.0 (local, single-user)"
+DISK_FLOOR = 15 * 1024 ** 3
 DELAY, CAP_BYTES = 3.6, 100 * 1024 * 1024
 ISSUERS = {"ACN": ("0001467373", "8-K"), "CTSH": ("0001058290", "8-K"), "WIT": ("0001123799", "6-K"), "INFY": ("0001067491", "20-F")}
 WINDOW = ("2019-01-01", "2021-12-31")
@@ -58,6 +62,8 @@ def get(url: str) -> bytes | None:
     used = sum(json.loads(x).get("bytes", 0) for x in man.read_text().splitlines()) if man.exists() else 0
     if used > CAP_BYTES:
         raise Refused(f"byte cap reached ({used})")
+    if shutil.disk_usage("/").free < DISK_FLOOR:
+        raise Refused("free disk below the 15 GiB floor")
     wait = DELAY - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
@@ -116,6 +122,8 @@ def stage_fetch():
     plan = {}
     try:
         for tk, (cik, form) in ISSUERS.items():
+            if tk == "WIT":
+                continue                                            # Wipro's releases come from the exchange route (stage wit_nse)
             fl = filings(cik)
             if tk in ("ACN", "CTSH"):
                 cand = [f for f in fl if f["form"] == "8-K" and "2.02" in (f.get("items") or "")]

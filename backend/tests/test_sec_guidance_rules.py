@@ -71,3 +71,34 @@ def test_period_comes_from_explicit_labels_not_number_size(tmp_path, monkeypatch
     big = Q4.replace("$2,075.5 million", "$3,500.0 million")                         # an unusually large quarter is still taken (no proximity rule)
     assert W.quarter_actuals(big) == {"2019-03-31": {3500.0}}
     assert W.outlook("no outlook here") == (None, None)
+
+
+def _x(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("TRENDRADAR_HOME", raising=False)
+    sys.path.insert(0, str(ROOT / "tools/personal"))
+    for m in ("trhome", "sec_guidance_extract"):
+        sys.modules.pop(m, None)
+    return importlib.import_module("sec_guidance_extract")
+
+
+def test_accenture_fiscal_calendar_and_precise_income_statement_revenue(tmp_path, monkeypatch):
+    X = _x(tmp_path, monkeypatch)
+    assert X.acn_period(1, 2020) == "2019-11-30" and X.acn_period(2, 2020) == "2020-02-29" and X.acn_period(2, 2021) == "2021-02-28"
+    t = ("Accenture Reports Strong Second-Quarter Fiscal 2020 Results ... Third Quarter Fiscal 2020 Accenture expects revenues for the third quarter of "
+         "fiscal 2020 to be in the range of $10.75 billion to $11.15 billion ... Three Months Ended February 29, 2020 % of Revenues February 28, 2019 "
+         "REVENUES: Revenues $ 11,141,505 100.0 %")
+    r = X.acn(t)
+    assert r["guidance_target"] == "2020-05-31" and r["guidance"] == (10.75, 11.15)
+    assert r["actual_period"] == "2020-02-29" and abs(r["actual"] - 11.141505) < 1e-9 and r["actual_label_check"] == "HEADLINE_QUARTER_MATCH"
+
+
+def test_cognizant_quarter_year_from_position_and_both_guidance_meanings(tmp_path, monkeypatch):
+    X = _x(tmp_path, monkeypatch)
+    t = ("Three Months Ended March 31, 2019 2018 Revenues $ 4,110 $ 3,912 ... First quarter 2019 revenue of $4.11 billion , up 5.1% ( 6.8% in constant currency) "
+         "... Second quarter 2019 year-over-year revenue growth in the range of 3.9-4.9% in constant currency ... translating to growth of 2.6-3.6% ($4.11-$4.15 billion)")
+    r = X.ctsh(t)
+    assert r["actual_period"] == "2019-03-31" and r["actual"] == 4.11 and r["actual_cc_growth"] == 6.8
+    assert r["metric"] == "CC_growth_pct" and r["guidance_target"] == "2019-06-30" and r["guidance_usd_translated"] == (4.11, 4.15)
+    t2 = "Three Months Ended December 31, 2020 2019 Revenues $ 4,189 ... First quarter revenue expected to be $4.34-$4.38 billion, or growth of 2.8-3.8%"
+    assert X.ctsh(t2)["guidance_target"] == "2021-03-31"                # no year in the label: the next first quarter after the reported quarter

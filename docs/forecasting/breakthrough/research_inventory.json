@@ -1,6 +1,6 @@
 {
  "schema": "TR_RESEARCH_INVENTORY_V2",
- "as_of": "2026-11-26T21:50+05:30",
+ "as_of": "2026-11-26T22:25+05:30",
  "rows": [
   {
    "family": "Matured median vs zero",
@@ -322,9 +322,9 @@
    "receipt": "breakthrough/PRECISION_20261126.md",
    "target": "source feasibility",
    "sample": "see receipt",
-   "result": "data.sec.gov 200; www.sec.gov/Archives 403 (contactless UA)",
-   "status": "BLOCKED_SOURCE",
-   "reopen_condition": "owner approves declared-contact UA"
+   "result": "declared-contact retry 200; ACN 11/11 comparable (100%); CTSH 8/11 (73%, CC vs USD metrics, 2020 FY-only); INFY 20-F FY19 mix confirmed",
+   "status": "SOURCE_FEASIBLE (ACN passes 80% gate)",
+   "reopen_condition": "larger independent event base for a transmission test"
   },
   {
    "family": "Wipro guidance via exchange (B)",
