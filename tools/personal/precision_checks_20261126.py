@@ -342,9 +342,50 @@ def stage_a3():
     print(json.dumps(res, indent=1, default=float))
 
 
+def stage_a3b():
+    """EXECUTABLE top-20 (owner review, 26 Nov): picks are made on the ISSUED cross-section from predictions only, BEFORE any label is
+    known; unresolved picks are counted and bounded (each unresolved pick at the origin's lowest and highest resolved return) instead of being
+    silently replaced. The earlier a3 top-20 selected among label-resolved rows only."""
+    from app.forecast import inference as INF
+    import liquid250_benchmark_20261125 as L
+    meta = pd.read_csv(R / "agg-all-signals-a1" / "rows.csv.gz", usecols=["origin", "a", "i"])
+    A = pd.read_csv(R / "agg-all-signals-a1" / "predictions.csv.gz")
+    Rr = pd.read_csv(R / "rank-obj-a1" / "predictions.csv.gz")
+    x = meta.assign(ALL_RIDGE=A.ALL_RIDGE, ALL_GBT=A.ALL_GBT, RANK_RIDGE=Rr.RANK_RIDGE, RANK_GBT=Rr.RANK_GBT)
+    lab = pd.read_csv(R / "benchmark-verify-20261125" / "labels-v2.csv.gz", usecols=["origin", "a", "v2"])
+    x = x[x.origin.isin(set(L.exposed()))].merge(lab, on=["origin", "a"], how="left", validate="one_to_one")
+    g = x.groupby("origin")
+    rk = lambda s: (s.rank(method="average") - 0.5) / s.count() - 0.5  # noqa: E731
+    x["A"] = 0.5 * (x.ALL_RIDGE + x.ALL_GBT)
+    x["B"] = 0.5 * (g.ALL_RIDGE.transform(rk) + g.ALL_GBT.transform(rk))
+    x["C"] = 0.5 * (x.RANK_RIDGE + x.RANK_GBT)
+    x["D"] = 0.5 * (g.RANK_RIDGE.transform(rk) + g.RANK_GBT.transform(rk))
+    x["y"] = np.expm1(x.v2) * 100
+    res = {"rule": "top-20 by prediction on all issued rows (label unknown at selection); excess = mean pick return - mean resolved return of the origin"}
+    for k in "ABCD":
+        rows = []
+        for o, h in x.groupby("origin"):
+            pick = h.nlargest(20, k)
+            base = h.y.mean()
+            un = int(pick.y.isna().sum())
+            lo = pick.y.fillna(h.y.min()).mean() - base
+            hi = pick.y.fillna(h.y.max()).mean() - base
+            rows.append((o, pick.y.mean() - base, lo, hi, un))
+        d = pd.DataFrame(rows, columns=["origin", "resolved", "low", "high", "unresolved"])
+
+        def st(s):
+            a = s.dropna().to_numpy()
+            l_, h_ = INF.block_ci_mean(a, 0.95, 26, 4000, seed=0)
+            return {"mean": float(a.mean()), "ci95": [float(l_), float(h_)]}
+        res[k] = {"resolved_picks_only": st(d.resolved), "unresolved_at_origin_min": st(d.low), "unresolved_at_origin_max": st(d.high),
+                  "unresolved_picks_total": int(d.unresolved.sum()), "origins_with_unresolved_pick": int((d.unresolved > 0).sum())}
+    (OUT / "a3b_top20_executable.json").write_text(json.dumps(res, indent=1, default=float))
+    print(json.dumps(res, indent=1, default=float))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("a1", "a2", "a3"))
+    ap.add_argument("stage", choices=("a1", "a2", "a3", "a3b"))
     globals()["stage_" + ap.parse_args().stage]()
 
 

@@ -107,11 +107,19 @@ def main():
             rel.append({"filed": f["filingDate"], "accepted_et": f["accepted_et"], "exhibit": ex["name"], **fn(text(ex["sha256"]))})
         # pairs: guidance target period == the first LATER release's actual period, same metric
         pairs = []
-        sched = [r for r in rel if r.get("actual_period") and not r.get("interim_update")]                 # scheduled results releases (carry an actual)
+        # denominator enumerated from the FILING LIST, independent of extraction: every results filing of the fixed sample that is not an
+        # interim update is a scheduled release; one whose period does not parse stays in the denominator as UNPARSED
+        sched = [r for r in rel if not r.get("interim_update")]
+        interim = [r for r in rel if r.get("interim_update")]
         for k, g in enumerate(sched[:-1]):
             tgt = g.get("guidance_target")
             later = [r for r in sched[k + 1:] if r.get("actual_period") == tgt] if tgt else []
             a = later[0] if later else sched[k + 1]
+            if g.get("actual_period") is None or a.get("actual_period") is None:
+                pairs.append({"guidance_filed": g["filed"], "target": tgt, "actual_filed": a["filed"], "status": "UNPARSED", "deviation": None,
+                              "metric": g.get("metric"), "guidance": g.get("guidance"), "actual": None, "usd_translated_guidance": None, "usd_translated_deviation": None,
+                              "interim_vintages_between": [r["filed"] for r in interim if g["filed"] < r["filed"] < a["filed"]]})
+                continue
             if not tgt:
                 st, dev = ("WITHHELD" if any(r.get("withdrawn") for r in rel if g["filed"] <= r["filed"] <= a["filed"]) else "NOT_STATED"), None
             elif not later:
@@ -126,11 +134,12 @@ def main():
             sec = None
             if g.get("guidance_usd_translated") and later and a.get("actual") is not None:
                 sec = round(100 * (a["actual"] / (sum(g["guidance_usd_translated"]) / 2) - 1), 2)
-            pairs.append({"usd_translated_guidance": g.get("guidance_usd_translated"), "usd_translated_deviation": sec, "guidance_filed": g["filed"], "target": tgt, "actual_filed": a["filed"], "metric": g.get("metric"), "guidance": g.get("guidance"),
+            pairs.append({"interim_vintages_between": [r["filed"] for r in interim if g["filed"] < r["filed"] < a["filed"]],
+                          "usd_translated_guidance": g.get("guidance_usd_translated"), "usd_translated_deviation": sec, "guidance_filed": g["filed"], "target": tgt, "actual_filed": a["filed"], "metric": g.get("metric"), "guidance": g.get("guidance"),
                           "actual": a.get("actual") if g.get("metric") == "USD_bn" else a.get("actual_cc_growth"), "status": st,
                           "deviation": round(dev, 2) if dev is not None else None})
         res[tk] = {"releases": rel, "pairs": pairs,
-                   "summary": {"releases": len(rel), "scheduled": len(sched), "pairs": len(pairs), "by_status": {s: sum(p["status"] == s for p in pairs) for s in sorted({p["status"] for p in pairs})}}}
+                   "summary": {"releases": len(rel), "scheduled": len(sched), "interim": len(interim), "pairs": len(pairs), "by_status": {s: sum(p["status"] == s for p in pairs) for s in sorted({p["status"] for p in pairs})}}}
     (R / "sec_extract.json").write_text(json.dumps(res, indent=1, default=str))
     for tk, v in res.items():
         print(tk, v["summary"])

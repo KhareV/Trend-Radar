@@ -1,6 +1,6 @@
 {
  "schema": "TR_RESEARCH_INVENTORY_V2",
- "as_of": "2026-11-26T22:25+05:30",
+ "as_of": "2026-11-26T22:55+05:30",
  "rows": [
   {
    "family": "Matured median vs zero",
@@ -352,6 +352,33 @@
    "result": "listing page shell only; no inventory",
    "status": "PARKED",
    "reopen_condition": "lawful inventory + matched wholesale"
+  },
+  {
+   "family": "Trade-count / average-trade-size (TRADE_STRUCTURE_A1)",
+   "receipt": "breakthrough/TRADE_STRUCTURE_20261126.md",
+   "target": "H20 v2 rank IC vs STACK (and vs C)",
+   "sample": "407 exposed origins",
+   "result": "gates 1/2/4 pass (ats_chg21 R2 0.52 on A1); protocol 5bfea7b5 frozen",
+   "status": "READY, NOT RUN (not before 2026-11-30 06:30 IST)",
+   "reopen_condition": "scheduled run"
+  },
+  {
+   "family": "Overnight / intraday decomposition",
+   "receipt": "breakthrough/TRADE_STRUCTURE_20261126.md",
+   "target": "novelty gate",
+   "sample": "407 exposed origins",
+   "result": "contrast R2 0.602 > 0.6 (id21 ~ mom21 0.86); on21 distinct (0.41) but not gated",
+   "status": "STOP at Gate 4",
+   "reopen_condition": "a separately pre-declared overnight-only hypothesis"
+  },
+  {
+   "family": "Executable top-20 (A3 fix)",
+   "receipt": "breakthrough/TRADE_STRUCTURE_20261126.md",
+   "target": "selection before labels",
+   "sample": "407 origins",
+   "result": "A 0.689, C 0.749 [0.740,0.770]; 1-3 unresolved picks",
+   "status": "FIX APPLIED (immaterial)",
+   "reopen_condition": "none"
   }
  ],
  "version_note": "v1 (19 families, cycle 1) is preserved as research_inventory_v1_cycle1_20261125.json; v2 adds SLB_A1 and the rating census (21 rows); 22nd row SLB_FEE_A1 added in the evening continuation"

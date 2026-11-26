@@ -513,6 +513,21 @@ Evidence: `private-data/research/confirm-repair-20261123/` (scripts, outputs, re
   - The retry returned 200. Clock confirmed: Accepted 06:48:16 ET = 16:18:16 IST.
   - Bounded sample: Accenture 11 of 11 comparable (passes the 80% gate); Cognizant 8 of 11 (73%); Infosys FY2019 regional mix confirmed.
   - **B is now SOURCE_FEASIBLE. C stays UNDERPOWERED.** No protocol.
+
+**Checkpoint, 26 Nov 2026 22:55 IST (owner's research-frontier directive; receipt `breakthrough/TRADE_STRUCTURE_20261126.md`).**
+- **Fixes:**
+  - Executable top-20: immaterial. A 0.689, C 0.749 [0.740, 0.770].
+  - SEC: the denominator now comes from the filing list, and the interim vintage is recorded. Counts are unchanged.
+- **Row 31, TRADE_STRUCTURE_A1. Gates 1, 2 and 4 pass for the trade family.**
+  - The trade-count field is present from 2011.
+  - 2.42M sessions matched on symbol + exact close, 0 ambiguous.
+  - `ats_chg21`: R² 0.52 on the 53 A1 features.
+  - **The overnight/intraday contrast STOPS at Gate 4 (R² 0.602).**
+- **Gate 5 frozen, not run:** protocol `5bfea7b5…`. `run` refuses before Mon 30 Nov 06:30 IST.
+  - An accidental start at 22:45 was stopped during fitting. No prediction or result was written, no outcome was read, and the first freeze is superseded and kept.
+- **Next:**
+  1. The Friday run.
+  2. Then, Monday after 06:30 IST: `backend/.venv312/bin/python tools/personal/trade_structure_a1.py run`, about 20 minutes, if backup capacity is in place.
 - **Unchanged:** contracts, journals, scheduler and product.
 - **Next:** stop until the natural Friday run.
 
