@@ -389,6 +389,28 @@ Evidence: `private-data/research/confirm-repair-20261123/` (scripts, outputs, re
   - Result: k = 6, made up of 1 confirmed change (SOLARINDS FY20: "5% to 10%" became "down 7% to 8%", u = 2) and 5 unavailable documents. U = **0.0647 pp** ≤ 0.10, so **STOP** the broad numerical-guidance candidate for the deployable policy on this frame. Counting ITI (FY21 MoU turnover target, first issue) gives 0.0714 pp, the same decision.
   - Readers' κ = 0.66; the first-reader screen missed ITI ("Crs"). Live journals are unchanged and the pilot's 0.494 pp is preserved. Memo section "Follow-up study".
 
+**Checkpoint, 26 Nov 2026 (principal quant-ML prompt; Phases 0-1).** Read-only except this entry, `breakthrough/CONSOLIDATION_20261126.md` and one local commit the owner asked for.
+- **Tree:** 385 porcelain entries = 45 modified + 340 untracked paths = 2,381 files (the docs' ~380 / 1,537 / 2,357 are entries / the P21 digest scope / the 25 Nov 21:02 checkpoint list). On the owner's instruction everything except the 10 `backend/tmp*` test folders was committed locally as `30e4281` on new branch `wip/state-20261126` (neutral author; no secrets: the stored key appears nowhere, only fake fixtures). **Push REFUSED** by GitHub: `Permission to abeer555/Trend-Radar.git denied to KhareV`; nothing pushed. `main` is still `3978dbb`.
+- **Remote visibility:** unauthenticated GitHub API on `abeer555/Trend-Radar` returns HTTP 200, i.e. the repository is **public**; its 503 tracked `frontend/public/data` files (49 MB, NSE-derived) are publicly readable (R-PU-01 / R-P21-20 now checked, not changed).
+- **Protection:** 26 GiB free (95% used); no running job; launchd `com.trendradar.weekly-refresh` loaded, never fired, plist sha `c1ba374d…` = checkpoint copy. Newest checkpoint `backups/source-checkpoints/20261125T2102` verifies (CHECKPOINT.sha256 OK) but lacks the 24 files of 26 Nov (REV_FWD_v1 and STACK_FWD_v2 registrations, tools, tests). **No off-disk copy exists** (only `Macintosh HD` mounted): code changes wait for an owner destination.
+- **Sealed journals:** 55 files under `shadow`, `stack-fwd`, `stack-fwd-v2`, `rev-fwd`, `range-iv-shadow` hashed without parsing (listing sha `ff5ab2d5…`, scratch `p0/sealed_before.sha256`), for a before/after check.
+- **Reproduced:** matured median MAE **8.236246** pp (407 origins, 95,893 rows; |diff| 5e-12) and STACK IC **0.0517994**, CI95 [0.027473, 0.081766], conservative p 0.00303 (block 26, 3,000 boot, seed 0), from `agg-all-signals-a1/rows.csv.gz` `7d75687c…`, `predictions.csv.gz` `70dd78c4…`, `results.json` `3b56f599…`; script `scratchpad/p0/repro_anchor.py` `266258f5…` (independent median; uses `L.exposed()` for the origin list only).
+- **Docs vs tree:** `holdout_exposure.json` (as_of 19 Nov) does not record the 407 v2 exposed origins or the 2026-10-26 fresh-origin check; the four "untested free leads" were already screened in `LEADS_FEASIBILITY_20261125.md` (so Phase 2 E is answered, not rerun).
+- **Phase 1:** classification, cross-track duplication map (tracks share no imports; canonical = Track F modules for real data), do-not-rerun and redundant-artifact lists in `breakthrough/CONSOLIDATION_20261126.md`. The Track F and V2 Holm implementations agree on 2,000 random families. Proposals only.
+- **Next:** Phase 2 outcome-blind screens A-I (scratchpad scripts only until an off-disk copy exists).
+
+**Checkpoint, 26 Nov 2026 ~15:00 IST (Phase 2 screens; record `breakthrough/SCREENS_20261126.md`).** No candidate related to an outcome; labels read only with placebo/synthetic signals.
+| # | item | state | next action / trigger | completion test | evidence |
+|---|---|---|---|---|---|
+| 10 | H monetise ranking (broad tilt / hedged) | STOP: STACK replaces 61% of its top quintile per 20 sessions vs momentum 25%; expected net paired gain vs v1 +0.06 pp (negative at 1.5x turnover / 2x spread) vs placebo MDE 0.63 pp | reopen if STACK_FWD confirms IC >= 0.05 AND a turnover-controlled variant is registered | n/a | SCREENS_20261126.md |
+| 11 | G momentum regime | STOP: 4 stress episodes 2019-26 (9 since 2012) | none (~0.6 episodes/yr) | n/a | same |
+| 12 | C concentrated information | STOP: results-window rows need IC 0.37 within, top-vol 0.31; only a hindsight oracle lowers the bar | an ex-ante identifier of large-move rows | n/a | same |
+| 13 | A horizons 1-5 | STOP: breakeven gross IC at H5 0.054-0.093 (reversal), 0.027-0.045 (mom21) | owner registers an accuracy-only H5 target | n/a | same |
+| 14 | D correlation peer groups | GO (independent: 0.40 vs static-sector peer mom, 43% overlap; MDE ≈ 0.005-0.008 < 0.010) | **blocked on the off-disk copy** (new study code); one run mirroring ATTN_A1 (fixed-weight overlay on the OPT comparator) | frozen protocol, one run, auditor review | same |
+| 15 | F insider feed | GO as a DATA REPAIR: feed moved to `/api/corporates-pit-gg` (226 filings 17-25 Nov; XBRL with the old fields; no pre-May history; old records carry `xbrl` links for an equivalence test) | **owner decision** whether live STACK_FWD_v1 consumes it; code blocked on the off-disk copy | parser reproduces old JSON fields exactly on pre-May XBRL | same |
+| 16 | B prospective intraday capture | PARKED: needs a market-hours collector (owner authority) | owner authority | n/a | same |
+| 17 | I analyst estimates | memo: question whether an institutional entitlement exists | owner | n/a | same |
+
 ## 26. Addendum, 24 Nov 2026 (owner implementation mandate: audit findings I01–I16)
 
 The full receipt is `docs/forecasting/final-plan/IMPLEMENTATION_RECEIPT_20261124.md`. It covers dispositions, the fixture map, the end-to-end proof, the final gates and the verdict.
