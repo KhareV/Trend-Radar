@@ -1,0 +1,150 @@
+{
+ "schema": "P20_FINAL_LEDGER_V1",
+ "recorded_at_utc": "2026-11-08T13:20:00Z",
+ "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+ "dirty_tree_entries": 267,
+ "status": "IMPLEMENTED_INDEPENDENTLY_VERIFIED_AWAITING_OWNER_ACCEPTANCE",
+ "scope": "TECHNICAL_SYNTHETIC_FIXTURE_LOCAL_ONLY",
+ "hosted_ci": "NOT_RUN",
+ "final_source": {
+  "aggregate_sha256": "f4229157cd2b630a72b88ef09ee14dc1169479e393852b880f49cd92628656c4",
+  "files": 319,
+  "evidence": "final-checks-r11/final-source-hashes.json"
+ },
+ "final_gates": [
+  {
+   "gate": "backend full inventory",
+   "command": "backend/.venv312/bin/python tools/verify_backend_suite.py --output docs/phase-reports/P20-evidence/backend-final-r11 --workers 4",
+   "cwd": "repo root",
+   "mode": "4 isolated groups, disposable DBs, loopback-only, AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+   "tests": 2433,
+   "passed": 2433,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0,
+   "exit": 0,
+   "source_unchanged": true,
+   "evidence": "backend-final-r11/"
+  },
+  {
+   "gate": "frontend matrix",
+   "command": "backend/.venv312/bin/python tools/verify_frontend_gates.py --output docs/phase-reports/P20-evidence/frontend-final-r11",
+   "cwd": "repo root",
+   "gates": 30,
+   "all_exit_zero": true,
+   "source_unchanged": true,
+   "unit_passed": 219,
+   "browser_passed": 454,
+   "browser_skipped_expected_private_snapshot": 2,
+   "browser_failed": 0,
+   "lint": "PASS",
+   "typescript": "PASS",
+   "build_default": "PASS",
+   "build_all_14_flags": "PASS",
+   "evidence": "frontend-final-r11/, final-checks-r11/frontend-counts.json"
+  },
+  {
+   "gate": "acceptance matrix",
+   "scenarios": 31,
+   "resolved_pass_on_final_source": 31,
+   "evidence": "final-checks-r11/acceptance-matrix-resolved.json"
+  },
+  {
+   "gate": "recovery / job-crash / canonical-chain drills",
+   "exit": 0,
+   "evidence": "final-checks-r11/*.json"
+  },
+  {
+   "gate": "CI policy",
+   "result": "PASS P20_CI_V1; hosted CI NOT_RUN",
+   "evidence": "final-checks-r11/ci-policy.log"
+  },
+  {
+   "gate": "OpenAPI",
+   "result": "3.1.0, 92 paths",
+   "evidence": "final-checks-r11/openapi.log"
+  },
+  {
+   "gate": "performance budget (provisional lab regression budget)",
+   "result": "PASS",
+   "evidence": "final-checks-r11/perf-budget.json"
+  },
+  {
+   "gate": "dependencies",
+   "pip_check": "PASS",
+   "pip_audit": "0 vulnerabilities",
+   "npm_production": "0",
+   "npm_full_diagnostic": "8 moderate development-tool findings (not clean)",
+   "evidence": "final-checks-r11/dependencies/"
+  },
+  {
+   "gate": "git diff --check",
+   "exit": 0
+  }
+ ],
+ "attempt_history": [
+  {
+   "run": "backend-final-r6 / frontend-final-r6",
+   "date": "2026-11-06",
+   "result": "PASS 2372 / 30 gates",
+   "disposition": "SUPERSEDED: valid for the Codex tree; the red-team review then found defects requiring source repair"
+  },
+  {
+   "run": "Opus red-team review",
+   "date": "2026-11-08",
+   "result": "FAIL (scoped): F-01 HIGH, F-02/F-03 MEDIUM, F-04/F-05/F-06 LOW",
+   "disposition": "all repaired with regressions (backend/tests/test_ops_redteam_repairs_p20.py)"
+  },
+  {
+   "run": "backend-final-r7-aborted* (x3)",
+   "result": "ABORTED by the coordinator",
+   "disposition": "source repairs were required mid-run (delta-review N-1, R-2c/R-2d, CLI defaults); partial logs retained, never counted"
+  },
+  {
+   "run": "backend r7 group 3 (aborted3)",
+   "result": "FAIL 1: test_actual_cli_backup_health_and_inactive_restore",
+   "cause": "new optional CLI flags read as required attributes",
+   "disposition": "product repair: getattr defaults + CLI regression"
+  },
+  {
+   "run": "backend-final-r7 / frontend-final-r7",
+   "result": "backend PASS 2425; frontend FAIL browser-v2-assistant (p19-states validation focus assertions)",
+   "cause": "test sampled document.activeElement once while the product moves focus in setTimeout(0): 20/20 fail in isolation, 30/30 pass after expect.poll; product focus behaviour correct",
+   "disposition": "test race repaired (6 assertions); not environmental"
+  },
+  {
+   "run": "frontend-final-r8",
+   "result": "PASS 30 gates",
+   "disposition": "SUPERSEDED by delta repairs R-3a/R-3b"
+  },
+  {
+   "run": "backend-final-r10 / frontend-final-r10",
+   "result": "backend PASS 2433; frontend FAIL browser-v2-monitor-live (digest 'Verified facts' missing)",
+   "cause": "wall-clock time bomb: live world facts dated 2026-11-01 12:00-12:30Z; Calendar.tsx default window is browser Date.now()-7d and expired at 2026-11-08 12:00Z; pinning the browser clock is impossible because the world is built at real time",
+   "disposition": "test repaired by modelling a returning user (persisted last_visit 2026-10-31); product behaviour correct"
+  },
+  {
+   "run": "backend-final-r11 / frontend-final-r11",
+   "result": "PASS 2433 / PASS 30 gates (run 12:19-13:04Z, spanning the 12:30Z threshold)",
+   "disposition": "FINAL"
+  }
+ ],
+ "independent_reviews": [
+  {
+   "reviewer": "Opus 5.5 (tr-security-auditor, one authorized review)",
+   "verdict": "FAIL scoped -> findings repaired",
+   "report": "reviews/redteam-20261108/opus-p20-redteam-report.md"
+  },
+  {
+   "reviewer": "Sonnet high effort delta review, 4 rounds",
+   "verdict": "PASS_WITH_RESIDUALS (F-01 F-04 F-05 F-06 verified fixed; F-02 F-03 fixed with documented residuals)",
+   "reports": "reviews/redteam-20261108/delta-review-*.md"
+  },
+  {
+   "reviewer": "Codex-side reviewers (gpt-6-sol / gpt-6.1-sol, earlier)",
+   "verdict": "scoped PASS (security, frontend boundary, UX, recovery); one native integrity review INCOMPLETE (usage limit) is NOT a PASS",
+   "reports": "reviews/*.json"
+  }
+ ],
+ "limitations_of_last_edits": "The final test-only repairs (assistant focus polling, monitor-live returning-user model) and the R-3a/R-3b invariant were verified by executed tests and the full final inventory; the R-3a/R-3b fix received the round-4 reviewer check, the two test repairs were not independently reviewed."
+}

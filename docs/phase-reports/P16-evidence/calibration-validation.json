@@ -1,0 +1,1023 @@
+{
+  "schema": "P16_CALIBRATION_V1",
+  "seed": 2026110302,
+  "worlds_per_cell": 1000,
+  "preregistered_size_tolerance": 0.07,
+  "preregistered_coverage_tolerance": 0.93,
+  "familywise_mc_alpha": 0.01,
+  "cell_binomial_cutoff": 0.00011111111111111112,
+  "estimator_cells": [
+    {
+      "n": 256,
+      "process": "normal",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 44,
+      "size": 0.044,
+      "size_wilson95": [
+        0.03293821458841875,
+        0.05855178915040732
+      ],
+      "covered": 953,
+      "coverage": 0.953,
+      "coverage_wilson95": [
+        0.938060061918472,
+        0.9644728948936152
+      ],
+      "power_shift_035": 0.965,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.4090124453052445,
+      "estimator_bias": 0.001304328852713354,
+      "size_tolerance_violation_p": 0.9997639912661296,
+      "coverage_tolerance_violation_p": 0.9989324920148335
+    },
+    {
+      "n": 256,
+      "process": "t3",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 52,
+      "size": 0.052,
+      "size_wilson95": [
+        0.039873036283777696,
+        0.0675557393192795
+      ],
+      "covered": 947,
+      "coverage": 0.947,
+      "coverage_wilson95": [
+        0.9313253831625087,
+        0.9592534947514052
+      ],
+      "power_shift_035": 0.967,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.391429102813869,
+      "estimator_bias": -0.001001235967903666,
+      "size_tolerance_violation_p": 0.9913389752137405,
+      "coverage_tolerance_violation_p": 0.9875869831734324
+    },
+    {
+      "n": 256,
+      "process": "t5",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 49,
+      "size": 0.049,
+      "size_wilson95": [
+        0.037261034647360886,
+        0.06419070150660965
+      ],
+      "covered": 952,
+      "coverage": 0.952,
+      "coverage_wilson95": [
+        0.9369339113498665,
+        0.9636066989791918
+      ],
+      "power_shift_035": 0.971,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.3968699852989666,
+      "estimator_bias": -0.0014854866800454954,
+      "size_tolerance_violation_p": 0.9973792714060778,
+      "coverage_tolerance_violation_p": 0.9983098088718173
+    },
+    {
+      "n": 256,
+      "process": "ar_negative",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 39,
+      "size": 0.039,
+      "size_wilson95": [
+        0.028658960904180717,
+        0.05286931041950091
+      ],
+      "covered": 955,
+      "coverage": 0.955,
+      "coverage_wilson95": [
+        0.940317162063777,
+        0.9662004877143681
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.3038229803059282,
+      "estimator_bias": -0.0026157092465252905,
+      "size_tolerance_violation_p": 0.9999880737388039,
+      "coverage_tolerance_violation_p": 0.9996008813368908
+    },
+    {
+      "n": 256,
+      "process": "ar_02",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 47,
+      "size": 0.047,
+      "size_wilson95": [
+        0.035527105106384765,
+        0.06193993808152798
+      ],
+      "covered": 953,
+      "coverage": 0.953,
+      "coverage_wilson95": [
+        0.938060061918472,
+        0.9644728948936152
+      ],
+      "power_shift_035": 0.904,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.4887196390394295,
+      "estimator_bias": 0.003799626290158076,
+      "size_tolerance_violation_p": 0.9989324920148335,
+      "coverage_tolerance_violation_p": 0.9989324920148335
+    },
+    {
+      "n": 256,
+      "process": "ar_05",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 58,
+      "size": 0.058,
+      "size_wilson95": [
+        0.045133278234998554,
+        0.074249576266232
+      ],
+      "covered": 941,
+      "coverage": 0.941,
+      "coverage_wilson95": [
+        0.9246390972285413,
+        0.9539857017871992
+      ],
+      "power_shift_035": 0.695,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.6704408657449562,
+      "estimator_bias": 0.009168567954737746,
+      "size_tolerance_violation_p": 0.9426035241791897,
+      "coverage_tolerance_violation_p": 0.9258774426156162
+    },
+    {
+      "n": 256,
+      "process": "ar_08",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 68,
+      "size": 0.068,
+      "size_wilson95": [
+        0.0539924578085305,
+        0.08531386152298896
+      ],
+      "covered": 938,
+      "coverage": 0.938,
+      "coverage_wilson95": [
+        0.9213119396866348,
+        0.9513358198800189
+      ],
+      "power_shift_035": 0.413,
+      "negative_shift_rejection": 0.001,
+      "mean_interval_width": 1.0377676850888888,
+      "estimator_bias": 0.005574678047384879,
+      "size_tolerance_violation_p": 0.6154900025603154,
+      "coverage_tolerance_violation_p": 0.8545271833373913
+    },
+    {
+      "n": 256,
+      "process": "ma2",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 59,
+      "size": 0.059,
+      "size_wilson95": [
+        0.04601429821280078,
+        0.07536090277145865
+      ],
+      "covered": 958,
+      "coverage": 0.958,
+      "coverage_wilson95": [
+        0.9437155747733974,
+        0.9687791144538342
+      ],
+      "power_shift_035": 0.84,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.5650214563566571,
+      "estimator_bias": 0.006046341889707842,
+      "size_tolerance_violation_p": 0.9258774426156173,
+      "coverage_tolerance_violation_p": 0.9999230396165297
+    },
+    {
+      "n": 256,
+      "process": "ma4",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 47,
+      "size": 0.047,
+      "size_wilson95": [
+        0.035527105106384765,
+        0.06193993808152798
+      ],
+      "covered": 962,
+      "coverage": 0.962,
+      "coverage_wilson95": [
+        0.94827307966865,
+        0.9721909954906971
+      ],
+      "power_shift_035": 0.6,
+      "negative_shift_rejection": 0.001,
+      "mean_interval_width": 0.7823605579865455,
+      "estimator_bias": 0.006107308829105326,
+      "size_tolerance_violation_p": 0.9989324920148335,
+      "coverage_tolerance_violation_p": 0.9999939162961168
+    },
+    {
+      "n": 256,
+      "process": "ma8",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 51,
+      "size": 0.051,
+      "size_wilson95": [
+        0.039000942775267125,
+        0.06643548634476118
+      ],
+      "covered": 948,
+      "coverage": 0.948,
+      "coverage_wilson95": [
+        0.9324442606807205,
+        0.9601269637162223
+      ],
+      "power_shift_035": 0.404,
+      "negative_shift_rejection": 0.003,
+      "mean_interval_width": 1.0418243842014308,
+      "estimator_bias": 0.005282993508599901,
+      "size_tolerance_violation_p": 0.9940703666794831,
+      "coverage_tolerance_violation_p": 0.9913389752137403
+    },
+    {
+      "n": 256,
+      "process": "garch",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 46,
+      "size": 0.046,
+      "size_wilson95": [
+        0.03466249276326525,
+        0.060812203941618605
+      ],
+      "covered": 955,
+      "coverage": 0.955,
+      "coverage_wilson95": [
+        0.940317162063777,
+        0.9662004877143681
+      ],
+      "power_shift_035": 0.962,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.40426457762623647,
+      "estimator_bias": -0.003451320062353415,
+      "size_tolerance_violation_p": 0.9993400613496829,
+      "coverage_tolerance_violation_p": 0.9996008813368908
+    },
+    {
+      "n": 512,
+      "process": "normal",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 54,
+      "size": 0.054,
+      "size_wilson95": [
+        0.04162131372306302,
+        0.06979215484605196
+      ],
+      "covered": 950,
+      "coverage": 0.95,
+      "coverage_wilson95": [
+        0.9346861797557496,
+        0.9618697376072508
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.2740824530588606,
+      "estimator_bias": 0.004475691451405176,
+      "size_tolerance_violation_p": 0.9825356098361465,
+      "coverage_tolerance_violation_p": 0.9960184854346738
+    },
+    {
+      "n": 512,
+      "process": "t3",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 40,
+      "size": 0.04,
+      "size_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "covered": 959,
+      "coverage": 0.959,
+      "coverage_wilson95": [
+        0.9448520067923591,
+        0.9696350289179014
+      ],
+      "power_shift_035": 0.998,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.26631971604873295,
+      "estimator_bias": 0.0038553060858043504,
+      "size_tolerance_violation_p": 0.9999772262668039,
+      "coverage_tolerance_violation_p": 0.9999576104216035
+    },
+    {
+      "n": 512,
+      "process": "t5",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 52,
+      "size": 0.052,
+      "size_wilson95": [
+        0.039873036283777696,
+        0.0675557393192795
+      ],
+      "covered": 955,
+      "coverage": 0.955,
+      "coverage_wilson95": [
+        0.940317162063777,
+        0.9662004877143681
+      ],
+      "power_shift_035": 0.998,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.27035485721422664,
+      "estimator_bias": 0.0009886975217867683,
+      "size_tolerance_violation_p": 0.9913389752137405,
+      "coverage_tolerance_violation_p": 0.9996008813368908
+    },
+    {
+      "n": 512,
+      "process": "ar_negative",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 40,
+      "size": 0.04,
+      "size_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "covered": 956,
+      "coverage": 0.956,
+      "coverage_wilson95": [
+        0.9414482108495926,
+        0.9670617854115812
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.20375176338250953,
+      "estimator_bias": -0.0008287307080278501,
+      "size_tolerance_violation_p": 0.9999772262668039,
+      "coverage_tolerance_violation_p": 0.9997639912661296
+    },
+    {
+      "n": 512,
+      "process": "ar_02",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 58,
+      "size": 0.058,
+      "size_wilson95": [
+        0.045133278234998554,
+        0.074249576266232
+      ],
+      "covered": 952,
+      "coverage": 0.952,
+      "coverage_wilson95": [
+        0.9369339113498665,
+        0.9636066989791918
+      ],
+      "power_shift_035": 0.998,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.3310163901508104,
+      "estimator_bias": 0.00038357679419050974,
+      "size_tolerance_violation_p": 0.9426035241791897,
+      "coverage_tolerance_violation_p": 0.9983098088718173
+    },
+    {
+      "n": 512,
+      "process": "ar_05",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 52,
+      "size": 0.052,
+      "size_wilson95": [
+        0.039873036283777696,
+        0.0675557393192795
+      ],
+      "covered": 951,
+      "coverage": 0.951,
+      "coverage_wilson95": [
+        0.9358092984933903,
+        0.962738965352639
+      ],
+      "power_shift_035": 0.899,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.45739353278488604,
+      "estimator_bias": -0.0032495685062654683,
+      "size_tolerance_violation_p": 0.9913389752137405,
+      "coverage_tolerance_violation_p": 0.9973792714060777
+    },
+    {
+      "n": 512,
+      "process": "ar_08",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 48,
+      "size": 0.048,
+      "size_wilson95": [
+        0.03639330102080819,
+        0.06306608865013345
+      ],
+      "covered": 956,
+      "coverage": 0.956,
+      "coverage_wilson95": [
+        0.9414482108495926,
+        0.9670617854115812
+      ],
+      "power_shift_035": 0.614,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.7286360139550192,
+      "estimator_bias": 0.003479118491540194,
+      "size_tolerance_violation_p": 0.9983098088718173,
+      "coverage_tolerance_violation_p": 0.9997639912661296
+    },
+    {
+      "n": 512,
+      "process": "ma2",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 55,
+      "size": 0.055,
+      "size_wilson95": [
+        0.04249742737476874,
+        0.07090838767737513
+      ],
+      "covered": 947,
+      "coverage": 0.947,
+      "coverage_wilson95": [
+        0.9313253831625087,
+        0.9592534947514052
+      ],
+      "power_shift_035": 0.986,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.3829132106575013,
+      "estimator_bias": 0.0024115583427020432,
+      "size_tolerance_violation_p": 0.9758678372648865,
+      "coverage_tolerance_violation_p": 0.9875869831734324
+    },
+    {
+      "n": 512,
+      "process": "ma4",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 39,
+      "size": 0.039,
+      "size_wilson95": [
+        0.028658960904180717,
+        0.05286931041950091
+      ],
+      "covered": 954,
+      "coverage": 0.954,
+      "coverage_wilson95": [
+        0.9391877960583814,
+        0.9653375072367347
+      ],
+      "power_shift_035": 0.832,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.5356595662708729,
+      "estimator_bias": -0.008002615833217666,
+      "size_tolerance_violation_p": 0.9999880737388039,
+      "coverage_tolerance_violation_p": 0.9993400613496828
+    },
+    {
+      "n": 512,
+      "process": "ma8",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 58,
+      "size": 0.058,
+      "size_wilson95": [
+        0.045133278234998554,
+        0.074249576266232
+      ],
+      "covered": 943,
+      "coverage": 0.943,
+      "coverage_wilson95": [
+        0.9268629323405146,
+        0.9557465596412837
+      ],
+      "power_shift_035": 0.599,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.7213323275596419,
+      "estimator_bias": -0.005559862582411764,
+      "size_tolerance_violation_p": 0.9426035241791897,
+      "coverage_tolerance_violation_p": 0.9562712236116861
+    },
+    {
+      "n": 512,
+      "process": "garch",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 60,
+      "size": 0.06,
+      "size_wilson95": [
+        0.04689647267593227,
+        0.07647107479135604
+      ],
+      "covered": 927,
+      "coverage": 0.927,
+      "coverage_wilson95": [
+        0.9091909744657499,
+        0.9415409737875863
+      ],
+      "power_shift_035": 0.998,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.26571577560943116,
+      "estimator_bias": -0.00019258891010873178,
+      "size_tolerance_violation_p": 0.9057768809552922,
+      "coverage_tolerance_violation_p": 0.37227202181285046
+    },
+    {
+      "n": 2048,
+      "process": "normal",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 55,
+      "size": 0.055,
+      "size_wilson95": [
+        0.04249742737476874,
+        0.07090838767737513
+      ],
+      "covered": 943,
+      "coverage": 0.943,
+      "coverage_wilson95": [
+        0.9268629323405146,
+        0.9557465596412837
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.1297154682963696,
+      "estimator_bias": -0.0020308845597539057,
+      "size_tolerance_violation_p": 0.9758678372648865,
+      "coverage_tolerance_violation_p": 0.9562712236116861
+    },
+    {
+      "n": 2048,
+      "process": "t3",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 47,
+      "size": 0.047,
+      "size_wilson95": [
+        0.035527105106384765,
+        0.06193993808152798
+      ],
+      "covered": 955,
+      "coverage": 0.955,
+      "coverage_wilson95": [
+        0.940317162063777,
+        0.9662004877143681
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.12694701858474944,
+      "estimator_bias": 0.0004799451702592674,
+      "size_tolerance_violation_p": 0.9989324920148335,
+      "coverage_tolerance_violation_p": 0.9996008813368908
+    },
+    {
+      "n": 2048,
+      "process": "t5",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 49,
+      "size": 0.049,
+      "size_wilson95": [
+        0.037261034647360886,
+        0.06419070150660965
+      ],
+      "covered": 945,
+      "coverage": 0.945,
+      "coverage_wilson95": [
+        0.9290916123226248,
+        0.9575025726252312
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.1285703924679232,
+      "estimator_bias": 7.542555452253793e-05,
+      "size_tolerance_violation_p": 0.9973792714060778,
+      "coverage_tolerance_violation_p": 0.9758678372648859
+    },
+    {
+      "n": 2048,
+      "process": "ar_negative",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 51,
+      "size": 0.051,
+      "size_wilson95": [
+        0.039000942775267125,
+        0.06643548634476118
+      ],
+      "covered": 939,
+      "coverage": 0.939,
+      "coverage_wilson95": [
+        0.9224198811757167,
+        0.952220224873966
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.09549828448010884,
+      "estimator_bias": 0.0003509896850807729,
+      "size_tolerance_violation_p": 0.9940703666794831,
+      "coverage_tolerance_violation_p": 0.8820488523430056
+    },
+    {
+      "n": 2048,
+      "process": "ar_02",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 55,
+      "size": 0.055,
+      "size_wilson95": [
+        0.04249742737476874,
+        0.07090838767737513
+      ],
+      "covered": 939,
+      "coverage": 0.939,
+      "coverage_wilson95": [
+        0.9224198811757167,
+        0.952220224873966
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.1588142672236919,
+      "estimator_bias": 0.000906018433775357,
+      "size_tolerance_violation_p": 0.9758678372648865,
+      "coverage_tolerance_violation_p": 0.8820488523430056
+    },
+    {
+      "n": 2048,
+      "process": "ar_05",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 48,
+      "size": 0.048,
+      "size_wilson95": [
+        0.03639330102080819,
+        0.06306608865013345
+      ],
+      "covered": 964,
+      "coverage": 0.964,
+      "coverage_wilson95": [
+        0.9505643395327925,
+        0.9738844285926125
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.21819456641493956,
+      "estimator_bias": -0.00011120386941525428,
+      "size_tolerance_violation_p": 0.9983098088718173,
+      "coverage_tolerance_violation_p": 0.9999985411890974
+    },
+    {
+      "n": 2048,
+      "process": "ar_08",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 40,
+      "size": 0.04,
+      "size_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "covered": 952,
+      "coverage": 0.952,
+      "coverage_wilson95": [
+        0.9369339113498665,
+        0.9636066989791918
+      ],
+      "power_shift_035": 0.981,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.3676745189173496,
+      "estimator_bias": -0.0051332349674069605,
+      "size_tolerance_violation_p": 0.9999772262668039,
+      "coverage_tolerance_violation_p": 0.9983098088718173
+    },
+    {
+      "n": 2048,
+      "process": "ma2",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 40,
+      "size": 0.04,
+      "size_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "covered": 964,
+      "coverage": 0.964,
+      "coverage_wilson95": [
+        0.9505643395327925,
+        0.9738844285926125
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.18058288667272404,
+      "estimator_bias": 0.0010765935381150922,
+      "size_tolerance_violation_p": 0.9999772262668039,
+      "coverage_tolerance_violation_p": 0.9999985411890974
+    },
+    {
+      "n": 2048,
+      "process": "ma4",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 45,
+      "size": 0.045,
+      "size_wilson95": [
+        0.03379951228563198,
+        0.05968283793622299
+      ],
+      "covered": 955,
+      "coverage": 0.955,
+      "coverage_wilson95": [
+        0.940317162063777,
+        0.9662004877143681
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.25451420508686096,
+      "estimator_bias": -0.0003822452754408312,
+      "size_tolerance_violation_p": 0.9996008813368908,
+      "coverage_tolerance_violation_p": 0.9996008813368908
+    },
+    {
+      "n": 2048,
+      "process": "ma8",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 40,
+      "size": 0.04,
+      "size_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "covered": 952,
+      "coverage": 0.952,
+      "coverage_wilson95": [
+        0.9369339113498665,
+        0.9636066989791918
+      ],
+      "power_shift_035": 0.986,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.3525447441501076,
+      "estimator_bias": -0.000988045653616696,
+      "size_tolerance_violation_p": 0.9999772262668039,
+      "coverage_tolerance_violation_p": 0.9983098088718173
+    },
+    {
+      "n": 2048,
+      "process": "garch",
+      "worlds": 1000,
+      "available": 1000,
+      "rejections": 60,
+      "size": 0.06,
+      "size_wilson95": [
+        0.04689647267593227,
+        0.07647107479135604
+      ],
+      "covered": 942,
+      "coverage": 0.942,
+      "coverage_wilson95": [
+        0.925750423733768,
+        0.9548667217650014
+      ],
+      "power_shift_035": 1.0,
+      "negative_shift_rejection": 0.0,
+      "mean_interval_width": 0.12847916680732172,
+      "estimator_bias": 0.00019227226349806297,
+      "size_tolerance_violation_p": 0.9057768809552922,
+      "coverage_tolerance_violation_p": 0.9426035241791887
+    }
+  ],
+  "family_cells": [
+    {
+      "candidates": 1,
+      "correlation": 0.0,
+      "worlds": 1000,
+      "naive_any": 0.041,
+      "holm_fwer": 0.041,
+      "by_global_null_fdr": 0.041,
+      "holm_wilson95": [
+        0.030364971082098555,
+        0.055147993207640855
+      ],
+      "by_wilson95": [
+        0.030364971082098555,
+        0.055147993207640855
+      ],
+      "holm_tolerance_violation_p": 0.9999576104216035,
+      "by_tolerance_violation_p": 0.9999576104216035
+    },
+    {
+      "candidates": 10,
+      "correlation": 0.0,
+      "worlds": 1000,
+      "naive_any": 0.343,
+      "holm_fwer": 0.036,
+      "by_global_null_fdr": 0.012,
+      "holm_wilson95": [
+        0.026115571407387544,
+        0.049435660467207404
+      ],
+      "by_wilson95": [
+        0.006877647806403625,
+        0.020857268475497973
+      ],
+      "holm_tolerance_violation_p": 0.9999985411890974,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 50,
+      "correlation": 0.0,
+      "worlds": 1000,
+      "naive_any": 0.883,
+      "holm_fwer": 0.04,
+      "by_global_null_fdr": 0.011,
+      "holm_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "by_wilson95": [
+        0.006153174098086734,
+        0.019589395700785973
+      ],
+      "holm_tolerance_violation_p": 0.9999772262668039,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 200,
+      "correlation": 0.0,
+      "worlds": 1000,
+      "naive_any": 1.0,
+      "holm_fwer": 0.046,
+      "by_global_null_fdr": 0.01,
+      "holm_wilson95": [
+        0.03466249276326525,
+        0.060812203941618605
+      ],
+      "by_wilson95": [
+        0.005440754445529338,
+        0.01830946887031448
+      ],
+      "holm_tolerance_violation_p": 0.9993400613496829,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 1,
+      "correlation": 0.5,
+      "worlds": 1000,
+      "naive_any": 0.04,
+      "holm_fwer": 0.04,
+      "by_global_null_fdr": 0.04,
+      "holm_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "by_wilson95": [
+        0.02951097368545301,
+        0.05400964412125751
+      ],
+      "holm_tolerance_violation_p": 0.9999772262668039,
+      "by_tolerance_violation_p": 0.9999772262668039
+    },
+    {
+      "candidates": 10,
+      "correlation": 0.5,
+      "worlds": 1000,
+      "naive_any": 0.237,
+      "holm_fwer": 0.027,
+      "by_global_null_fdr": 0.012,
+      "holm_wilson95": [
+        0.018621382774295186,
+        0.038998730753039765
+      ],
+      "by_wilson95": [
+        0.006877647806403625,
+        0.020857268475497973
+      ],
+      "holm_tolerance_violation_p": 0.9999999994846486,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 50,
+      "correlation": 0.5,
+      "worlds": 1000,
+      "naive_any": 0.47,
+      "holm_fwer": 0.035,
+      "by_global_null_fdr": 0.006,
+      "holm_wilson95": [
+        0.025272263017113168,
+        0.04828662237445291
+      ],
+      "by_wilson95": [
+        0.002752669141876431,
+        0.013028168241851826
+      ],
+      "holm_tolerance_violation_p": 0.9999993153208726,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 200,
+      "correlation": 0.5,
+      "worlds": 1000,
+      "naive_any": 0.683,
+      "holm_fwer": 0.029,
+      "by_global_null_fdr": 0.009,
+      "holm_wilson95": [
+        0.020266448156698952,
+        0.04133835833669378
+      ],
+      "by_wilson95": [
+        0.004742060667477144,
+        0.01701581616533778
+      ],
+      "holm_tolerance_violation_p": 0.9999999961813293,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 1,
+      "correlation": 0.9,
+      "worlds": 1000,
+      "naive_any": 0.035,
+      "holm_fwer": 0.035,
+      "by_global_null_fdr": 0.035,
+      "holm_wilson95": [
+        0.025272263017113168,
+        0.04828662237445291
+      ],
+      "by_wilson95": [
+        0.025272263017113168,
+        0.04828662237445291
+      ],
+      "holm_tolerance_violation_p": 0.9999993153208726,
+      "by_tolerance_violation_p": 0.9999993153208726
+    },
+    {
+      "candidates": 10,
+      "correlation": 0.9,
+      "worlds": 1000,
+      "naive_any": 0.138,
+      "holm_fwer": 0.022,
+      "by_global_null_fdr": 0.012,
+      "holm_wilson95": [
+        0.014572707764791224,
+        0.03308567334739927
+      ],
+      "by_wilson95": [
+        0.006877647806403625,
+        0.020857268475497973
+      ],
+      "holm_tolerance_violation_p": 0.9999999999982859,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 50,
+      "correlation": 0.9,
+      "worlds": 1000,
+      "naive_any": 0.18,
+      "holm_fwer": 0.016,
+      "by_global_null_fdr": 0.008,
+      "holm_wilson95": [
+        0.00987224200227752,
+        0.025832060211739637
+      ],
+      "by_wilson95": [
+        0.004059195818806175,
+        0.015706334530979863
+      ],
+      "holm_tolerance_violation_p": 0.9999999999999997,
+      "by_tolerance_violation_p": 1.0
+    },
+    {
+      "candidates": 200,
+      "correlation": 0.9,
+      "worlds": 1000,
+      "naive_any": 0.23,
+      "holm_fwer": 0.006,
+      "by_global_null_fdr": 0.003,
+      "holm_wilson95": [
+        0.002752669141876431,
+        0.013028168241851826
+      ],
+      "by_wilson95": [
+        0.0010207838811386468,
+        0.008783014053502937
+      ],
+      "holm_tolerance_violation_p": 1.0,
+      "by_tolerance_violation_p": 1.0
+    }
+  ],
+  "failures": [],
+  "claims": "Synthetic calibration only within named stationary finite-variance nulls. No market/strategy-performance claim. Family simulation uses exact Gaussian batch nulls, separate from full-engine research tests."
+}

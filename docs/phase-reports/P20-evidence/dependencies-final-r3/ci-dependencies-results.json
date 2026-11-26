@@ -1,0 +1,20 @@
+{
+  "schema": "P20_CI_V1",
+  "hosted_ci": "NOT_RUN",
+  "results": [
+    {
+      "gate": "pip-check",
+      "command": [
+        "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/backend/.venv312/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.423,
+      "log": "pip-check.log",
+      "policy": null
+    }
+  ]
+}

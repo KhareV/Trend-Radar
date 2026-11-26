@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
-import { Github, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import CommandPalette from "@/components/CommandPalette";
 import RefreshControl from "@/components/RefreshControl";
 import { OfflineProvider } from "@/lib/offline";
+import PrimaryNav from "@/components/PrimaryNav";
+import { ProvenanceProvider } from "@/components/ProvenanceRibbon";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -43,23 +45,18 @@ function Logo() {
   );
 }
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="rounded-md px-3 py-1.5 text-sm text-text-dim transition-colors hover:bg-surface-2 hover:text-text"
-    >
-      {children}
-    </Link>
-  );
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // An assistant-enabled build can receive private analyst context after any
+  // navigation. Do not load third-party telemetry anywhere in that build.
+  // No third-party analytics scripts in the assistant/ops privacy mode, or when the personal workstation launcher sets NEXT_PUBLIC_TR_NO_TELEMETRY=1 (a private local tool must not call out).
+  const assistantPrivacyMode = process.env.NEXT_PUBLIC_TR_NO_TELEMETRY === "1" || (process.env.NEXT_PUBLIC_TR_V2_ENABLED === "1" && (process.env.NEXT_PUBLIC_TR_V2_ASSISTANT === "1" || process.env.NEXT_PUBLIC_TR_V2_OPS === "1"));
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
       <body className="flex min-h-screen flex-col bg-bg font-sans text-text antialiased">
         <OfflineProvider>
-        <nav className="sticky top-0 z-50 border-b border-border/70 bg-surface/70 backdrop-blur-xl backdrop-saturate-150">
+        <ProvenanceProvider>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">Skip to main content</a>
+        <nav aria-label="Site" className="sticky top-0 z-50 border-b border-border/70 bg-surface/70 backdrop-blur-xl backdrop-saturate-150">
           <div className="mx-auto flex h-14 w-full max-w-screen-2xl items-center justify-between gap-3 px-4">
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
               <Logo />
@@ -72,15 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
 
             <div className="flex items-center gap-1.5 md:gap-2">
-              <RefreshControl />
-              <CommandPalette />
-
-              <div className="hidden items-center gap-1 border-l border-border pl-2 md:flex">
-                <NavLink href="/">Leaderboard</NavLink>
-                <NavLink href="/sectors">Sectors</NavLink>
-                <NavLink href="/compare">Compare</NavLink>
-                <NavLink href="/docs">Docs</NavLink>
-              </div>
+              {process.env.NEXT_PUBLIC_TR_V2_ENABLED !== "1" && <><RefreshControl /><CommandPalette /></>}
 
               <Link
                 href="/watchlist"
@@ -98,16 +87,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-text-dim transition-colors hover:bg-surface-2 hover:text-text"
                 title="View source on GitHub"
               >
-                <Github className="h-4 w-4" />
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.99 1.94 3.2 1.37.1-.72.39-1.2.71-1.48-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.1 1.16a10.75 10.75 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.56.23 2.71.11 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.31-5.17 5.59.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
+                </svg>
               </a>
             </div>
           </div>
         </nav>
 
-        <main className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6">{children}</main>
+        <PrimaryNav />
 
-        <Analytics />
-        <SpeedInsights />
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6">{children}</main>
+
+        {!assistantPrivacyMode && <><Analytics /><SpeedInsights /></>}
 
         <footer className="mt-16 border-t border-border/60 bg-surface/40">
           <div className="mx-auto w-full max-w-screen-2xl px-4 py-10 text-xs leading-relaxed text-muted">
@@ -115,8 +112,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <p className="font-semibold text-text">TrendRadar</p>
                 <p className="mt-2 max-w-sm">
-                  A rule-based swing-trading momentum screener covering the Nifty 500.
-                  10 deterministic signals, no AI — every score is reproducible.
+                  {process.env.NEXT_PUBLIC_TR_UNIFIED === "1"
+                    ? "A rule-based momentum screener for NSE stocks, running on your own saved scan. The data source's terms are undocumented: personal local viewing only."
+                    : "A rule-based momentum screener for a legacy configured universe. Current membership and source rights have not been verified."}
                 </p>
               </div>
               <div>
@@ -137,11 +135,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </div>
             <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-6 text-muted-2">
-              <span>Nifty 500 universe · Market data via Yahoo Finance</span>
-              <span>Scans run daily after NSE close · Backend refresh is manual by design</span>
+              <span>Indian equity research · Verify source and membership dates</span>
+              <span>New scans require operator authorization and data-use approval</span>
             </div>
           </div>
         </footer>
+        </ProvenanceProvider>
         </OfflineProvider>
       </body>
     </html>

@@ -1,0 +1,23 @@
+{
+ "comparison": "for each frozen family RIDGE, ELASTICNET, GBT, NN3 and the ENSEMBLE of the frozen members: the 26-feature model vs the SAME family with the 18 features, walk-forward weekly origins 2012-01 .. latest labelled, refit every 63 sessions on matured labels, trained and evaluated in ALL and in PIT250 (rank features computed inside the universe).",
+ "context": "industry/sector momentum and market-residual momentum are the best-documented momentum refinements; the earlier feature set (18 features) has none of them. Tests whether adding them lifts the SAME frozen learners.",
+ "decision_rule": "PROMISING only if the 26-feature ENSEMBLE beats the 18-feature ENSEMBLE AND V1 with Holm p < 0.05 in BOTH universes, positive in at least 60% of calendar years, and PIT250 RankIC at least 0.03. Otherwise NOT_SUPPORTED. RESEARCH_ONLY until prospective evidence exists.",
+ "new_features": {
+  "downside_vol63": "standard deviation of the negative daily returns over 63 sessions (zero where fewer than 5 negatives)",
+  "rel_mom126": "mom126 - sector median mom126",
+  "rel_mom12_1": "mom12_1 - sector median mom12_1",
+  "rel_mom63": "mom63 - sec_mom63",
+  "resid_mom63": "mom63 - beta63 x benchmark 63-session return",
+  "sec_breadth": "share of sector members with mom63 > 0 at the date",
+  "sec_mom63": "median 63-session return of the security's sector at the same date, among as-of eligible securities (current static sector labels from the universe CSV; classification is not point-in-time, disclosed)",
+  "skew63": "skewness of daily returns over 63 sessions"
+ },
+ "principle": "nothing is tuned: the learner settings are the frozen ones from frozen-choices.json (chosen on 2019-22 with 18 features); only the feature set changes.",
+ "registered_before": "any sector-relative or residual-momentum feature was computed, and before any RankIC of the neural candidates of preregistration-long-v4.json was seen",
+ "registered_utc": "2026-11-19T06:27:40+00:00",
+ "rules": "all causal (trailing windows / same-date cross-section); sectors with fewer than 3 eligible members at a date get sector medians of NaN and the security's sector features are set to the neutral rank (0).",
+ "schema": "TR_LONG_PREREG_V5_SECTOR",
+ "sha256_of_body_without_hash": "4abac6371d6d15c311dbdf2f6952b9a049623585b65956d062d6c55964a1ef6e",
+ "tests": "paired RankIC uplift of each 26-feature model over its 18-feature twin (5 models x 2 universes = 10 tests, conservative p, one-sided) plus the uplift of the 26-feature ENSEMBLE over V1 (2 tests); added to the Holm family (v3 282 + v4 36 + 12 = 330)",
+ "universe_note": "499 survivors; PIT250 reduces size confounding but not survivorship"
+}

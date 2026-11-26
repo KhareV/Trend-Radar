@@ -1,0 +1,258 @@
+{
+  "cold": {
+    "cls": {
+      "count": 3,
+      "max": 1.074630578385459,
+      "median": 1.074630578385459,
+      "min": 0.5316097450521257,
+      "pstdev": 0.25598247571704674
+    },
+    "fcp_ms": {
+      "count": 3,
+      "max": 1060,
+      "median": 204,
+      "min": 100,
+      "pstdev": 430.1358958386162
+    },
+    "inp_ms": {
+      "count": 0,
+      "max": null,
+      "median": null,
+      "min": null,
+      "pstdev": null
+    },
+    "interaction_ready_ms": {
+      "count": 3,
+      "max": 4391,
+      "median": 3235,
+      "min": 2757,
+      "pstdev": 685.9523792995158
+    },
+    "lcp_ms": {
+      "count": 3,
+      "max": 4160,
+      "median": 3400,
+      "min": 2872,
+      "pstdev": 528.6595207587667
+    },
+    "response_bytes": {
+      "count": 3,
+      "max": 183341,
+      "median": 183341,
+      "min": 183341,
+      "pstdev": 0.0
+    },
+    "storage_keys": {
+      "count": 3,
+      "max": 1,
+      "median": 1,
+      "min": 1,
+      "pstdev": 0.0
+    },
+    "ttfb_ms": {
+      "count": 3,
+      "max": 973.3999999761581,
+      "median": 71.69999998807907,
+      "min": 39.60000002384186,
+      "pstdev": 432.8299306613975
+    }
+  },
+  "conditions": {
+    "baseline": "P00 baseline unavailable; no improvement or budget asserted",
+    "browser": "Google Chrome 156.0.8078.81",
+    "cold": "Chromium browser cache cleared via CDP and cookies/localStorage cleared before each navigation",
+    "host": "Apple M5, macOS Darwin 27.0.0 arm64",
+    "inp": "null because no EventTiming sample emitted; no INP claim",
+    "measurement": "PerformanceObserver LCP/layout-shift/EventTiming; navigation ResourceTiming TTFB; first-contentful-paint; interaction_ready_ms is status-visible wall time, a proxy rather than React hydration trace",
+    "node": "26.5.0",
+    "outage_cached": "serving API 503 route interception, verified browser generation cache available",
+    "outage_snapshot": "serving API 503 route interception, browser storage cleared, actual backend-built 601 private snapshot passed through RSC",
+    "python": "3.12.14",
+    "repetitions_per_mode": 3,
+    "runtime": "Next dev + FastAPI uvicorn, loopback only, 1440x900, one browser worker, no external providers",
+    "scope": "local_disposable_synthetic_601_core_frontend",
+    "source_sha256": {
+      "backend/tests/p20_world.py": "2c33cf1f8d2199c0f476294d17cd076a948371dab3ad1e659f4430b1eecf2fa0",
+      "frontend/app/V2ServingClient.tsx": "7fc1199fef061df0cac6cf02c202805531e2037712e6be20377df76b79bbf6b6",
+      "frontend/components/AdvancedScreener.tsx": "31894f6fd1606340b3c2441ab0be2f71d5c5abf12480fdeb1d09ea2d922c31d1",
+      "frontend/components/MarketIntelligencePanel.tsx": "1ba4f168b2ece6507762349d1962f4c54399009866828f12495e3bd418008b7b",
+      "frontend/tests/v2-ops-live/p20-performance.spec.ts": "564340da5db57d7b9259d1309c5380a39ff9ec265b1f3d7c78619f39c4a8693f"
+    },
+    "status": "PRELIMINARY",
+    "warm": "same browser context/cache and generation stored after cold reads"
+  },
+  "outage_cached": {
+    "cls": {
+      "count": 3,
+      "max": 0.7202536321481069,
+      "median": 0.7202536321481069,
+      "min": 0.7198326361974081,
+      "pstdev": 0.0001984593943941218
+    },
+    "fcp_ms": {
+      "count": 3,
+      "max": 160,
+      "median": 108,
+      "min": 96,
+      "pstdev": 27.776888874666213
+    },
+    "inp_ms": {
+      "count": 0,
+      "max": null,
+      "median": null,
+      "min": null,
+      "pstdev": null
+    },
+    "interaction_ready_ms": {
+      "count": 3,
+      "max": 4010,
+      "median": 2676,
+      "min": 2411,
+      "pstdev": 699.7286775759745
+    },
+    "lcp_ms": {
+      "count": 3,
+      "max": 3940,
+      "median": 2624,
+      "min": 2360,
+      "pstdev": 691.0500866234098
+    },
+    "response_bytes": {
+      "count": 0,
+      "max": null,
+      "median": null,
+      "min": null,
+      "pstdev": null
+    },
+    "storage_keys": {
+      "count": 3,
+      "max": 1,
+      "median": 1,
+      "min": 1,
+      "pstdev": 0.0
+    },
+    "ttfb_ms": {
+      "count": 3,
+      "max": 83.40000003576279,
+      "median": 41,
+      "min": 33.09999996423721,
+      "pstdev": 22.086345733640776
+    }
+  },
+  "outage_snapshot": {
+    "cls": {
+      "count": 3,
+      "max": 0.7206788000265757,
+      "median": 0.7206788000265757,
+      "min": 0.7206788000265757,
+      "pstdev": 0.0
+    },
+    "fcp_ms": {
+      "count": 3,
+      "max": 96,
+      "median": 88,
+      "min": 80,
+      "pstdev": 6.531972647421808
+    },
+    "inp_ms": {
+      "count": 0,
+      "max": null,
+      "median": null,
+      "min": null,
+      "pstdev": null
+    },
+    "interaction_ready_ms": {
+      "count": 3,
+      "max": 2454,
+      "median": 2432,
+      "min": 2425,
+      "pstdev": 12.355835328567093
+    },
+    "lcp_ms": {
+      "count": 3,
+      "max": 2376,
+      "median": 2352,
+      "min": 2348,
+      "pstdev": 12.364824660660938
+    },
+    "response_bytes": {
+      "count": 0,
+      "max": null,
+      "median": null,
+      "min": null,
+      "pstdev": null
+    },
+    "storage_keys": {
+      "count": 3,
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "pstdev": 0.0
+    },
+    "ttfb_ms": {
+      "count": 3,
+      "max": 32.19999998807907,
+      "median": 29.69999998807907,
+      "min": 29,
+      "pstdev": 1.3735598481082631
+    }
+  },
+  "warm": {
+    "cls": {
+      "count": 3,
+      "max": 1.074630578385459,
+      "median": 1.074630578385459,
+      "min": 1.074630578385459,
+      "pstdev": 0.0
+    },
+    "fcp_ms": {
+      "count": 3,
+      "max": 92,
+      "median": 88,
+      "min": 80,
+      "pstdev": 4.988876515698588
+    },
+    "inp_ms": {
+      "count": 0,
+      "max": null,
+      "median": null,
+      "min": null,
+      "pstdev": null
+    },
+    "interaction_ready_ms": {
+      "count": 3,
+      "max": 2803,
+      "median": 2500,
+      "min": 2474,
+      "pstdev": 149.34151763287022
+    },
+    "lcp_ms": {
+      "count": 3,
+      "max": 2920,
+      "median": 2624,
+      "min": 2580,
+      "pstdev": 150.9790272410929
+    },
+    "response_bytes": {
+      "count": 3,
+      "max": 183341,
+      "median": 183341,
+      "min": 183341,
+      "pstdev": 0.0
+    },
+    "storage_keys": {
+      "count": 3,
+      "max": 1,
+      "median": 1,
+      "min": 1,
+      "pstdev": 0.0
+    },
+    "ttfb_ms": {
+      "count": 3,
+      "max": 35.5,
+      "median": 34.40000003576279,
+      "min": 30.600000023841858,
+      "pstdev": 2.0992061933097665
+    }
+  }
+}

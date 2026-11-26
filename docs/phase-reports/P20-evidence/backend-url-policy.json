@@ -1,0 +1,72 @@
+{
+  "scope": "CONFIGURATION_VALIDATION_NO_NETWORK",
+  "passed": 11,
+  "cases": [
+    {
+      "backend_url": "http://127.0.0.1:8000",
+      "expected_allowed": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "backend_url": "http://localhost:8000",
+      "expected_allowed": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "backend_url": "http://[::1]:8000",
+      "expected_allowed": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "backend_url": "http://169.254.169.254",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "https://evil.example",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "http://user:password@127.0.0.1:8000",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "http://127.0.0.1:8000/private",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "http://127.0.0.1:8000?token=synthetic",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "ftp://127.0.0.1",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "javascript:alert(1)",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "backend_url": "not-a-url",
+      "expected_allowed": false,
+      "exit_code": 1,
+      "passed": true
+    }
+  ]
+}

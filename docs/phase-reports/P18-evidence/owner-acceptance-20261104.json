@@ -1,0 +1,54 @@
+{
+  "phase": "P18",
+  "status": "OWNER_ACCEPTED",
+  "scope": "verified technical/synthetic-fixture mechanics ONLY",
+  "authorized_by": "Owner conditional instruction verify then next phase, 4 Nov 2026",
+  "recorded_at_utc": "2026-11-04T10:07:35.847276+00:00",
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "code_hash": "a17abebbdd6a9223aca87ac99786f56156d1ede99cdad94cf76f1f41df861709",
+  "implementation_files": 60,
+  "backend": 1939,
+  "p18_cases": 223,
+  "frontend_unit": 166,
+  "p18_chrome": 54,
+  "p18_live": 1,
+  "in_domain_nulls": {
+    "admitted": 0,
+    "worlds": 4200,
+    "cells": 14,
+    "max_per_cell_wilson95_upper": 0.012642971421476657
+  },
+  "unknown_domain": {
+    "admitted": 0,
+    "worlds": 1000,
+    "interpretation": "Deterministic admission block, NOT estimator-size evidence"
+  },
+  "false_attestation_admission": [
+    {
+      "block_sessions": 20,
+      "admitted": 1,
+      "worlds": 200
+    },
+    {
+      "block_sessions": 60,
+      "admitted": 3,
+      "worlds": 200
+    },
+    {
+      "block_sessions": 100,
+      "admitted": 25,
+      "worlds": 200
+    }
+  ],
+  "residual_risk": "One sample cannot identify future directional stability. Fixture-author declarations are hash-bound assumptions, not verified truths; false declarations can admit switching synthetic processes. No predictive/statistical/superiority/production claim is permitted. DB+trusted-checkpoint compromise remains outside tamper-evidence boundary. Authentication absent; real/public/production/human gates closed.",
+  "p19_authorized": true,
+  "p19_canonical_prerequisites": [
+    "P08",
+    "P09",
+    "P11",
+    "P12"
+  ],
+  "p18_is_p19_canonical_prerequisite": false,
+  "stop_before": "P20",
+  "external_runtime_provider_calls": 0
+}

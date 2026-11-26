@@ -1,0 +1,45 @@
+{
+ "candidate_digest": "b85c6b0868ed78af8d62090e856fc8957d3dc552aa1311ca16016507f536d3b0",
+ "counts": {
+  "commands": 1,
+  "commands_failed": 0,
+  "files": 1537
+ },
+ "findings": [
+  "UNLICENSED_REAL_DATA_TRACKED_IN_REPOSITORY:frontend/public/data/ (503 files; excluded from this candidate, still in git history and any remote)",
+  "LICENSING_INPUT_FILE_INCLUDED:backend/data/nifty500.csv"
+ ],
+ "gate_id": "CORE.TECH.CANDIDATE_IDENTITY",
+ "isolated_reproduction": true,
+ "isolation": "FILESYSTEM_COPY_AND_SCRUBBED_ENVIRONMENT_ONLY (no network or syscall sandbox)",
+ "machine_specific_assumptions": {
+  "linked_content_hashed": false,
+  "linked_dependency_dirs": [
+   "frontend/node_modules"
+  ],
+  "machine_specific_path_files": 94
+ },
+ "redaction_canary_files": 138,
+ "result": "PASS",
+ "runs": [
+  {
+   "cmd": "sh -c 'cd backend && /Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/backend/.venv312/bin/python -m pytest tests/test_release_gates_p21.py tests/test_release_cli_p21.py tests/test_user_study_p21.py -q -p no:cacheprovider'",
+   "exit": 0,
+   "output_bytes": 421
+  }
+ ],
+ "verify": {
+  "extra": 0,
+  "missing": 0,
+  "modified": 0,
+  "ok": true,
+  "unsafe_manifest_paths": 0
+ },
+ "verify_after_run": {
+  "extra": 0,
+  "missing": 0,
+  "modified": 0,
+  "ok": true,
+  "unsafe_manifest_paths": 0
+ }
+}

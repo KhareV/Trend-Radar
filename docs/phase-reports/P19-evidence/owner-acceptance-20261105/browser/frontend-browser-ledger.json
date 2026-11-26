@@ -1,0 +1,50 @@
+[
+  {
+    "gate": "browser-v2-assistant",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-assistant.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P19-evidence/owner-acceptance-20261105/browser/artifacts-v2-assistant"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 108.19,
+    "log": "browser-v2-assistant.log"
+  },
+  {
+    "gate": "browser-v2-assistant-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-assistant-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P19-evidence/owner-acceptance-20261105/browser/artifacts-v2-assistant-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 11.44,
+    "log": "browser-v2-assistant-live.log"
+  },
+  {
+    "gate": "browser-v2-assistant-flagoff",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-assistant-flagoff.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P19-evidence/owner-acceptance-20261105/browser/artifacts-v2-assistant-flagoff"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 13.79,
+    "log": "browser-v2-assistant-flagoff.log"
+  }
+]

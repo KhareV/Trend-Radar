@@ -1,0 +1,18 @@
+{
+  "schema": "P20_RECOVERY_DRILL_V1",
+  "scope": "DISPOSABLE_SYNTHETIC_ONLY",
+  "backup_ms": 55.188,
+  "backup_bytes": 1292400,
+  "restore_staging_ms": 62.213,
+  "simulated_loss_to_verified_api_ms": 82.227,
+  "verified_scan_run_id": "417fe32ee4de4838a4e3b1d23d8b5d7d",
+  "verified_manifest_sha256": "0497d1e87f5f13d78ff5532b6e9eed6aae9f1582cdc97f80529e00bf89b9963d",
+  "active_generation_lost_in_this_quiesced_fixture": 0,
+  "verified_recovery_scope": "P03_P05_ACTIVE_SERVING_API_ONLY",
+  "all_store_runtime_activation": "NOT_TESTED_BY_THIS_DRILL",
+  "production_rto_rpo": "NOT_MEASURED",
+  "runtime_activation": "DISPOSABLE_REBIND_REHEARSED_ONLY",
+  "backup_integrity": "PASS",
+  "outage_status": 503,
+  "recovered_status": 200
+}

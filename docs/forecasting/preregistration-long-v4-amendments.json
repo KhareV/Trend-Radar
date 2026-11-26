@@ -1,0 +1,13 @@
+{
+ "amendments": [
+  {
+   "before": "any RankIC of any neural candidate was computed (only training-loss values from the log of the base profile had been seen: GRU, MASTER and SM_NOSTOCK ~1.0 = essentially no fit after ~600 optimisation steps; SM ~0.4 on training data)",
+   "change": "adds a second fixed profile 'long' (120 epochs for the first fit, 40 per warm start; everything else identical). BOTH profiles are evaluated and BOTH are counted in the multiple-testing family (6 candidates x 2 profiles x 2 universes = 24 tests, plus 2-3 pre-declared combinations x 2 profiles x 2 universes, so the family becomes 282 + 36 = 318). The decision rule is applied to each profile separately; no profile is selected on results and the stricter of the two verdicts is not hidden: both are reported.",
+   "id": "V4-A1",
+   "reason": "a fixed under-training would make the neural candidates a straw man; the long profile is the paper-scale optimisation budget",
+   "registered_utc": "2026-11-19T06:26:29+00:00"
+  }
+ ],
+ "prereg_sha256": "ed337c357c4c832bb7a2273760c84cb0b4f4bb1fdc94a39993cee576b43b60fd",
+ "schema": "TR_LONG_PREREG_V4_AMENDMENTS"
+}

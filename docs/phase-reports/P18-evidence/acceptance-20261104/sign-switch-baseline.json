@@ -1,0 +1,4303 @@
+{
+  "worlds_per_cell": 100,
+  "coefficient": 0.3,
+  "seed_start": 1610000,
+  "null": "independent symmetric block signs times momentum; zero unconditional association, conditional directional effects",
+  "rows": [
+    {
+      "block_sessions": 20,
+      "seed": 1610000,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610001,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610002,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610003,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610004,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610005,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610006,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610007,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610008,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610009,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610010,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610011,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610012,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610013,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610014,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610015,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610016,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610017,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610018,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610019,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610020,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610021,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610022,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610023,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610024,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610025,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610026,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610027,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610028,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610029,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610030,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610031,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610032,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610033,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610034,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610035,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610036,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610037,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610038,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610039,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610040,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610041,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610042,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610043,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610044,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610045,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610046,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610047,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610048,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610049,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610050,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610051,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610052,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610053,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610054,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610055,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610056,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610057,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610058,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610059,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610060,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610061,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610062,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610063,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610064,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610065,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610066,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610067,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610068,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610069,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610070,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610071,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610072,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610073,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610074,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610075,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610076,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610077,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610078,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610079,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610080,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610081,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610082,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610083,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN"
+        ],
+        "passed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610084,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610085,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610086,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610087,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610088,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610089,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610090,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610091,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN"
+        ],
+        "passed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610092,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610093,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610094,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610095,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610096,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610097,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610098,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 20,
+      "seed": 1610099,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610000,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610001,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610002,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610003,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610004,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610005,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610006,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610007,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610008,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610009,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610010,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610011,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610012,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610013,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610014,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610015,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610016,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610017,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610018,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610019,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610020,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610021,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610022,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610023,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610024,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610025,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610026,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610027,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610028,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610029,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610030,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610031,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610032,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610033,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610034,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610035,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610036,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610037,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610038,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610039,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610040,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610041,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610042,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610043,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610044,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610045,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN"
+        ],
+        "passed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610046,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610047,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610048,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610049,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610050,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610051,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610052,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610053,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610054,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610055,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610056,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610057,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610058,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610059,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610060,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610061,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610062,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610063,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610064,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610065,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610066,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610067,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610068,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610069,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610070,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610071,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610072,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610073,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610074,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610075,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610076,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610077,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610078,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610079,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610080,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610081,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610082,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610083,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610084,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610085,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610086,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610087,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610088,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610089,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610090,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610091,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610092,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610093,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610094,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610095,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610096,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610097,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610098,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 60,
+      "seed": 1610099,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610000,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610001,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610002,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610003,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610004,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610005,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610006,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610007,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610008,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610009,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610010,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610011,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610012,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610013,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610014,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610015,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610016,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610017,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610018,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610019,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610020,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610021,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610022,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610023,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610024,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610025,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610026,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610027,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610028,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610029,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610030,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610031,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610032,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610033,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610034,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610035,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610036,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610037,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610038,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610039,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610040,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610041,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610042,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610043,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610044,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610045,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610046,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610047,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610048,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610049,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610050,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610051,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610052,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610053,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610054,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610055,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610056,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610057,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610058,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610059,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610060,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610061,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610062,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610063,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610064,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610065,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610066,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610067,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610068,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610069,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610070,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610071,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610072,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610073,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610074,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610075,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610076,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610077,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610078,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610079,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610080,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610081,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610082,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610083,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610084,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610085,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610086,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610087,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610088,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610089,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610090,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610091,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE",
+        "NON_POSITIVE_VALIDATION_IC"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610092,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610093,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610094,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610095,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION",
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610096,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE"
+        ],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610097,
+      "state": "REJECTED",
+      "selection_reasons": [
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION"
+      ],
+      "test_gate": null
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610098,
+      "state": "UNVERIFIED_SHADOW_ONLY",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "UNVERIFIED_SHADOW_ONLY",
+        "blocked": [],
+        "failed": [],
+        "passed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "POSITIVE_CANDIDATE_IC",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED",
+        "note": "Every preregistered clause passed on SYNTHETIC data. This is not evidence of predictive value; inference is UNVERIFIED and promotion is BLOCKED."
+      }
+    },
+    {
+      "block_sessions": 100,
+      "seed": 1610099,
+      "state": "REJECTED",
+      "selection_reasons": [],
+      "test_gate": {
+        "state": "REJECTED",
+        "blocked": [],
+        "failed": [
+          "BEATS_DETERMINISTIC_BASELINE_BY_MARGIN",
+          "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE",
+          "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE",
+          "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE",
+          "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST",
+          "POSITIVE_CANDIDATE_IC"
+        ],
+        "passed": [
+          "NO_TRAIN_TO_TEST_DRIFT_BREACH",
+          "TURNOVER_WITHIN_LIMIT"
+        ],
+        "promotion": "BLOCKED"
+      }
+    }
+  ],
+  "source_hash": "3d25237fbc889c96b540a1a864c5e6381fd592753d0ea4709e09a0435e55c18d"
+}

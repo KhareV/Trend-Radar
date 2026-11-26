@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.992" timestamp="2026-11-06T12:36:27.757134+05:30" hostname="MacBook-Air.local"><testcase classname="tests.test_ops_recovery_p20" name="test_exclusive_sqlite_lock_has_total_backup_deadline" time="0.093" /></testsuite></testsuites>

@@ -1,0 +1,1108 @@
+[
+ {
+  "id": "M01",
+  "result": "KILLED",
+  "meaning": "signature not verified",
+  "detail": "1 failed, 3 passed in 0.67s",
+  "note": ""
+ },
+ {
+  "id": "M02",
+  "result": "KILLED",
+  "meaning": "approval not bound to candidate digest",
+  "detail": "1 failed, 15 passed in 0.28s",
+  "note": ""
+ },
+ {
+  "id": "M03",
+  "result": "KILLED",
+  "meaning": "approval not bound to criterion",
+  "detail": "1 failed, 16 passed in 0.27s",
+  "note": ""
+ },
+ {
+  "id": "M04",
+  "result": "KILLED",
+  "meaning": "self approval allowed",
+  "detail": "1 failed, 11 passed in 0.24s",
+  "note": ""
+ },
+ {
+  "id": "M05",
+  "result": "KILLED",
+  "meaning": "trust-root pin mismatch ignored",
+  "detail": "1 failed, 14 passed in 0.29s",
+  "note": ""
+ },
+ {
+  "id": "M06",
+  "result": "KILLED",
+  "meaning": "unpinned trust root accepted",
+  "detail": "1 failed, 13 passed in 0.27s",
+  "note": ""
+ },
+ {
+  "id": "M07",
+  "result": "KILLED",
+  "meaning": "expiry ignored",
+  "detail": "1 failed, 17 passed in 0.30s",
+  "note": ""
+ },
+ {
+  "id": "M08",
+  "result": "KILLED",
+  "meaning": "fixture approvals count as real",
+  "detail": "1 failed, 19 passed in 0.33s",
+  "note": ""
+ },
+ {
+  "id": "M09",
+  "result": "KILLED",
+  "meaning": "signer not required in trust root",
+  "detail": "1 failed, 5 passed in 0.21s",
+  "note": ""
+ },
+ {
+  "id": "M10",
+  "result": "KILLED",
+  "meaning": "key fingerprint ignored",
+  "detail": "1 failed, 9 passed in 0.25s",
+  "note": ""
+ },
+ {
+  "id": "M11",
+  "result": "KILLED",
+  "meaning": "role grant ignored",
+  "detail": "1 failed, 6 passed in 0.22s",
+  "note": ""
+ },
+ {
+  "id": "M12",
+  "result": "KILLED",
+  "meaning": "gate grant ignored",
+  "detail": "1 failed, 6 passed in 0.20s",
+  "note": ""
+ },
+ {
+  "id": "M13",
+  "result": "KILLED",
+  "meaning": "revocation ignored",
+  "detail": "1 failed, 8 passed in 0.24s",
+  "note": ""
+ },
+ {
+  "id": "M14",
+  "result": "KILLED",
+  "meaning": "oldest decision wins",
+  "detail": "1 failed, 8 passed in 0.23s",
+  "note": ""
+ },
+ {
+  "id": "M15",
+  "result": "KILLED",
+  "meaning": "evidence not verified",
+  "detail": "1 failed, 20 passed in 0.35s",
+  "note": ""
+ },
+ {
+  "id": "M16",
+  "result": "KILLED",
+  "meaning": "best role wins instead of worst",
+  "detail": "1 failed, 24 passed in 0.38s",
+  "note": ""
+ },
+ {
+  "id": "M17",
+  "result": "KILLED",
+  "meaning": "required expiry ignored",
+  "detail": "1 failed, 17 passed in 0.30s",
+  "note": ""
+ },
+ {
+  "id": "M18",
+  "result": "KILLED",
+  "meaning": "future dating ignored",
+  "detail": "1 failed, 18 passed in 0.33s",
+  "note": ""
+ },
+ {
+  "id": "M19",
+  "result": "KILLED",
+  "meaning": "integrity failure does not fail closed",
+  "detail": "1 failed, 26 passed in 0.43s",
+  "note": ""
+ },
+ {
+  "id": "M20",
+  "result": "KILLED",
+  "meaning": "manifest tamper undetected",
+  "detail": "1 failed, 26 passed in 0.41s",
+  "note": ""
+ },
+ {
+  "id": "M21",
+  "result": "KILLED",
+  "meaning": "technical evidence not bound to candidate",
+  "detail": "1 failed, 35 passed in 0.50s",
+  "note": ""
+ },
+ {
+  "id": "M22",
+  "result": "KILLED",
+  "meaning": "evidence requirements (hosted CI) ignored",
+  "detail": "1 failed, 82 passed in 0.87s",
+  "note": ""
+ },
+ {
+  "id": "M23",
+  "result": "KILLED",
+  "meaning": "progress row alteration undetected",
+  "detail": "1 failed, 31 passed in 0.47s",
+  "note": ""
+ },
+ {
+  "id": "M24",
+  "result": "KILLED",
+  "meaning": "receipt content unchecked",
+  "detail": "1 failed, 33 passed in 0.51s",
+  "note": ""
+ },
+ {
+  "id": "M25",
+  "result": "KILLED",
+  "meaning": "tier prerequisites ignored",
+  "detail": "1 failed, 2 passed in 0.29s",
+  "note": ""
+ },
+ {
+  "id": "M26",
+  "result": "KILLED",
+  "meaning": "unaccepted phase passes",
+  "detail": "1 failed, 32 passed in 0.48s",
+  "note": ""
+ },
+ {
+  "id": "M27",
+  "result": "KILLED",
+  "meaning": "flag-implied escalation ignored",
+  "detail": "1 failed, 39 passed in 0.59s",
+  "note": ""
+ },
+ {
+  "id": "M28",
+  "result": "KILLED",
+  "meaning": "tier differing from manifest allowed",
+  "detail": "1 failed, 39 passed in 0.71s",
+  "note": ""
+ },
+ {
+  "id": "M29",
+  "result": "KILLED",
+  "meaning": "ineligible tier activation allowed",
+  "detail": "1 failed, 39 passed in 0.64s",
+  "note": ""
+ },
+ {
+  "id": "M30",
+  "result": "KILLED",
+  "meaning": "fixture mode allowed in public release",
+  "detail": "1 failed, 43 passed in 0.66s",
+  "note": ""
+ },
+ {
+  "id": "M31",
+  "result": "KILLED",
+  "meaning": "scheduler allowed without deployment approval",
+  "detail": "1 failed, 43 passed in 0.61s",
+  "note": ""
+ },
+ {
+  "id": "M32",
+  "result": "KILLED",
+  "meaning": "non-approved statuses pass external gates",
+  "detail": "1 failed in 0.21s",
+  "note": ""
+ },
+ {
+  "id": "M33",
+  "result": "KILLED",
+  "meaning": "assistant principals accepted",
+  "detail": "1 failed, 10 passed in 0.31s",
+  "note": ""
+ },
+ {
+  "id": "M35",
+  "result": "KILLED",
+  "meaning": "approval-store rollback undetected",
+  "detail": "1 failed, 48 passed in 0.69s",
+  "note": ""
+ },
+ {
+  "id": "M36",
+  "result": "KILLED",
+  "meaning": "random-looking secrets in test zones tolerated / all secrets ignored",
+  "detail": "1 failed, 7 passed, 1 deselected in 1.54s",
+  "note": ""
+ },
+ {
+  "id": "M37",
+  "result": "KILLED",
+  "meaning": "post-freeze records change identity",
+  "detail": "1 failed, 6 passed, 1 deselected in 1.47s",
+  "note": ""
+ },
+ {
+  "id": "M38",
+  "result": "KILLED",
+  "meaning": "assembly into the source tree allowed",
+  "detail": "1 failed, 11 passed, 1 deselected in 2.36s",
+  "note": ""
+ },
+ {
+  "id": "M39",
+  "result": "KILLED",
+  "meaning": "injected extra file undetected",
+  "detail": "1 failed, 10 passed, 1 deselected in 2.16s",
+  "note": ""
+ },
+ {
+  "id": "M40",
+  "result": "KILLED",
+  "meaning": "symlink escape included",
+  "detail": "1 failed, 2 passed, 1 deselected in 0.50s",
+  "note": ""
+ },
+ {
+  "id": "M41",
+  "result": "NOT_APPLICABLE",
+  "meaning": "private-key bodies ignored",
+  "detail": "pattern occurs 0x",
+  "note": ""
+ },
+ {
+  "id": "M42",
+  "result": "KILLED",
+  "meaning": "env files included",
+  "detail": "1 failed, 14 passed, 1 deselected in 2.45s",
+  "note": ""
+ },
+ {
+  "id": "M43",
+  "result": "NOT_APPLICABLE",
+  "meaning": "modified file undetected by verify_tree",
+  "detail": "pattern occurs 0x",
+  "note": ""
+ },
+ {
+  "id": "M34",
+  "result": "KILLED",
+  "meaning": "candidate id can be a git sha",
+  "detail": "1 failed, 29 passed in 0.47s",
+  "note": ""
+ },
+ {
+  "id": "N03",
+  "result": "KILLED",
+  "meaning": "approver valid_from ignored",
+  "detail": "1 failed, 7 passed in 0.21s",
+  "note": ""
+ },
+ {
+  "id": "N04",
+  "result": "KILLED",
+  "meaning": "approver valid_until ignored",
+  "detail": "1 failed, 7 passed in 0.25s",
+  "note": ""
+ },
+ {
+  "id": "N05",
+  "result": "KILLED",
+  "meaning": "self-approval check case-sensitive",
+  "detail": "1 failed, 76 passed in 0.81s",
+  "note": ""
+ },
+ {
+  "id": "N06",
+  "result": "KILLED",
+  "meaning": "mixed synthetic evidence treated as fixture-only (stricter)",
+  "detail": "1 failed, 133 passed in 2.44s",
+  "note": ""
+ },
+ {
+  "id": "N09",
+  "result": "KILLED",
+  "meaning": "same-sequence conflict keyed on decision only",
+  "detail": "1 failed, 61 passed in 0.72s",
+  "note": ""
+ },
+ {
+  "id": "N12",
+  "result": "KILLED",
+  "meaning": "latest expiry reported",
+  "detail": "1 failed, 134 passed in 2.57s",
+  "note": ""
+ },
+ {
+  "id": "N14",
+  "result": "KILLED",
+  "meaning": "evidence outside the root accepted",
+  "detail": "1 failed, 79 passed in 0.99s",
+  "note": ""
+ },
+ {
+  "id": "N16",
+  "result": "KILLED",
+  "meaning": "missing key not a named reason",
+  "detail": "1 failed, 75 passed in 0.84s",
+  "note": ""
+ },
+ {
+  "id": "N17",
+  "result": "KILLED",
+  "meaning": "severity order EXPIRED/FIXTURE_ONLY swapped",
+  "detail": "1 failed, 77 passed in 0.97s",
+  "note": ""
+ },
+ {
+  "id": "N18",
+  "result": "KILLED",
+  "meaning": "severity order REVOKED/INVALID swapped",
+  "detail": "1 failed, 135 passed in 2.59s",
+  "note": ""
+ },
+ {
+  "id": "N19",
+  "result": "KILLED",
+  "meaning": "duplicate progress row not flagged",
+  "detail": "1 failed, 84 passed in 0.98s",
+  "note": ""
+ },
+ {
+  "id": "N20",
+  "result": "KILLED",
+  "meaning": "ACCEPTED matches a prefix",
+  "detail": "1 failed, 85 passed in 0.98s",
+  "note": ""
+ },
+ {
+  "id": "N21",
+  "result": "KILLED",
+  "meaning": "manifest FAIL ignored",
+  "detail": "1 failed, 81 passed in 1.03s",
+  "note": ""
+ },
+ {
+  "id": "N24",
+  "result": "KILLED",
+  "meaning": "flag truthiness only '1'",
+  "detail": "1 failed, 38 passed in 0.64s",
+  "note": ""
+ },
+ {
+  "id": "N25",
+  "result": "KILLED",
+  "meaning": "scheduler parser strips (disagrees with the app)",
+  "detail": "1 failed, 97 passed in 1.95s",
+  "note": ""
+ },
+ {
+  "id": "N28",
+  "result": "KILLED",
+  "meaning": "LLM extraction flag unknown to preflight",
+  "detail": "1 failed, 116 passed in 2.43s",
+  "note": ""
+ },
+ {
+  "id": "N34",
+  "result": "KILLED",
+  "meaning": "integrity override keeps the old status",
+  "detail": "1 failed, 86 passed in 0.92s",
+  "note": ""
+ },
+ {
+  "id": "N35",
+  "result": "KILLED",
+  "meaning": "canonical JSON unsorted",
+  "detail": "1 failed in 0.27s",
+  "note": ""
+ },
+ {
+  "id": "N36",
+  "result": "KILLED",
+  "meaning": "canonical JSON not ascii",
+  "detail": "1 failed, 87 passed in 1.04s",
+  "note": ""
+ },
+ {
+  "id": "N37",
+  "result": "KILLED",
+  "meaning": "canonical JSON with spaces",
+  "detail": "1 failed in 0.27s",
+  "note": ""
+ },
+ {
+  "id": "N38",
+  "result": "KILLED",
+  "meaning": "evidence links dropped",
+  "detail": "1 failed, 79 passed in 0.79s",
+  "note": ""
+ },
+ {
+  "id": "S01",
+  "result": "KILLED",
+  "meaning": "one person may satisfy two roles",
+  "detail": "1 failed, 63 passed in 0.85s",
+  "note": ""
+ },
+ {
+  "id": "S02",
+  "result": "KILLED",
+  "meaning": "unbounded approval lifetime",
+  "detail": "1 failed, 62 passed in 0.71s",
+  "note": ""
+ },
+ {
+  "id": "S03",
+  "result": "KILLED",
+  "meaning": "manifest binding ignored",
+  "detail": "1 failed, 56 passed in 0.77s",
+  "note": ""
+ },
+ {
+  "id": "S04",
+  "result": "KILLED",
+  "meaning": "gate catalogue not checked against the compiled one",
+  "detail": "1 failed, 49 passed in 0.68s",
+  "note": ""
+ },
+ {
+  "id": "S05",
+  "result": "KILLED",
+  "meaning": "catalogue digest not compared to the manifest",
+  "detail": "1 failed, 55 passed in 0.74s",
+  "note": ""
+ },
+ {
+  "id": "S06",
+  "result": "KILLED",
+  "meaning": "evidence for another gate accepted",
+  "detail": "1 failed, 80 passed in 0.89s",
+  "note": ""
+ },
+ {
+  "id": "S07",
+  "result": "KILLED",
+  "meaning": "evidence requirement type-loose",
+  "detail": "1 failed, 82 passed in 0.90s",
+  "note": ""
+ },
+ {
+  "id": "S08",
+  "result": "KILLED",
+  "meaning": "receipt not bound to its phase by location",
+  "detail": "1 failed, 136 passed in 2.58s",
+  "note": ""
+ },
+ {
+  "id": "S09",
+  "result": "KILLED",
+  "meaning": "gate grant matches a string prefix",
+  "detail": "1 failed, 64 passed in 0.84s",
+  "note": ""
+ },
+ {
+  "id": "S10",
+  "result": "KILLED",
+  "meaning": "principal screening case-sensitive",
+  "detail": "1 failed, 65 passed in 0.98s",
+  "note": ""
+ },
+ {
+  "id": "S11",
+  "result": "EQUIVALENT",
+  "meaning": "signature compare not constant-time/bytes (crashes on non-ASCII is fine, equality otherwise)",
+  "detail": "161 passed in 3.34s",
+  "note": "constant-time comparison is a timing property; for ASCII signatures the plain comparison is semantically identical"
+ },
+ {
+  "id": "S12",
+  "result": "KILLED",
+  "meaning": "scan/scheduler flags never refused",
+  "detail": "1 failed, 43 passed in 0.68s",
+  "note": ""
+ },
+ {
+  "id": "S13",
+  "result": "KILLED",
+  "meaning": "unknown TR_ flags tolerated",
+  "detail": "1 failed, 127 passed in 2.58s",
+  "note": ""
+ },
+ {
+  "id": "S14",
+  "result": "KILLED",
+  "meaning": "flags differing from the manifest tolerated",
+  "detail": "1 failed, 131 passed in 2.69s",
+  "note": ""
+ },
+ {
+  "id": "S15",
+  "result": "KILLED",
+  "meaning": "external delivery flag tolerated",
+  "detail": "1 failed, 112 passed in 2.36s",
+  "note": ""
+ },
+ {
+  "id": "C01",
+  "result": "KILLED",
+  "meaning": "post-freeze AGENTS.md typo",
+  "detail": "1 failed, 54 passed, 1 deselected in 8.15s",
+  "note": ""
+ },
+ {
+  "id": "C02",
+  "result": "KILLED",
+  "meaning": "post-freeze evaluation.json typo",
+  "detail": "1 failed, 51 passed, 1 deselected in 7.58s",
+  "note": ""
+ },
+ {
+  "id": "C03",
+  "result": "KILLED",
+  "meaning": "post-freeze controller typo",
+  "detail": "1 failed, 55 passed, 1 deselected in 8.42s",
+  "note": ""
+ },
+ {
+  "id": "C06",
+  "result": "KILLED",
+  "meaning": "dist directory not denied",
+  "detail": "1 failed, 69 passed, 1 deselected in 11.05s",
+  "note": ""
+ },
+ {
+  "id": "C07",
+  "result": "KILLED",
+  "meaning": "*.key not denied",
+  "detail": "1 failed, 21 passed, 1 deselected in 3.58s",
+  "note": ""
+ },
+ {
+  "id": "C09",
+  "result": "KILLED",
+  "meaning": "ghp_ pattern dropped",
+  "detail": "1 failed, 87 passed, 1 deselected in 13.43s",
+  "note": ""
+ },
+ {
+  "id": "C10",
+  "result": "KILLED",
+  "meaning": "sk- pattern dropped",
+  "detail": "1 failed, 85 passed, 1 deselected in 12.53s",
+  "note": ""
+ },
+ {
+  "id": "C11",
+  "result": "KILLED",
+  "meaning": "xox pattern dropped",
+  "detail": "1 failed, 37 passed, 1 deselected in 5.24s",
+  "note": ""
+ },
+ {
+  "id": "C13",
+  "result": "KILLED",
+  "meaning": "no canary zones",
+  "detail": "1 failed, 7 passed, 1 deselected in 2.01s",
+  "note": ""
+ },
+ {
+  "id": "C14",
+  "result": "KILLED",
+  "meaning": "repeated-char filler not recognised",
+  "detail": "1 failed, 89 passed, 1 deselected in 13.07s",
+  "note": ""
+ },
+ {
+  "id": "C17",
+  "result": "NOT_APPLICABLE",
+  "meaning": "assembly recreates symlinks",
+  "detail": "pattern occurs 0x",
+  "note": ""
+ },
+ {
+  "id": "C22",
+  "result": "NOT_APPLICABLE",
+  "meaning": "per-user/info excludes honoured",
+  "detail": "pattern occurs 0x",
+  "note": ""
+ },
+ {
+  "id": "C23",
+  "result": "KILLED",
+  "meaning": "nested repository not a blocker",
+  "detail": "1 failed, 46 passed, 1 deselected in 6.59s",
+  "note": ""
+ },
+ {
+  "id": "C24",
+  "result": "KILLED",
+  "meaning": "assembly ignores blockers",
+  "detail": "1 failed, 2 passed, 1 deselected in 0.57s",
+  "note": ""
+ },
+ {
+  "id": "C25",
+  "result": "KILLED",
+  "meaning": "assembly accepts hostile paths",
+  "detail": "1 failed, 3 passed, 1 deselected in 0.99s",
+  "note": ""
+ },
+ {
+  "id": "C26",
+  "result": "KILLED",
+  "meaning": "symlink to denied target included",
+  "detail": "1 failed, 45 passed, 1 deselected in 6.60s",
+  "note": ""
+ },
+ {
+  "id": "C27",
+  "result": "KILLED",
+  "meaning": "only exact .env denied",
+  "detail": "1 failed, 14 passed, 1 deselected in 2.51s",
+  "note": ""
+ },
+ {
+  "id": "C28",
+  "result": "KILLED",
+  "meaning": "denial case-sensitive",
+  "detail": "1 failed, 16 passed, 1 deselected in 2.76s",
+  "note": ""
+ },
+ {
+  "id": "C29",
+  "result": "KILLED",
+  "meaning": "verify-tree ignores some extras",
+  "detail": "1 failed, 66 passed, 1 deselected in 10.84s",
+  "note": ""
+ },
+ {
+  "id": "C30",
+  "result": "KILLED",
+  "meaning": "no overlap between scan chunks",
+  "detail": "1 failed, 42 passed, 1 deselected in 5.99s",
+  "note": ""
+ },
+ {
+  "id": "T01",
+  "result": "KILLED",
+  "meaning": "keyring/floors may live inside the worktree",
+  "detail": "1 failed, 5 passed in 6.99s",
+  "note": ""
+ },
+ {
+  "id": "T03",
+  "result": "KILLED",
+  "meaning": "preflight always exits 0",
+  "detail": "1 failed, 3 passed in 5.25s",
+  "note": ""
+ },
+ {
+  "id": "T04",
+  "result": "NOT_APPLICABLE",
+  "meaning": "verify-tree always exits 0",
+  "detail": "pattern occurs 0x",
+  "note": ""
+ },
+ {
+  "id": "T05",
+  "result": "KILLED",
+  "meaning": "manifest builds despite blockers",
+  "detail": "1 failed, 8 passed in 10.38s",
+  "note": ""
+ },
+ {
+  "id": "T06",
+  "result": "KILLED",
+  "meaning": "CLI ignores sequence floors",
+  "detail": "1 failed, 3 passed in 4.39s",
+  "note": ""
+ },
+ {
+  "id": "T07",
+  "result": "KILLED",
+  "meaning": "preflight ignores the environment",
+  "detail": "1 failed, 3 passed in 6.26s",
+  "note": ""
+ },
+ {
+  "id": "T08",
+  "result": "KILLED",
+  "meaning": "preflight ignores public mode",
+  "detail": "1 failed, 3 passed in 5.31s",
+  "note": ""
+ },
+ {
+  "id": "T09",
+  "result": "KILLED",
+  "meaning": "CLI never observes the live tree",
+  "detail": "1 failed in 3.41s",
+  "note": ""
+ },
+ {
+  "id": "T10",
+  "result": "KILLED",
+  "meaning": "past --now accepted",
+  "detail": "1 failed, 6 passed in 7.36s",
+  "note": ""
+ },
+ {
+  "id": "T11",
+  "result": "KILLED",
+  "meaning": "trust-root pin hard-coded to the loaded root",
+  "detail": "1 failed in 3.46s",
+  "note": ""
+ },
+ {
+  "id": "T12",
+  "result": "KILLED",
+  "meaning": "candidate exits 0 with blockers",
+  "detail": "1 failed, 8 passed in 8.74s",
+  "note": ""
+ },
+ {
+  "id": "T13",
+  "result": "KILLED",
+  "meaning": "assemble failure exits 0",
+  "detail": "1 failed, 8 passed in 8.68s",
+  "note": ""
+ },
+ {
+  "id": "R01",
+  "result": "KILLED",
+  "meaning": "recorder accepts external gates",
+  "detail": "1 failed, 9 passed in 9.22s",
+  "note": ""
+ },
+ {
+  "id": "R02",
+  "result": "KILLED",
+  "meaning": "recorder ignores drift",
+  "detail": "1 failed, 9 passed in 9.68s",
+  "note": ""
+ },
+ {
+  "id": "R03",
+  "result": "KILLED",
+  "meaning": "recorder may self-assert reproduction",
+  "detail": "1 failed, 11 passed in 11.16s",
+  "note": ""
+ },
+ {
+  "id": "R04",
+  "result": "KILLED",
+  "meaning": "reproduction passes whatever happened",
+  "detail": "1 failed, 11 passed in 10.90s",
+  "note": ""
+ },
+ {
+  "id": "Q01",
+  "result": "KILLED",
+  "meaning": "ignored directories are not judged (a self-ignoring .gitignore hides code)",
+  "detail": "1 failed, 132 passed, 1 deselected in 18.30s",
+  "note": ""
+ },
+ {
+  "id": "Q02",
+  "result": "KILLED",
+  "meaning": "credential-class files are silently omitted",
+  "detail": "1 failed, 45 passed, 1 deselected in 6.48s",
+  "note": ""
+ },
+ {
+  "id": "Q03",
+  "result": "KILLED",
+  "meaning": "pickles and pyc files are silently omitted",
+  "detail": "1 failed, 136 passed, 1 deselected in 18.55s",
+  "note": ""
+ },
+ {
+  "id": "Q04",
+  "result": "NOT_APPLICABLE",
+  "meaning": "symlinks the digest cannot see through are not blockers",
+  "detail": "pattern occurs 2x",
+  "note": ""
+ },
+ {
+  "id": "Q05",
+  "result": "KILLED",
+  "meaning": "code under the real-data directory is excluded as data",
+  "detail": "1 failed, 138 passed, 1 deselected in 19.41s",
+  "note": ""
+ },
+ {
+  "id": "Q06",
+  "result": "KILLED",
+  "meaning": "ignored directories are not judged by their contents",
+  "detail": "1 failed, 139 passed, 1 deselected in 19.86s",
+  "note": ""
+ },
+ {
+  "id": "Q07",
+  "result": "KILLED",
+  "meaning": "wrapped or escaped private keys outside test zones are not found",
+  "detail": "1 failed, 177 passed, 1 deselected in 23.62s",
+  "note": ""
+ },
+ {
+  "id": "Q08",
+  "result": "KILLED",
+  "meaning": "prose after a PEM header counts as a key body",
+  "detail": "1 failed, 144 passed, 1 deselected in 19.65s",
+  "note": ""
+ },
+ {
+  "id": "Q09",
+  "result": "KILLED",
+  "meaning": "a re-hashed file list is accepted with the original digest",
+  "detail": "1 failed, 12 passed, 1 deselected in 2.62s",
+  "note": ""
+ },
+ {
+  "id": "Q10",
+  "result": "KILLED",
+  "meaning": "verify-tree ignores the exec bit",
+  "detail": "1 failed, 146 passed, 1 deselected in 20.16s",
+  "note": ""
+ },
+ {
+  "id": "Q11",
+  "result": "KILLED",
+  "meaning": "assembly ignores a changed exec bit",
+  "detail": "1 failed, 146 passed, 1 deselected in 19.67s",
+  "note": ""
+ },
+ {
+  "id": "Q12",
+  "result": "KILLED",
+  "meaning": "a repository config that can run a program is inspected anyway",
+  "detail": "1 failed, 147 passed, 1 deselected in 14.59s",
+  "note": ""
+ },
+ {
+  "id": "Q13",
+  "result": "KILLED",
+  "meaning": "GIT_* variables from the caller steer git",
+  "detail": "1 failed, 152 passed, 1 deselected in 19.96s",
+  "note": ""
+ },
+ {
+  "id": "Q14",
+  "result": "KILLED",
+  "meaning": "the global git config is read",
+  "detail": "1 failed, 152 passed, 1 deselected in 19.81s",
+  "note": ""
+ },
+ {
+  "id": "Q15",
+  "result": "KILLED",
+  "meaning": "modified files are not detected by hashing",
+  "detail": "1 failed, 1 deselected in 0.61s",
+  "note": ""
+ },
+ {
+  "id": "Q16",
+  "result": "KILLED",
+  "meaning": "a nested node_modules hides extra files from verify-tree",
+  "detail": "1 failed, 154 passed, 1 deselected in 20.22s",
+  "note": ""
+ },
+ {
+  "id": "Q17",
+  "result": "KILLED",
+  "meaning": "an unreadable directory is skipped silently",
+  "detail": "1 failed, 155 passed, 1 deselected in 21.93s",
+  "note": ""
+ },
+ {
+  "id": "Q18",
+  "result": "KILLED",
+  "meaning": "one role's floor silences the warning for the whole gate",
+  "detail": "1 failed, 153 passed in 2.63s",
+  "note": ""
+ },
+ {
+  "id": "Q19",
+  "result": "KILLED",
+  "meaning": "a boolean floor counts as protection",
+  "detail": "1 failed, 150 passed in 3.08s",
+  "note": ""
+ },
+ {
+  "id": "Q20",
+  "result": "KILLED",
+  "meaning": "role separation compares key labels, not key material",
+  "detail": "1 failed, 160 passed in 3.21s",
+  "note": ""
+ },
+ {
+  "id": "Q21",
+  "result": "KILLED",
+  "meaning": "the release tool's own variables trip the unknown-flag check",
+  "detail": "1 failed, 3 passed in 6.37s",
+  "note": ""
+ },
+ {
+  "id": "Q22",
+  "result": "KILLED",
+  "meaning": "nothing needs to be bound to an approved digest",
+  "detail": "1 failed, 18 passed in 14.35s",
+  "note": ""
+ },
+ {
+  "id": "Q23",
+  "result": "KILLED",
+  "meaning": "a candidate that differs from the approved digest is accepted",
+  "detail": "1 failed, 18 passed in 14.54s",
+  "note": ""
+ },
+ {
+  "id": "Q24",
+  "result": "KILLED",
+  "meaning": "--require-tier never fails",
+  "detail": "1 failed, 22 passed in 15.90s",
+  "note": ""
+ },
+ {
+  "id": "Q25",
+  "result": "KILLED",
+  "meaning": "invalid floors are accepted",
+  "detail": "1 failed, 21 passed in 15.44s",
+  "note": ""
+ },
+ {
+  "id": "Q26",
+  "result": "KILLED",
+  "meaning": "reproduce links may stand in for source directories",
+  "detail": "1 failed, 15 passed in 12.37s",
+  "note": ""
+ },
+ {
+  "id": "Q27",
+  "result": "KILLED",
+  "meaning": "drills pass without naming a stable candidate",
+  "detail": "1 failed, 12 passed, 1 deselected in 3.85s",
+  "note": ""
+ },
+ {
+  "id": "U15",
+  "result": "KILLED",
+  "meaning": "the rehearsal parser only understands one-line JSON",
+  "detail": "1 failed, 14 passed, 1 deselected in 3.44s",
+  "note": ""
+ },
+ {
+  "id": "Q28",
+  "result": "KILLED",
+  "meaning": "drills inherit the whole environment",
+  "detail": "1 failed, 13 passed, 1 deselected in 3.44s",
+  "note": ""
+ },
+ {
+  "id": "U01",
+  "result": "KILLED",
+  "meaning": "no reconciliation walk of the real directory",
+  "detail": "1 failed, 158 passed, 1 deselected in 19.86s",
+  "note": ""
+ },
+ {
+  "id": "U02",
+  "result": "KILLED",
+  "meaning": "a nested node_modules hides source from the ignored-directory judgement",
+  "detail": "1 failed, 160 passed, 1 deselected in 19.74s",
+  "note": ""
+ },
+ {
+  "id": "U03",
+  "result": "EQUIVALENT",
+  "meaning": "core.worktree is not refused",
+  "detail": "178 passed, 1 deselected in 21.28s",
+  "note": "defence in depth: dropping the `core.worktree` key from the refused configuration changes nothing observable because the repository-identity check (top level, bareness, git dir) refuses the same redirection, and the reconciliation walk blocks the unlisted file even if both were bypassed; each layer is exercised by its own test (U04, U01)"
+ },
+ {
+  "id": "U04",
+  "result": "KILLED",
+  "meaning": "the repository-identity check is removed entirely (a subdirectory is accepted as its own root)",
+  "detail": "1 failed, 159 passed, 1 deselected in 19.42s",
+  "note": ""
+ },
+ {
+  "id": "U05",
+  "result": "KILLED",
+  "meaning": "real-data files are not secret-scanned",
+  "detail": "1 failed, 163 passed, 1 deselected in 20.79s",
+  "note": ""
+ },
+ {
+  "id": "U06",
+  "result": "KILLED",
+  "meaning": "assembly copies setuid and world-writable bits",
+  "detail": "1 failed, 165 passed, 1 deselected in 22.21s",
+  "note": ""
+ },
+ {
+  "id": "U07",
+  "result": "KILLED",
+  "meaning": "html under the real-data directory is excluded as data",
+  "detail": "1 failed, 163 passed, 1 deselected in 21.08s",
+  "note": ""
+ },
+ {
+  "id": "U08",
+  "result": "KILLED",
+  "meaning": "bytecode in __pycache__ is ignored by verify-tree",
+  "detail": "1 failed, 154 passed, 1 deselected in 20.49s",
+  "note": ""
+ },
+ {
+  "id": "U09",
+  "result": "KILLED",
+  "meaning": "a nested .git directory is skipped silently",
+  "detail": "1 failed, 162 passed, 1 deselected in 20.90s",
+  "note": ""
+ },
+ {
+  "id": "U10",
+  "result": "KILLED",
+  "meaning": "a symlink at a record path is not a blocker",
+  "detail": "1 failed, 164 passed, 1 deselected in 21.57s",
+  "note": ""
+ },
+ {
+  "id": "U11",
+  "result": "KILLED",
+  "meaning": "an unassemblable file name is not a blocker",
+  "detail": "1 failed, 166 passed, 1 deselected in 21.73s",
+  "note": ""
+ },
+ {
+  "id": "U12",
+  "result": "KILLED",
+  "meaning": "keys behind unusual separators are not found",
+  "detail": "1 failed, 167 passed, 1 deselected in 21.50s",
+  "note": ""
+ },
+ {
+  "id": "U13",
+  "result": "KILLED",
+  "meaning": "--require-tier ignores missing rollback protection",
+  "detail": "1 failed, 27 passed in 19.24s",
+  "note": ""
+ },
+ {
+  "id": "U14",
+  "result": "KILLED",
+  "meaning": "drills pass although the candidate changed while they ran",
+  "detail": "1 failed, 12 passed, 1 deselected in 4.06s",
+  "note": ""
+ }
+]

@@ -1,0 +1,32 @@
+{
+  "reviewer": "/root/p19_evidence_review",
+  "routing": "tr_critical_reviewer_sol / gpt-6.1-sol high",
+  "status": "COMPLETED_SCOPED_STATIC_PASS",
+  "timestamp_utc": "2026-11-05T09:30:23.488416+00:00",
+  "tests_executed_by_reviewer": false,
+  "logs_read": {
+    "nov5-focused-final-r2.log/xml": "315PASS; before later security-only repairs"
+  },
+  "findings": "SonnetF1-F11 and Opus evidence-adjacent findings rechecked repaired; no remaining mandatory evidence/provenance/quant defect in current source. Historical coverage/alert clocks/ratio units/P11 inference; stored invalid-test refusal, controls/uncertainty/Sharpe; two-pass budgets/strict thresholds/truncation/stale; inventory-bound numeric/excerpt/identity/vintage/current rights/counterevidence; read-only P16/P17 and no P18 dependency/predictive promotion.",
+  "scope": "Synthetic/mock static review only; final regressions and owner acceptance separate. No tests/servers/providers/network calls executed.",
+  "source_hashes": {
+    "backend/app/ai/__init__.py": "e0cae364946e48e057550e425dfa8e93d61e3bfb71d20effeec74c0a4ff62bf0",
+    "backend/app/ai/authorization.py": "8967f5d094303f30b55a8c23932d1bde4e37022a2c14e1e1a6cfed2a8887aa50",
+    "backend/app/ai/budget.py": "7ca2699c91497e2d3028e1cab9098025e5cc6f329855a1911e60ae3077113fd7",
+    "backend/app/ai/contracts.py": "7c4a8cb4cc0ee37eb6cff3fbdcec3c04e09c429af4416a1d04e0d48fc7cbc155",
+    "backend/app/ai/evidence.py": "b27ea877540fe4ce8ec8c4bf38ec331cdc52dff4090dc8f2be2ac6f9add1004a",
+    "backend/app/ai/logging.py": "99e7c0bfee112e1b7ca7eae1643b53e0422f0a32672a947ef7a53acb6531237a",
+    "backend/app/ai/planner.py": "da53ea84fa8a837b737d26b83f50d7d60d6d088e5d494daafab78302c53f9755",
+    "backend/app/ai/policy.py": "d3f1b3769a022705c6b897fd8379a22b3778dd6e01f73157ea360d5cb3de35a3",
+    "backend/app/ai/providers.py": "6ebd8950bfc90c4e94588d42003f673874c54726d1281faf5c53ccdefaeec042",
+    "backend/app/ai/safety.py": "7973f43124f1071bfa124d870e0d3ecde47fea9cecb87700f733e403aaa0c4e8",
+    "backend/app/ai/service.py": "fc62c17370ede0c6dfddfc653554c90b451774f84d4c1fd10802bac98188b24e",
+    "backend/app/ai/sessions.py": "f264602d629d548f627f7b6fd20938623cf9d86552b19c77fb4e7799d148109c",
+    "backend/app/ai/store.py": "949b8c7bc6d0f02b57bf09c7bdbd13fa13a6ca5f724efd791181e7da974fa1ed",
+    "backend/app/ai/tools.py": "75c132ebb78c78733229384cfa663f7910a599182fa28f0972b450f616b5f2da",
+    "backend/app/ai/workers.py": "38d3cb3cd6fcd716782a1f0449972c23a21e76a35f435a9776be74409ab47d8d",
+    "backend/app/api/assistant_routes.py": "640e72ee5567b6fee521bbb1b5c2c4dc18996a17c013abb241d572c88bedb475",
+    "backend/app/main.py": "91c59e7555ceb46eaa38da0de2c382a834be61c8c200710ceca7dd09794145e1"
+  },
+  "token_usage": "Not exposed by collaboration tool; not invented."
+}

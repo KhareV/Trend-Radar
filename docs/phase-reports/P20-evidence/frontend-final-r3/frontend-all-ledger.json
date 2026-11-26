@@ -1,0 +1,31 @@
+[
+  {
+    "gate": "unit",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-unit.config.ts",
+      "--workers=4"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 376.39,
+    "log": "unit.log"
+  },
+  {
+    "gate": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 16.05,
+    "log": "lint.log"
+  }
+]

@@ -11,6 +11,7 @@ dist/
 build/
 *.egg
 .venv/
+backend/.venv312/
 venv/
 env/
 .env
@@ -36,6 +37,8 @@ node_modules/
 .next/
 out/
 .turbo/
+frontend/test-results/
+frontend/playwright-report/
 
 # OS
 .DS_Store
@@ -52,3 +55,7 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 .zcode/
+
+# forecasting research artifacts derived from provider data (per-listing inventory): keep local
+docs/forecasting/data-coverage.csv
+docs/forecasting/data-coverage.json

@@ -39,7 +39,7 @@ export interface StockDetail {
   vcp_contractions:     number | null;
   vcp_pivot:            number | null;
   vcp_score:            number | null;
-  mansfield_stage2:     boolean | null;
+  mansfield_stage2:     boolean | 0 | 1 | null;   // saved v1 records store SQLite booleans as 0 or 1
   mansfield_rs:         number | null;
   mansfield_score:      number | null;
   high_proximity:       number | null;
@@ -48,8 +48,8 @@ export interface StockDetail {
   frog_in_pan_score:    number | null;
   risk_adj_momentum:    number | null;
   risk_adj_score:       number | null;
-  volume_surge:         boolean | null;
-  pocket_pivot:         boolean | null;
+  volume_surge:         boolean | 0 | 1 | null;
+  pocket_pivot:         boolean | 0 | 1 | null;
   volume_score:         number | null;
   adx:                  number | null;
   adx_score:            number | null;

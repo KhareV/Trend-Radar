@@ -24,7 +24,7 @@ function Row({ label, value, sub }: { label: string; value: string; sub?: string
     <div className="flex items-start justify-between border-b border-border py-2 last:border-0">
       <div>
         <div className="text-sm text-muted">{label}</div>
-        {sub && <div className="text-xs text-muted/60">{sub}</div>}
+        {sub && <div className="text-xs text-muted">{sub}</div>}
       </div>
       <span className="font-mono text-sm font-medium">{value}</span>
     </div>

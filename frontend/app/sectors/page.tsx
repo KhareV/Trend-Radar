@@ -7,11 +7,12 @@ import { fmtNum } from "@/lib/format";
 import Link from "next/link";
 import clsx from "clsx";
 import { TrendingUp, ChevronRight } from "lucide-react";
+import V2SectorsClient from "./V2SectorsClient";
 
 interface SectorStats {
   sector:         string;
   count:          number;
-  avgScore:       number;
+  avgScore:       number | null;
   ttPasses:       number;
   vcpCount:       number;
   avgPrice:       number | null;
@@ -30,11 +31,12 @@ function aggregate(rows: LeaderboardRow[]): SectorStats[] {
     .map(([sector, list]) => {
       const tt  = list.filter((r) => !!r.trend_template_pass).length;
       const vcp = list.filter((r) => !!r.vcp_detected).length;
-      const avg = list.reduce((s, r) => s + (r.composite_score ?? 0), 0) / list.length;
-      const avgPrice =
-        list.reduce((s, r) => s + (r.last_price ?? 0), 0) / list.length;
-      const top = list.reduce<LeaderboardRow | null>(
-        (best, r) => (best == null || (r.composite_score ?? 0) > (best.composite_score ?? 0) ? r : best),
+      const scored = list.filter(r => r.composite_score != null);
+      const priced = list.filter(r => r.last_price != null);
+      const avg = scored.length ? scored.reduce((s, r) => s + r.composite_score!, 0) / scored.length : null;
+      const avgPrice = priced.length ? priced.reduce((s, r) => s + r.last_price!, 0) / priced.length : null;
+      const top = scored.reduce<LeaderboardRow | null>(
+        (best, r) => (best == null || r.composite_score! > best.composite_score! ? r : best),
         null,
       );
       return {
@@ -45,19 +47,21 @@ function aggregate(rows: LeaderboardRow[]): SectorStats[] {
           : null,
       };
     })
-    .sort((a, b) => b.avgScore - a.avgScore);
+    .sort((a, b) => a.avgScore == null ? (b.avgScore == null ? a.sector.localeCompare(b.sector) : 1) : b.avgScore == null ? -1 : b.avgScore - a.avgScore || a.sector.localeCompare(b.sector));
 }
 
-export default function SectorsPage() {
+function LegacySectorsPage() {
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
+  const [error, setError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     fetchLeaderboard({ limit: 500 })
       .then((data) => { if (!cancelled) setRows(data); })
-      .catch(() => { if (!cancelled) setRows([]); });
+      .catch(() => { if (!cancelled) { setRows([]); setError(true); } });
     return () => { cancelled = true; };
-  }, []);
+  }, [retryKey]);
 
   const sectors = useMemo(() => aggregate(rows ?? []), [rows]);
   const loading = rows === null;
@@ -67,7 +71,7 @@ export default function SectorsPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tightest text-text">Sectors</h1>
         <p className="mt-1 text-sm text-muted">
-          Aggregated momentum metrics for every sector in the current scan.
+          {process.env.NEXT_PUBLIC_TR_UNIFIED === "1" ? "Average scores and setup counts for each sector of your saved scan. These describe past price behaviour only." : "Descriptive metrics for returned legacy rows only. Full universe coverage is unverified."}
         </p>
       </div>
 
@@ -75,13 +79,15 @@ export default function SectorsPage() {
         <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-surface">
           <p className="text-sm text-muted">Loading…</p>
         </div>
+      ) : error ? (
+        <div role="alert" className="rounded-xl border border-border bg-surface p-6 text-sm text-muted">Sector data is unavailable. <button type="button" className="ml-2 min-h-11 rounded border border-border px-3 text-text" onClick={() => { setRows(null); setError(false); setRetryKey(key => key + 1); }}>Retry</button></div>
       ) : sectors.length === 0 ? (
         <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-surface">
-          <p className="text-sm text-muted">No sector data yet — run a scan first.</p>
+          <p className="text-sm text-muted">No sector rows are available in the current source.</p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-card">
-          <div className="overflow-x-auto">
+        <div className="min-w-0 max-w-full overflow-hidden rounded-xl border border-border bg-surface shadow-card">
+          <div role="region" aria-label="Sectors table, scroll for more columns" tabIndex={0} className="relative w-full min-w-0 max-w-full overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border/60 text-left text-xs uppercase tracking-wider text-muted">
@@ -91,7 +97,7 @@ export default function SectorsPage() {
                   <th className="px-4 py-3 text-right">TT Pass</th>
                   <th className="hidden px-4 py-3 text-right sm:table-cell">VCP</th>
                   <th className="hidden px-4 py-3 lg:table-cell">Top stock</th>
-                  <th className="px-4 py-3" />
+                  <th className="px-4 py-3"><span className="sr-only">View the stocks in this sector</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -105,7 +111,7 @@ export default function SectorsPage() {
                     <td className="px-4 py-3 text-right tabular-nums">
                       <span className={clsx(
                         "font-semibold",
-                        s.avgScore >= 60 ? "text-bull" : s.avgScore >= 45 ? "text-accent" : "text-warn"
+                        s.avgScore == null ? "text-muted" : s.avgScore >= 60 ? "text-bull" : s.avgScore >= 45 ? "text-accent" : "text-warn"
                       )}>
                         {fmtNum(s.avgScore, 1)}
                       </span>
@@ -154,4 +160,8 @@ export default function SectorsPage() {
       )}
     </div>
   );
+}
+
+export default function SectorsPage() {
+  return process.env.NEXT_PUBLIC_TR_V2_ENABLED === "1" && process.env.NEXT_PUBLIC_TR_UNIFIED !== "1" ? <V2SectorsClient /> : <LegacySectorsPage />;
 }

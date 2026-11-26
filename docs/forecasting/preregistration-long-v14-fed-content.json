@@ -1,0 +1,37 @@
+{
+ "schema": "TR_LONG_PREREG_V14_FED_CONTENT",
+ "registered_utc": "2026-11-21T14:49:40+00:00",
+ "registered_before": "any exposure estimate, reaction return or rank correlation involving a Fed rate-change event had been computed (only the parser, its fixture tests and the event table with its coverage had been produced)",
+ "grade": "EXPLORATORY_HISTORICAL: 2015-12 to 2026-09 events on the survivorship-reduced panel; a pilot of a content-bearing global event, not a forecast model",
+ "source": {
+  "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+  "kind": "official table of federal-funds target-rate changes (the central bank's own publication)",
+  "extraction": "deterministic parser backend/app/forecast/policyevents.py: signed change in basis points, new range in percent, effective date; raw page kept gzip with sha256, retrieval time and first-seen time (fed-rate-events.json)",
+  "dates": "the table lists EFFECTIVE dates; the statement is released about 14:00 US Eastern on the previous calendar day; the announcement date is confirmed against the stored scheduled-meeting calendar (fomc-schedule.json); emergency actions (March 2020) stay UNVERIFIED and are excluded from the primary test",
+  "historical_availability_evidence": "the release time (14:00 ET) is the institution's standard practice for scheduled meetings, not a stored first-seen timestamp of the 2015-2026 statements; the local first-seen time is the retrieval of the table (21 Nov 2026): the history is RECONSTRUCTED, labelled so",
+  "coverage": "32 exact-change events 2015-12-17 to 2026-09-17 (30 scheduled-meeting-confirmed, 2 unverified emergency cuts); rows without an exact figure (pre-2008 ranges and '...') stay missing; no duplicates (one row per effective date); novelty is the sign and size of the change itself (a 'hold' has no row and no content)"
+ },
+ "event_content_label": "the ANNOUNCED change in basis points. It is NOT a surprise: no pre-release expectation (futures, surveys) is available, so nothing here is named a surprise",
+ "clock": "the reacting Indian session is the first session whose 09:15 IST open is after the release (newsfeat.reacting_session); the origin is the session before it (a PRE-OPEN forecast made after the overnight release); the usual after-close forecast of the previous evening cannot contain the statement and is unchanged. Entry for the drift test is the OPEN of the reacting session (after the announcement), so the immediate gap is not part of the forecast target",
+ "panel": "private-data/research/pit/panel.npz (ended listings included); universes ALL and PIT250 as-of (stocks eligible at the origin close and with finite returns around the event)",
+ "variables": {
+  "x_ik": "market-adjusted reaction of stock i to event k: close(react)/close(react-1) - 1 - beta63_i * (benchmark close(react)/close(react-1) - 1), beta63 as of react-1 (panelfeat). The adjustment keeps the COMMON market shock apart from the cross-sectional reason",
+  "exposure": "beta_hat_ik = sum_j<k Delta_j * x_ij / sum_j<k Delta_j^2 over strictly earlier primary events with finite x_ij, needing >= 6 earlier events and the stock valid in at least 80% of them (learned from past events only; direction and magnitude estimated, not assumed)",
+  "Y_exec": "log(close(react+19)/open(react)) = the executable 20-session target (Y_EXEC_LOG_v1) of an origin at react-1"
+ },
+ "tests": {
+  "T1_exposure_persistence": "per event k (the 7th primary event onward) rho_k = Spearman across stocks of beta_hat_ik and x_ik * sign(Delta_k): positive when a stock's past sensitivity predicts the direction of its reaction to the next change",
+  "T2_drift": "per event k, IC_k = Spearman across stocks of beta_hat_ik * Delta_k and Y_exec: does the learned exposure to the announced change rank the next 20 sessions after the entry open?"
+ },
+ "decision_rule": {
+  "EXPOSURE_PERSISTS_UNCONFIRMED (never a validated label) for T1": "in BOTH universes: mean rho >= 0.05, mean of events positive in more than 60% of events, and the conservative p (maximum of the one-sample t and the sign test over events) < 0.025 (Bonferroni over 2 universes)",
+  "DRIFT_PROMISING_UNCONFIRMED for T2": "in BOTH universes: mean IC >= 0.03, positive in more than 60% of events and conservative p < 0.025",
+  "UNDERPOWERED": "the minimum detectable mean (80% power, one-sided 5%, from the sd of the per-event statistic and the number of events) exceeds the registered margin: the result says nothing either way",
+  "NOT_SUPPORTED": "neither of the above"
+ },
+ "variants": "primary = scheduled-meeting-confirmed events; sensitivity = adding the two unverified emergency events",
+ "not_run": "baseline (price+sector+delivery) versus company-only versus combined feature-set comparisons with a global-event column in the learned ranking ensemble (needs more events than 32 to be estimable); company disclosures with measured content beyond the earnings pilot (dividend amounts, buyback prices); RBI and other domestic policy announcements (archive NOT_RUN); expectation-based surprise measures; FX, crude and other global series",
+ "multiplicity": "four primary tests (T1, T2 x two universes), Bonferroni 0.025 within each test over two universes; global ledger family 407 + 4 = 411",
+ "confirmation": "none: any promising result would still need events after this date and a registered endpoint; a new Fed decision is a genuine out-of-sample event",
+ "sha256_of_body_without_hash": "a735557b3ab50a9a09875d347b013de8c0ed799f8984ff15eb95112c18f733df"
+}

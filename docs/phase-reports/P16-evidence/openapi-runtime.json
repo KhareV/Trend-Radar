@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "paths": 62,
+  "laboratory_paths": [
+    "/api/v2/research/capabilities",
+    "/api/v2/research/signals/validate",
+    "/api/v2/research/experiments",
+    "/api/v2/research/experiments/{experiment_id}",
+    "/api/v2/research/experiments/{experiment_id}/trials",
+    "/api/v2/research/experiments/{experiment_id}/lock",
+    "/api/v2/research/experiments/{experiment_id}/search",
+    "/api/v2/research/experiments/{experiment_id}/test",
+    "/api/v2/research/experiments/{experiment_id}/reproduce",
+    "/api/v2/research/compare",
+    "/api/v2/research/experiments/{experiment_id}/export"
+  ],
+  "code_hash": "66b48e06d717d294f650c6b69fd5cf0a37a3ff5561c788f58ec5891729e989ad",
+  "runtime": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "sqlalchemy": "2.1.6",
+    "pydantic": "2.14.2",
+    "python": "3.12.14"
+  }
+}

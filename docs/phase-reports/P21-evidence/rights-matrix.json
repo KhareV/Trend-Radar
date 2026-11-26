@@ -1,0 +1,1207 @@
+{
+ "schema": "P21_RIGHTS_MATRIX_V1",
+ "evaluated_at": "2026-11-09T06:21:25.792845+00:00",
+ "context_sources": [
+  {
+   "source_id": "nse_corporate_announcements",
+   "name": "NSE corporate announcements and statutory filings",
+   "synthetic": false,
+   "operator": "NSE",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "bse_corporate_announcements",
+   "name": "BSE corporate announcements",
+   "synthetic": false,
+   "operator": "BSE",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "company_ir_pages",
+   "name": "Company investor-relations disclosures",
+   "synthetic": false,
+   "operator": "Each issuer",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "rbi_statistics",
+   "name": "RBI statistical releases",
+   "synthetic": false,
+   "operator": "Reserve Bank of India",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "mospi_catalogue",
+   "name": "MoSPI official statistics catalogue",
+   "synthetic": false,
+   "operator": "Ministry of Statistics and Programme Implementation",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "licensed_news_vendor",
+   "name": "Licensed financial news (vendor not selected)",
+   "synthetic": false,
+   "operator": "To be chosen by the owner",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "licensed_commodity_feed",
+   "name": "Licensed commodity feed (vendor not selected)",
+   "synthetic": false,
+   "operator": "To be chosen by the owner",
+   "mode": "RIGHTS_BLOCKED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    }
+   ]
+  },
+  {
+   "source_id": "synthetic_filings",
+   "name": "Synthetic corporate filings",
+   "synthetic": true,
+   "operator": "TrendRadar fixture",
+   "mode": "SYNTHETIC_ONLY",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    }
+   ]
+  },
+  {
+   "source_id": "synthetic_financial_reports",
+   "name": "Synthetic quarterly financial reports",
+   "synthetic": true,
+   "operator": "TrendRadar fixture",
+   "mode": "SYNTHETIC_ONLY",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    }
+   ]
+  },
+  {
+   "source_id": "synthetic_ownership",
+   "name": "Synthetic shareholding and governance disclosures",
+   "synthetic": true,
+   "operator": "TrendRadar fixture",
+   "mode": "SYNTHETIC_ONLY",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    }
+   ]
+  },
+  {
+   "source_id": "synthetic_macro",
+   "name": "Synthetic official macro releases",
+   "synthetic": true,
+   "operator": "TrendRadar fixture",
+   "mode": "SYNTHETIC_ONLY",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    }
+   ]
+  },
+  {
+   "source_id": "synthetic_news",
+   "name": "Synthetic licensed news (requires a fixture key)",
+   "synthetic": true,
+   "operator": "TrendRadar fixture",
+   "mode": "UNCONFIGURED",
+   "cells": [
+    {
+     "operation": "ingest",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "retain",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_metadata",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_excerpt",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "display",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "internal_calculation",
+     "field": "document_text",
+     "allowed": true,
+     "reason": "GRANTED",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "derived_data",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "public_snapshot",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "redistribute",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "third_party_ai",
+     "field": "document_text",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    {
+     "operation": "historical_research",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "UNKNOWN_RIGHTS",
+     "agreement": null
+    },
+    {
+     "operation": "external_alert",
+     "field": "document_metadata",
+     "allowed": false,
+     "reason": "EXPLICIT_DENIAL",
+     "agreement": "SYNTHETIC_FIXTURE_ONLY"
+    }
+   ]
+  }
+ ],
+ "market_data": "see docs/DATA_SOURCES_AND_RIGHTS.md rows: yfinance UNKNOWN, NSE prices/constituents REQUIRES_APPROVAL, NSE Indices REQUIRES_APPROVAL, historical licensed UNKNOWN; synthetic fixtures local only"
+}

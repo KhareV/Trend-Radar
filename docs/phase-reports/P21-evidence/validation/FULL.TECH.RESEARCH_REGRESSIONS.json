@@ -1,0 +1,15 @@
+{
+ "candidate_digest": "b85c6b0868ed78af8d62090e856fc8957d3dc552aa1311ca16016507f536d3b0",
+ "counts": {
+  "p15_backend": 153,
+  "p16_backend": 274,
+  "p17_backend": 129,
+  "p18_backend": 223
+ },
+ "gate_id": "FULL.TECH.RESEARCH_REGRESSIONS",
+ "note": "Technical/synthetic regressions only; no empirical, predictive or superiority claim, and no licensed historical data exists (RB-P15-01).",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/backend-final/backend-final-junit.xml"
+ ]
+}

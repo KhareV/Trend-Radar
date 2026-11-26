@@ -1,0 +1,36 @@
+{
+  "status": "SUPERSEDED_BY_LATER_CRITICAL_FINDING",
+  "model_spawn": {
+    "role": "default",
+    "model_requested": "gpt-6-sol",
+    "effort": "high",
+    "runtime_backend_identity": "NOT_EXPOSED"
+  },
+  "executed": {
+    "focused": 8,
+    "literal_path_repro": "PASS"
+  },
+  "findings_repaired": [
+    "All five native findings",
+    "SQLite URI path escape",
+    "Configured .ops secret tree backup"
+  ],
+  "limitations": [
+    "Provider circuit quarantine is per retained runner lifetime, not durable cross-invocation",
+    "Inactive staging alone is not RTO/RPO or production activation approval"
+  ],
+  "recorded_at": "2026-11-06T07:11:38.051692+00:00",
+  "scope": "TECHNICAL_SYNTHETIC_LOCAL_ONLY",
+  "source_anchors_at_integration": {
+    "backend/app/ops/security.py": "c668ce133a45703fd18a72912c633de6983b3bc8aee14652cc3dd3d5604bab79",
+    "backend/app/ops/config.py": "f1ff17ef75fc3f4faa62e351f7bb92b687d2f1da6f134d5fa79509a1c9bde18f",
+    "backend/app/main.py": "2d1754c4e10a5f2683fa32f287d120c3ab19f3fc16f61d92a8f0e4c2ee951662",
+    "backend/app/database.py": "7716af96b9c10e04508de08b65b825a164a3c6c79e6acc6f8b1d69c09a0ead47",
+    "backend/app/api/routes.py": "23eb2a15285f52f383c5210fa35e7a4b8e37a92b20335e61a528f60fc3c25908",
+    "frontend/proxy.ts": "d71885b807ca08a711209db9847eea41c94d466e66f15518599533ef64d8b57a",
+    "frontend/local-server.mjs": "584c648114f1e9d1ee869f35c9bbf4c97c6a0d21672d418ba433e86d604b8c93",
+    "frontend/next.config.js": "30bd3eadb422abaaca1fbed5536f30f21c0a4dbdc567de9d81465ff848792878"
+  },
+  "later_finding": "P03 mutable artifact rights absent from authority could revive an old grant after total serving loss",
+  "latest_repair": "V2 signed rights projection implemented; independent re-review pending"
+}

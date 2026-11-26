@@ -1,0 +1,477 @@
+{
+  "phase": "P19",
+  "status": "IMPLEMENTED_INDEPENDENTLY_VERIFIED_AWAITING_OWNER_ACCEPTANCE",
+  "timestamp_utc": "2026-11-05T10:28:56.571769+00:00",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "c51f653975feb225aadae2c1e273c15eed8a640a4f8ce52635c1d6362c7de012"
+    },
+    {
+      "path": "CLAUDE.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "ba1172752fa8883abd033e57047d11f1b1523b7149c4ae0d4b9bc25692a896ed"
+    },
+    {
+      "path": "backend/app/ai/__init__.py",
+      "purpose": "Isolated optional assistant package marker.",
+      "sha256": "e0cae364946e48e057550e425dfa8e93d61e3bfb71d20effeec74c0a4ff62bf0"
+    },
+    {
+      "path": "backend/app/ai/authorization.py",
+      "purpose": "Current authority fingerprints and final serialization/release authorization.",
+      "sha256": "8967f5d094303f30b55a8c23932d1bde4e37022a2c14e1e1a6cfed2a8887aa50"
+    },
+    {
+      "path": "backend/app/ai/budget.py",
+      "purpose": "Trusted versioned caps, atomic reservation/settlement, shared admission and conservative failure charging.",
+      "sha256": "7ca2699c91497e2d3028e1cab9098025e5cc6f329855a1911e60ae3077113fd7"
+    },
+    {
+      "path": "backend/app/ai/contracts.py",
+      "purpose": "Strict P19_V1 request/plan/tool/evidence/error/provider/budget contracts; shared export.",
+      "sha256": "7c4a8cb4cc0ee37eb6cff3fbdcec3c04e09c429af4416a1d04e0d48fc7cbc155"
+    },
+    {
+      "path": "backend/app/ai/evidence.py",
+      "purpose": "Inventory-bound claim compiler, passage/numeric grounding, counterevidence and strict provider selections.",
+      "sha256": "b27ea877540fe4ce8ec8c4bf38ec331cdc52dff4090dc8f2be2ac6f9add1004a"
+    },
+    {
+      "path": "backend/app/ai/logging.py",
+      "purpose": "Content-free assistant access log filter.",
+      "sha256": "99e7c0bfee112e1b7ca7eae1643b53e0422f0a32672a947ef7a53acb6531237a"
+    },
+    {
+      "path": "backend/app/ai/planner.py",
+      "purpose": "Deterministic inspectable typed plans; identity/scope/cutoff validation; two-pass query reservation.",
+      "sha256": "da53ea84fa8a837b737d26b83f50d7d60d6d088e5d494daafab78302c53f9755"
+    },
+    {
+      "path": "backend/app/ai/policy.py",
+      "purpose": "Prerequisite/tool/rights/mode policy; activation always BLOCKED; server-only fixture scope.",
+      "sha256": "d3f1b3769a022705c6b897fd8379a22b3778dd6e01f73157ea360d5cb3de35a3"
+    },
+    {
+      "path": "backend/app/ai/providers.py",
+      "purpose": "Deterministic local/mock interface; external providers permanently unavailable; bounded calls.",
+      "sha256": "6ebd8950bfc90c4e94588d42003f673874c54726d1281faf5c53ccdefaeec042"
+    },
+    {
+      "path": "backend/app/ai/safety.py",
+      "purpose": "Untrusted text, encoded secrets and bounded fail-closed inspection.",
+      "sha256": "7973f43124f1071bfa124d870e0d3ecde47fea9cecb87700f733e403aaa0c4e8"
+    },
+    {
+      "path": "backend/app/ai/service.py",
+      "purpose": "Plan/answer/citation orchestration; server-bound plans, final prepared bytes, audit and opt-out cleanup.",
+      "sha256": "fc62c17370ede0c6dfddfc653554c90b451774f84d4c1fd10802bac98188b24e"
+    },
+    {
+      "path": "backend/app/ai/sessions.py",
+      "purpose": "AI-off fixture-only wipe/purge-expired operator CLI preserving usage/spend.",
+      "sha256": "f264602d629d548f627f7b6fd20938623cf9d86552b19c77fb4e7799d148109c"
+    },
+    {
+      "path": "backend/app/ai/store.py",
+      "purpose": "Private fixture operational sessions/append-only usage; guarded upgrade/logical downgrade and deletion.",
+      "sha256": "949b8c7bc6d0f02b57bf09c7bdbd13fa13a6ca5f724efd791181e7da974fa1ed"
+    },
+    {
+      "path": "backend/app/ai/tools.py",
+      "purpose": "Accepted service adapters, independent optional gates, bound workspace, pinned generations, source/current-rights/PIT checks; read-only.",
+      "sha256": "75c132ebb78c78733229384cfa663f7910a599182fa28f0972b450f616b5f2da"
+    },
+    {
+      "path": "backend/app/ai/workers.py",
+      "purpose": "Bounded worker pool, deadline propagation, timed-out workers retain occupied slots.",
+      "sha256": "38d3cb3cd6fcd716782a1f0449972c23a21e76a35f435a9776be74409ab47d8d"
+    },
+    {
+      "path": "backend/app/api/assistant_routes.py",
+      "purpose": "Six-path additive assistant namespace with strict transport/feature boundaries.",
+      "sha256": "640e72ee5567b6fee521bbb1b5c2c4dc18996a17c013abb241d572c88bedb475"
+    },
+    {
+      "path": "backend/app/main.py",
+      "purpose": "Actual router mount; pre-parsing gate/body cap/no-store/content-free errors/access filtering.",
+      "sha256": "91c59e7555ceb46eaa38da0de2c382a834be61c8c200710ceca7dd09794145e1"
+    },
+    {
+      "path": "backend/tests/p19_contract_export.py",
+      "purpose": "Repeatable contract export.",
+      "sha256": "e9d0682e31aa057bfc997a1da68477659c8d8f2b69e29e98b728114dd0cdd167"
+    },
+    {
+      "path": "backend/tests/p19_fixtures.py",
+      "purpose": "Strict no-network guard and fixture composition.",
+      "sha256": "a7726777d3cd7530c86bcc4ddced2c89b9c7f77370a456487d18b0f02093f6d2"
+    },
+    {
+      "path": "backend/tests/p19_world.py",
+      "purpose": "Disposable accepted-service world and actual-main live helper.",
+      "sha256": "959195b3c429a2b5a3fb09040f478d926b7ce71a4aaabfc3be66a87d5fd1bc72"
+    },
+    {
+      "path": "backend/tests/test_assistant_acceptance_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "a8ba8159482b4345392cad0711c56a5e9ad4913480745569d6d82e0339c1b862"
+    },
+    {
+      "path": "backend/tests/test_assistant_api_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "9c99a5025a7a4579c7b380c76bead91f397667aa090d7c78554bba6408124723"
+    },
+    {
+      "path": "backend/tests/test_assistant_budget_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "4c50c919f48a54ef5875889bc39f6136ad44c9c3cca2904f4b8bca0f71fb33d2"
+    },
+    {
+      "path": "backend/tests/test_assistant_evidence_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "fc5f8e51b408118ca9512b82781c7730a2d40e0081bf76b75df156ae55857733"
+    },
+    {
+      "path": "backend/tests/test_assistant_nov5_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "30197d5780d4a1f4492fe0355e8bc811deff079cb84f4e995619064119655d02"
+    },
+    {
+      "path": "backend/tests/test_assistant_repairs_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "bed67faba69b8b6926d5e0f5ed0ce787c6532d605fc34777bf926f4081078bbd"
+    },
+    {
+      "path": "backend/tests/test_assistant_review_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "738a06bff365b524db716fe08120dd7222511a52fa0b668a195439397db90842"
+    },
+    {
+      "path": "backend/tests/test_assistant_tools_p19.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "b8f2502338c85a950a31340eb454c71888c6a36e843d271567c89a12ad5bfc0e"
+    },
+    {
+      "path": "backend/tests/test_candidates_contracts_p18.py",
+      "purpose": "Phase register assertion reflects accepted P18 and unaccepted P19.",
+      "sha256": "06caf42f89d18e59368292c2f19bb53bc2e4a6c091a8b8bf2e7232c04fb104ca"
+    },
+    {
+      "path": "backend/tests/test_p19_boundary_integration.py",
+      "purpose": "P19 adversarial/contract/budget/rights/repair regression suite.",
+      "sha256": "d7a58ed85779fa20e90a72063871b78fedf17584052b5e10c2190c6f6747ba30"
+    },
+    {
+      "path": "docs/API_CONTRACTS.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "d387e79d6c4d51354a7eca59e696228eb2b0b142767be3fe330a026111b3c5de"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "e602f997afb906d9addd44d41d9350946d0a1ec8af1130e1782a91a0404fd4f4"
+    },
+    {
+      "path": "docs/CODEX_PHASE_CONTROLLER.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "15e5648d74e70e0c9217098452947186c801e11e9840073cbdf543abb3f1c7b2"
+    },
+    {
+      "path": "docs/CONTEXTUAL_INTELLIGENCE_METHOD.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "da0258f8bdcfc0e739892b70e2330d2ae3c7075088fa5ffe7e6e2e2c95f4fa06"
+    },
+    {
+      "path": "docs/CONTEXT_SOURCES_AND_RIGHTS.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "6d0fae080a71cb818ff58b83032f0010522a2cc0d37533dc906f39236e9cf528"
+    },
+    {
+      "path": "docs/DATA_MODEL.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "f26a6f71632e966dc490cde22387332d42be173dd219f4183118ad006d354d4b"
+    },
+    {
+      "path": "docs/DATA_SOURCES_AND_RIGHTS.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "e96889b246d2e62d8555a4811153dabc26ea2c2e759514315b7afb7e57527650"
+    },
+    {
+      "path": "docs/DECISION_LOG.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "c110078223e87ea179f953109d1464f144ed22ce09a068680d1cf332b98e7885"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PROGRESS.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "91f200bc25866f10e7998439d7627aecabc48f7517af492466c817e0e0d4ecbb"
+    },
+    {
+      "path": "docs/PRODUCT_VALIDATION.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "9bef6973bdf57f94652eb9d966051e30138008b700713239f32dce5c252ca209"
+    },
+    {
+      "path": "docs/QUANTITATIVE_METHODOLOGY.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "066047d401484ed78c1ca0e1047b43404d8789f583d32f5afe7b673e8bfbedc1"
+    },
+    {
+      "path": "docs/REGULATORY_AND_PRIVACY_READINESS.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "e8aa01f39535b60e6842495c6d5c7a8e5fddf0a51f41f0c56a0c372ed209e43e"
+    },
+    {
+      "path": "docs/RELEASE_CHECKLIST.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "c561e579a4126ad2bbaaf8ff8e1cb70f5de99a86feaf1cfa0b664aff600b725b"
+    },
+    {
+      "path": "docs/RISK_REGISTER.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "d610d82891ba25a7931a99db0c8fbb131fa1c34f6577f5f07c7573c4c5081d0e"
+    },
+    {
+      "path": "docs/TESTING_STRATEGY.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "32f5f53e3147e4e2a33405ef4358a0d61e938b55ea86c39bf63fe1a8336dd4d3"
+    },
+    {
+      "path": "docs/phase-reports/P19-evidence/frontend-contract.json",
+      "purpose": "Generated live Pydantic schema/examples export; regression asserts exact match to source models.",
+      "sha256": "a6a245aca4c99e4464ad30b50b116398faeaf21355120c5bc1569bda5dfdf377"
+    },
+    {
+      "path": "docs/phase-reports/P19.md",
+      "purpose": "P19 qualified final status, accepted-contract preservation, evidence, rights/privacy/risk/release governance or rollback record.",
+      "sha256": "3caaa742b622732a08ec77e049e6a40cb2845b58462f48c2de3647563f568c36"
+    },
+    {
+      "path": "frontend/app/ask/page.tsx",
+      "purpose": "Optional Ask route.",
+      "sha256": "e26b9ce8d7bc79f0feb6815a15b84af854fbb057ace6ecba42dc5a7dd273520e"
+    },
+    {
+      "path": "frontend/app/assistant-disabled-api/[[...path]]/route.ts",
+      "purpose": "Typed local403 no-store disabled API fallback.",
+      "sha256": "560deae5010373bda3b22ef4f148ad6e6305c0d9f4ae222857b7880b66df118c"
+    },
+    {
+      "path": "frontend/app/layout.tsx",
+      "purpose": "No analytics/speed telemetry in assistant-enabled build.",
+      "sha256": "365472bd1871a098f9ce1253e23ef914cea4300700e33a821e487f8f644ce263"
+    },
+    {
+      "path": "frontend/components/PrimaryNav.tsx",
+      "purpose": "Optional Ask navigation under both feature flags.",
+      "sha256": "58c16c5b0729153a341fba80a2a32e323160cab59079aded3a6ae39fd40aad47"
+    },
+    {
+      "path": "frontend/components/assistant/AnswerView.tsx",
+      "purpose": "Five claim types, actual citations/provenance/units/counterevidence, current recheck and withdrawal.",
+      "sha256": "c12a1b6937553f27caea1d4806c2c542b697de4c4ea9ae09d5c935f3ff8cd9c7"
+    },
+    {
+      "path": "frontend/components/assistant/AskForm.tsx",
+      "purpose": "Four modes, bounded inputs/context, explicit consent and privacy.",
+      "sha256": "baf76d0a4c1074b334acdb20b018a9daf5ce5e5ad4728fc0f03ebfdc07ea2a90"
+    },
+    {
+      "path": "frontend/components/assistant/AssistantClient.tsx",
+      "purpose": "Integrated question, plan, answer, usage, offline/scope-reset lifecycle.",
+      "sha256": "6141ac270a0fe3e9fd2e1e5f8111c28709cadd1c3138c7fbcca5f7e0c2c5bd34"
+    },
+    {
+      "path": "frontend/components/assistant/PlanView.tsx",
+      "purpose": "Inspectable typed operations, arguments, reasons, assumptions and unavailable states.",
+      "sha256": "1c5bee322140dc6f45a7e6e0887d3e8ae367392f2837a0988573749512ecd1e8"
+    },
+    {
+      "path": "frontend/components/assistant/StatusPanels.tsx",
+      "purpose": "Capability/provider/privacy/budget and typed failure states.",
+      "sha256": "07ece904ddec9c5f1ff5b8accb7346736e1f57982957cba393297ce89e86cb02"
+    },
+    {
+      "path": "frontend/components/assistant/ui.tsx",
+      "purpose": "Accessible shared local presentation helpers.",
+      "sha256": "c797ef167b272ff2f0d4323b6895ff954046c62bcc5320244f175f4404630184"
+    },
+    {
+      "path": "frontend/components/assistant/useAssistant.ts",
+      "purpose": "Abort/race/offline protection; terminal scope clearing and retention deletion.",
+      "sha256": "2fbf35dc39f2e2cf641fe27ff80d6d5a9f7a4703868005e8193f3028e8244465"
+    },
+    {
+      "path": "frontend/lib/assistant/api.ts",
+      "purpose": "Bounded no-store local API transport with 120s long-operation deadline.",
+      "sha256": "646d32f79421b2a714cf1c48b446b5b330e4c37cbf8243efc9d34281b5c5a35e"
+    },
+    {
+      "path": "frontend/lib/assistant/checks.ts",
+      "purpose": "Bounded defensive response contract/inventory validation.",
+      "sha256": "e49d7a954d174c451748e73d68246737720df900da514519874d6b67d713f382"
+    },
+    {
+      "path": "frontend/lib/assistant/contract.ts",
+      "purpose": "Canonical typed frontend contract.",
+      "sha256": "67c36741d0712a322a86417e3aaab2ec5189dd07defb26467bc23d75b9984edf"
+    },
+    {
+      "path": "frontend/lib/assistant/featureGate.ts",
+      "purpose": "Encoded/case/dot/backslash assistant path refusal.",
+      "sha256": "23cef308ef5a9534d8e52646d91dae4c3acf5ba504a7f7a67d5876b8222819aa"
+    },
+    {
+      "path": "frontend/lib/assistant/form.ts",
+      "purpose": "Raw draft validation and canonical request conversion.",
+      "sha256": "f0cb9159e28aed9922532d2aa2770887e014bd6ce660f3898089b9e080bf6139"
+    },
+    {
+      "path": "frontend/lib/assistant/guard.ts",
+      "purpose": "Safe client-side state/response guards.",
+      "sha256": "0d35c2f14ee3e1b8b8642ef58c6403f69ee426746c5af60a8d10cad401521eb5"
+    },
+    {
+      "path": "frontend/lib/assistant/text.ts",
+      "purpose": "Truthful state/type/provider/rights descriptions.",
+      "sha256": "f6373ba6ee74d134f23f82d3d161ca32659208c1e1d61ffe2f479546409cd24f"
+    },
+    {
+      "path": "frontend/next.config.js",
+      "purpose": "Default-off UI/API rewrites.",
+      "sha256": "2e33455f16d9b43621c840907e36002921be8c216113649a13e3b9bca71a6db4"
+    },
+    {
+      "path": "frontend/playwright.prod-flagoff.config.ts",
+      "purpose": "Default-off production regression integration.",
+      "sha256": "e873ba6ed4c2108bf7bec409baaf6a66512b9105b0b9f4bfffd87e4cd28bd838"
+    },
+    {
+      "path": "frontend/playwright.v2-assistant-flagoff.config.ts",
+      "purpose": "Production feature-off frontend against enabled fixture backend.",
+      "sha256": "b84523a880c8db4ebceb97a3e67de57fa050f4eba0725ed5723dcda23133cdd4"
+    },
+    {
+      "path": "frontend/playwright.v2-assistant-live.config.ts",
+      "purpose": "Actual local FastAPI/browser integration with mock provider.",
+      "sha256": "e588a24c317182b16e7692f2c5954134d715a5548893dbd11f483bd06ecf7532"
+    },
+    {
+      "path": "frontend/playwright.v2-assistant.config.ts",
+      "purpose": "P19 actual-backend-produced response browser matrix.",
+      "sha256": "2459810db991548ef1203a11bc61881491bc7305c7eaba312a499552e595ff2b"
+    },
+    {
+      "path": "frontend/playwright.v2-unit.config.ts",
+      "purpose": "Existing plus P19 frontend units.",
+      "sha256": "84e8b4c9e379a6af71158c04122ac3ac2f51ac42aa12ae9be3b79d42a259574f"
+    },
+    {
+      "path": "frontend/proxy.ts",
+      "purpose": "Pre-rewrite Next16 feature-disabled API guard.",
+      "sha256": "e735e9c4ba7ce5d20a89c0d2df733b183d484ec981fd8e671afce50d2fad9d45"
+    },
+    {
+      "path": "frontend/tests/prod-flagoff/sources-disabled.spec.ts",
+      "purpose": "Default-off Ask/API/normalization regressions.",
+      "sha256": "1eab6eb8695d858055274413570ce925384713f58ac075ca23244b7200579696"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/build_assistant_fixtures.py",
+      "purpose": "Actual main/P08-P14 synthetic response capture; no external network.",
+      "sha256": "0ce694e67980ed163c10db818333d35d2d5d5374184de1dee360e55bbaf87b3c"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/fixtures.ts",
+      "purpose": "Complete backend source invalidates private atomic fixture cache.",
+      "sha256": "9f9bdec0d6201821c929294f22df5541a41bcd9e22fc4d9dc8fb1ad624702082"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/mock.ts",
+      "purpose": "Bounded browser adapter over actual captured API contracts.",
+      "sha256": "2a4e141609225ac0a835a3469b21f1421ab703d4ebfd1163e7ce9dc46b04ecab"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/p19-a11y.spec.ts",
+      "purpose": "Keyboard/axe/reflow at390/768/1024/1440.",
+      "sha256": "751f5fd0e35f6c202e9a9e2eae9ff60a58ed5d47471c7394e31b94f900c9e394"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/p19-flow.spec.ts",
+      "purpose": "Four modes, all five claim types, inspectable plans/source-grounding and privacy.",
+      "sha256": "37c422482b3197113f3320652a9ea2c8c58ca85d1ff95b673d35f371e3af2f2d"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/p19-states.spec.ts",
+      "purpose": "Failure/offline/stale/denied/deletion/scope transitions and races.",
+      "sha256": "4725fdfaf43a119923d3b99f09647ce2a9ce34cb57ddfa65f8e23337e7089c16"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/setup.ts",
+      "purpose": "P19 deterministic fixture, browser or unit acceptance evidence.",
+      "sha256": "ee11549babc4cc92ca08a890fef311000dd0707775190e6d81c660ebf211579d"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-flagoff/encoded-api.spec.ts",
+      "purpose": "P19 deterministic fixture, browser or unit acceptance evidence.",
+      "sha256": "efa51fc25730a30e3a4259518e0ac7ae2a0ce0ac8213f187f9da499dc06869dc"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-live/p19-assistant-live.spec.ts",
+      "purpose": "P19 deterministic fixture, browser or unit acceptance evidence.",
+      "sha256": "4ea62d570d5ac2084103fc73db02243659d1e87f8f93f83d3c4fb37ff0a5fc98"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-live/serve_assistant_fixture.py",
+      "purpose": "P19 deterministic fixture, browser or unit acceptance evidence.",
+      "sha256": "f6f6aa1a24083d898250ff94a92fb3b86d8c6ba95d6bdcdd6df84a0fcd1f25b5"
+    },
+    {
+      "path": "frontend/tests/v2-candidates-browser/fixtures.ts",
+      "purpose": "P18 private fixture cache invalidation follows global backend code hash.",
+      "sha256": "c4a36104d461f89ac6fce5c2e636494fcb80606f206e74d52ab2fd444413fd92"
+    },
+    {
+      "path": "frontend/tests/v2/assistant-api.spec.ts",
+      "purpose": "P19 frontend contract/input/transport/timeout/feature-boundary unit regressions.",
+      "sha256": "656b5f29ec8ef4d271eea66e6e355529a2bd809363abc0372a6e5611c35565d7"
+    },
+    {
+      "path": "frontend/tests/v2/assistant-contract.spec.ts",
+      "purpose": "P19 frontend contract/input/transport/timeout/feature-boundary unit regressions.",
+      "sha256": "266c8d2c4730e3bf5e0a0cf753ebcdfc81b75dc4dfffcde1b5360b13ef2d801d"
+    },
+    {
+      "path": "frontend/tests/v2/assistant-feature-gate.spec.ts",
+      "purpose": "P19 frontend contract/input/transport/timeout/feature-boundary unit regressions.",
+      "sha256": "950925b6f38c2194f5ddbdfc110a7488c995fdf2c95355f5688ca2fd5c4d0225"
+    },
+    {
+      "path": "frontend/tests/v2/assistant-form.spec.ts",
+      "purpose": "P19 frontend contract/input/transport/timeout/feature-boundary unit regressions.",
+      "sha256": "3b99d8d6f00313cc82d32a876084446225dd25ad6534c610633fbe52f52fb08e"
+    },
+    {
+      "path": "frontend/tests/v2/assistant-guard.spec.ts",
+      "purpose": "P19 frontend contract/input/transport/timeout/feature-boundary unit regressions.",
+      "sha256": "a630223daf6dd2e1a5507cf0a5d38d3d4ddc9342a3489869e06dadf3ba0c4b9b"
+    },
+    {
+      "path": "frontend/tests/v2/assistant-static.spec.ts",
+      "purpose": "P19 frontend contract/input/transport/timeout/feature-boundary unit regressions.",
+      "sha256": "1a19d0d2341e55801473036c5642c968b63ecda4a3fc2f349086148910237a14"
+    },
+    {
+      "path": "tools/verify_backend_suite.py",
+      "purpose": "Complete collected-inventory sharding/JUnit/source-hash verification.",
+      "sha256": "16dd6617b9d678f2f9a217966c58e0b20df2caf4e2519f39f84458203c51f87f"
+    },
+    {
+      "path": "tools/verify_frontend_gates.py",
+      "purpose": "Sequential complete installed frontend gate runner and source-hash verdict.",
+      "sha256": "1cc6397ff1dc1f9d2b61334ca7b914deadb9e729a7bd8424d2a9c6ebb03f8ccf"
+    }
+  ]
+}

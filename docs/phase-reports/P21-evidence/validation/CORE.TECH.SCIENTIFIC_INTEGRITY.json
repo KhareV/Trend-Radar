@@ -1,0 +1,14 @@
+{
+ "candidate_digest": "b85c6b0868ed78af8d62090e856fc8957d3dc552aa1311ca16016507f536d3b0",
+ "counts": {
+  "backend_tests": 102,
+  "claims_inventory_tests": 75,
+  "presentation_and_label_ratchet_unit_tests": 7
+ },
+ "gate_id": "CORE.TECH.SCIENTIFIC_INTEGRITY",
+ "note": "Legacy reconciliation, digest relationships, claims-inventory ratchet (a LOWER-BOUND phrase list, not a classifier), reason-label ratchet, stand-in wording. No predictive or profitability claim is made or validated.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/backend-final/backend-final-junit.xml"
+ ]
+}

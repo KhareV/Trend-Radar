@@ -1,0 +1,34 @@
+{
+ "context": "the owner asked for news to be quantified. The only news-like source with exact timestamps, history to 2013 and a defensible access path is the public NSE corporate-announcements feed (category label `desc`, one-line text `attchmntText`, timestamps `an_dt`/`exchdisstime`). It is tagged by deterministic rules; NO text is sent to any AI provider (news stays default-deny for AI). No news bonus is added to v1.",
+ "data": "private-data/research/nse-announcements/<SYMBOL>.json.gz, one request per security, honest user agent, 499 securities. A security with no record has all announcement features at the neutral value. Renamed symbols are not mapped.",
+ "decision_rule": "PROMISING (feature set) only if the F36 ENSEMBLE beats the F30 ENSEMBLE AND V1 with Holm p < 0.05 in BOTH universes, is positive in at least 60% of calendar years, and has PIT250 RankIC at least 0.03. An event group is a SIGNAL only if its Holm p < 0.05 at some window; otherwise NO_DETECTED_EFFECT. NEG_LEXICON may be offered as a RISK FLAG (not a forecast) only if the share of events with abnormal 20-session return below -10% exceeds the base share by at least 1.3x with a bootstrap 95% interval excluding 1.0. Otherwise nothing is promoted. Verdicts are applied mechanically; RESEARCH_ONLY either way.",
+ "event_study": "for each group x window k in {1, 5, 20}: mean abnormal return (stock close(e+1) -> close(e+1+k) minus ^NSEI over the same dates) over all events 2013-onward; standard error clustered by assigned session date; two-sided; 7 groups x 3 windows = 21 tests. Overlapping events of the same stock and group within k sessions are counted once (the first). NEG_LEXICON additionally reports the share of events with abnormal 20-session return below -10% against the same share over all stock-sessions of the same universe (descriptive ratio with a date-clustered bootstrap 95% interval).",
+ "family": "Holm family = 354 earlier + 10 + 21 = 385; unfinished tests count as p = 1",
+ "feature_set": "F36 = the 30 features of preregistration-long-v6.json (F30) + the 6 above. After per-column ranking among finite entries, NaN becomes the neutral rank 0 for these 6 columns only. Twin for comparison: F30 (v6).",
+ "features": {
+  "ann_cnt21": "log1p(number of announcements assigned to the last 21 sessions)",
+  "ann_surge": "ann_cnt21 minus log1p(count over the last 252 sessions / 12); NaN before 252 sessions",
+  "mgmt63": "count of MGMT_CHANGE announcements in the last 63 sessions",
+  "neg21": "count of NEG_LEXICON announcements in the last 21 sessions",
+  "pos21": "count of POS_LEXICON announcements in the last 21 sessions",
+  "res_ret2": "abnormal 2-session reaction (stock minus ^NSEI, close(e-1) -> close(min(e+1,t))) of the latest RESULTS event assigned within the last 21 sessions; NaN if none"
+ },
+ "groups": {
+  "ACQ_AGREEMENT": "desc in {Acquisition, Agreements, Amalgamation/Merger, Scheme of Arrangement, Awarding of orders/contracts, Bagging/Receiving of orders/contracts}",
+  "CREDIT_RATING": "desc contains 'credit rating'",
+  "MGMT_CHANGE": "desc in {Change in Director(s), Change in Management, Cessation, Resignation, Resignation of Director/KMP/SMP, Change in Auditors, Appointment}",
+  "NEG_LEXICON": "text or desc matches (case-insensitive stems): downgrad, default, fraud, arrest, penalt, show cause, search and seizure, raid, insolvenc, nclt, winding up, suspension, delist, qualified opinion, adverse, demand notice, attachment, investigation, litigation, moratorium",
+  "PAYOUT": "desc in {Dividend, Buyback, Bonus, Split}",
+  "POS_LEXICON": "text or desc matches (case-insensitive stems): upgrad, bagging, awarded, new order, order win, approval received, buyback, record profit",
+  "RESULTS": "desc (case-insensitive) in {Outcome of Board Meeting, Financial Result Updates, Publish Audited Results, Financial Results, Integrated Filing- Financials}"
+ },
+ "limits": "survivor-only securities (499); announcement categories are the exchange's own and changed over time; the lexicon is a crude rule set, not sentiment understanding; early years are sparsely populated; no AI model reads any text.",
+ "model_study": "same protocol as v6: frozen RIDGE, ELASTICNET, GBT, NN3 and ENSEMBLE with the settings of frozen-choices.json (nothing tuned), weekly origins 2012-01 to the latest labelled origin, refit every 63 sessions on matured labels (embargo 1), ALL and PIT250, H=20 sessions, rank target. Uplift = F36 minus F30 twin, one-sided conservative p (max of HAC and the worst thinned non-overlap p).",
+ "model_tests": "5 models x 2 universes = 10 paired uplift tests",
+ "principle": "nothing is tuned after seeing results; groups, lexicons and features are fixed by this file's hash.",
+ "registered_before": "any announcement-based feature, event return or model score was computed; only the download manifest and the list of NSE category labels of the first ~9 securities (no prices, no outcomes) had been seen",
+ "registered_utc": "2026-11-19T14:09:49+00:00",
+ "schema": "TR_LONG_PREREG_V8_ANNOUNCEMENTS",
+ "sha256_of_body_without_hash": "9b0a5df8df27549b645efab02563ba39c89aa02b58fb6c7fa1f249dafb792d74",
+ "timing": "announcement time = the LATER of `an_dt` and `exchdisstime` (when parseable), IST. Session assignment: if the time is <= 15:30 on a trading session, that session; otherwise the next session. An announcement is usable at origin t only if its assigned session <= t. Event-study entry is the close of the session AFTER the assigned session e (same convention as the 20-session label): close(e+1) -> close(e+1+k)."
+}

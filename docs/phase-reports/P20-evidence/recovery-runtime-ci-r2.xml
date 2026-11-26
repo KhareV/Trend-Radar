@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="45" time="21.496" timestamp="2026-11-06T01:22:35.615534+05:30" hostname="MacBook-Air.local"><testcase classname="tests.test_ops_recovery_p20" name="test_verified_restore_new_inactive_epoch_and_wal_snapshot" time="0.098" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[checksum]" time="0.054" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[extra]" time="0.058" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[symlink]" time="0.073" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[traversal]" time="0.055" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[schema]" time="0.054" /><testcase classname="tests.test_ops_recovery_p20" name="test_post_backup_rights_consent_session_deletion_and_test_kill_preserved" time="0.167" /><testcase classname="tests.test_ops_recovery_p20" name="test_newer_serving_generation_and_snapshot_preserved_together" time="0.084" /><testcase classname="tests.test_ops_recovery_p20" name="test_mixed_serving_state_rejected" time="0.068" /><testcase classname="tests.test_ops_recovery_p20" name="test_unattested_change_missing_authority_and_rollback_fail_closed" time="0.121" /><testcase classname="tests.test_ops_recovery_p20" name="test_restore_requires_quiescence_and_reconcile_interruption" time="0.074" /><testcase classname="tests.test_ops_recovery_p20" name="test_online_per_component_backup_cannot_be_cross_store_restored" time="0.078" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_restore_keeps_last_good_and_cleans_stage" time="0.064" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_backup_keeps_previous_generation" time="0.069" /><testcase classname="tests.test_ops_recovery_p20" name="test_signed_unsafe_member_path_still_rejected" time="0.060" /><testcase classname="tests.test_ops_recovery_p20" name="test_revocation_during_restore_aborts_before_epoch_publish" time="0.087" /><testcase classname="tests.test_ops_recovery_p20" name="test_corrupt_native_registry_checkpoint_refuses_backup" time="0.045" /><testcase classname="tests.test_ops_recovery_p20" name="test_concurrent_sqlite_writer_never_torn_backup" time="1.899" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_export_restores_same_pin_with_private_artifacts" time="2.158" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_mixed_pin_rejected_then_newer_triple_preserved" time="1.524" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_verification_job_is_idempotent_read_only_and_reports_durable_outcome" time="0.910" /><testcase classname="tests.test_ops_runtime_p20" name="test_maintenance_fences_actual_api_and_jobs" time="0.795" /><testcase classname="tests.test_ops_runtime_p20" name="test_worker_expiry_during_callback_never_reports_success" time="0.005" /><testcase classname="tests.test_ops_runtime_p20" name="test_optional_invalid_store_does_not_block_core_but_is_unavailable_in_health" time="0.963" /><testcase classname="tests.test_ops_runtime_p20" name="test_bounded_metrics_have_no_arbitrary_labels_and_expire" time="0.001" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_cli_backup_health_and_inactive_restore" time="1.389" /><testcase classname="tests.test_ops_ci_p20" name="test_actual_workflow_and_locked_environment" time="0.005" /><testcase classname="tests.test_ops_ci_p20" name="test_added_unreviewed_commands_fail_closed[curl https://provider.invalid]" time="0.006" /><testcase classname="tests.test_ops_ci_p20" name="test_added_unreviewed_commands_fail_closed[python -c &quot;import requests; requests.get(&quot;https://provider.invalid&quot;)&quot;]" time="0.006" /><testcase classname="tests.test_ops_ci_p20" name="test_added_unreviewed_commands_fail_closed[npm run deploy]" time="0.007" /><testcase classname="tests.test_ops_ci_p20" name="test_added_unreviewed_commands_fail_closed[pytest || true]" time="0.007" /><testcase classname="tests.test_ops_ci_p20" name="test_added_unreviewed_commands_fail_closed[echo ${{ secrets.OPENAI_API_KEY }}]" time="0.008" /><testcase classname="tests.test_ops_ci_p20" name="test_added_unreviewed_commands_fail_closed[AUTO_SCAN_ON_STARTUP=true python app/scanner.py]" time="0.007" /><testcase classname="tests.test_ops_ci_p20" name="test_weakened_gates_fail[permissions]" time="0.008" /><testcase classname="tests.test_ops_ci_p20" name="test_weakened_gates_fail[action]" time="0.007" /><testcase classname="tests.test_ops_ci_p20" name="test_weakened_gates_fail[skip]" time="0.009" /><testcase classname="tests.test_ops_ci_p20" name="test_weakened_gates_fail[ignore]" time="0.007" /><testcase classname="tests.test_ops_ci_p20" name="test_weakened_gates_fail[network]" time="0.010" /><testcase classname="tests.test_ops_ci_p20" name="test_plan_includes_inventory_and_every_frontend_gate" time="0.001" /><testcase classname="tests.test_ops_ci_p20" name="test_known_advisories_are_diagnostic_not_a_clean_inventory" time="0.000" /><testcase classname="tests.test_ops_integration_p20" name="test_actual_discovery_evidence_context_monitor_snapshot_journey" time="1.144" /><testcase classname="tests.test_ops_integration_p20" name="test_concurrent_publication_api_snapshot_reads_never_mix_generations" time="3.268"><failure message="AssertionError: {&quot;detail&quot;:{&quot;schema_version&quot;:&quot;P05_V1&quot;,&quot;code&quot;:&quot;GENERATION_INTEGRITY_FAILED&quot;}}&#10;assert 503 == 200&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">world = namespace(client=&lt;starlette.testclient.TestClient object at 0x10f662ea0&gt;, cfg=FixtureConfig(workspace_root=PosixPath('...f-Home/pytest-906/test_concurrent_publication_ap0/snapshot'), app=&lt;fastapi.applications.FastAPI object at 0x10e801e50&gt;)
+
+    def test_concurrent_publication_api_snapshot_reads_never_mix_generations(world):
+        client, env = world.client, world.world.env
+        initial = get(client, '/api/v2/serving/leaderboard')
+        old_pin = pin_args(initial)
+        old_items = initial['data']['items']
+        gate = Barrier(3)
+    
+        def publish():
+            gate.wait(timeout=10)
+            published = []
+            for index in range(8):
+                pin = env.publish(f'p20-race-{index}', 292+index, scores={'NSE:AAA': 65+index, 'NSE:BBB': 45, 'NSE:CCC': 30})
+                build_snapshot(world.generations, world.snapshot, pin)
+                published.append(pin.scan_run_id)
+            return published
+    
+        def read():
+            gate.wait(timeout=10)
+            successful = 0
+            seen = set()
+            for _ in range(20):
+                current = get(client, '/api/v2/serving/leaderboard')
+                pin = pin_args(current)
+                expected = {row['listing_id']: row for row in current['data']['items']}
+                assert len(expected) == current['quality']['eligible_count'] == 3
+                for listing, row in expected.items():
+                    item = get(client, '/api/v2/serving/stocks/'+listing, params=pin)
+                    assert pin_args(item) == pin
+                    assert item['data']['composite_score'] == row['composite_score']
+                old = get(client, '/api/v2/serving/stocks/NSE:AAA', params=old_pin)
+                assert pin_args(old) == old_pin
+                assert old['data']['composite_score'] == next(row['composite_score'] for row in old_items if row['listing_id']=='NSE:AAA')
+                snapshot, rows = read_snapshot(world.snapshot)
+                # Static may lag live, but identifies its own immutable generation.
+                exact = get(client, '/api/v2/serving/stocks/NSE:AAA', params={'scan_run_id': snapshot['scan_run_id'], 'manifest_sha256': snapshot['manifest_sha256']})
+                assert exact['data']['composite_score'] == next(row['composite_score'] for row in rows if row['listing_id']=='NSE:AAA')
+                seen.add(current['scan_run_id']); successful += 1
+            return successful, seen
+    
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            publisher, reader1, reader2 = pool.submit(publish), pool.submit(read), pool.submit(read)
+            runs = publisher.result(timeout=90)
+&gt;           results = [reader1.result(timeout=90), reader2.result(timeout=90)]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ops_integration_p20.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ops_integration_p20.py:83: in read
+    current = get(client, '/api/v2/serving/leaderboard')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = &lt;starlette.testclient.TestClient object at 0x10f662ea0&gt;
+path = '/api/v2/serving/leaderboard', kwargs = {}
+
+    def get(client, path, **kwargs):
+        result = client.get(path, **kwargs)
+&gt;       assert result.status_code == 200, result.text
+E       AssertionError: {"detail":{"schema_version":"P05_V1","code":"GENERATION_INTEGRITY_FAILED"}}
+E       assert 503 == 200
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_ops_integration_p20.py:29: AssertionError</failure></testcase><testcase classname="tests.test_ops_integration_p20" name="test_outage_corrupt_snapshot_and_rights_withdrawal_are_explicit" time="1.217" /><testcase classname="tests.test_ops_integration_p20" name="test_p01_identity_to_p02_available_bars_and_actual_api_gates" time="1.043" /><testcase classname="tests.test_ops_integration_p20" name="test_current_source_rights_revocation_withholds_context_without_disabling_core" time="1.563" /></testsuite></testsuites>

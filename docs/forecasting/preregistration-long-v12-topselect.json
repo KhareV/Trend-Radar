@@ -1,0 +1,49 @@
+{
+ "schema": "TR_LONG_PREREG_V12_TOPSELECT",
+ "registered_utc": "2026-11-21T13:52:42+00:00",
+ "registered_before": "any score, return or metric of an arm of this experiment had been computed (only the existing frozen-score decile diagnostic of pit-sensitivity.json, which motivates it, had been read)",
+ "grade": "EXPLORATORY_HISTORICAL: 2012-2026 is fully exposed development data on a survivorship-reduced panel; no result can promote a candidate or count as confirmation",
+ "measured_failure": "On the historical traded-universe panel the frozen ensemble beats frozen v1 in per-origin rank IC by +0.041 (ALL) / +0.033 (PIT250) but its executable top-20 (mean 20-session return open t+1 -> close t+20) is lower (ALL: ensemble +1.45%, v1 +1.56%, 12-minus-1 momentum +1.89%) and the paired executable difference ensemble minus v1 is about -2 points a year with an interval that includes zero. The decile table shows the ensemble separates the middle and the bottom (D10 -0.70% against v1 -0.08%) better than the top (D1 +1.46% against +1.82%).",
+ "hypotheses": {
+  "H12a_alignment": "Training the same learners on the EXECUTABLE target (rank of open t+1 -> close t+20) instead of the journal/evaluation target (close t+1 -> close t+21) improves the executable top-20 return.",
+  "H12b_top_objective": "Training the same learners on a top-focused objective (membership of the future top decile of the executable target) improves the executable top-20 return over both locked incumbents, because a long-only top-20 uses only the upper tail of the ranking."
+ },
+ "expected_failure_condition": "Both arms are within +-0.25 percentage points of the control, or the top-decile objective loses rank information and the top-20 precision does not rise; then the gap is a property of the signal (information lives in the middle and bottom), not of the objective.",
+ "compute_budget": "one process, three arms x two universes, the frozen learner settings and ensemble members of long-*/frozen-choices.json (NN3, GBT, ELASTICNET), refit every 63 sessions, embargo 1, about 40-80 minutes on the 16 GB MacBook Air; nothing is retuned",
+ "target_versions": {
+  "Y_CC_v1": "adjusted close(t+1) -> adjusted close(t+1+H); the label of training, per-origin rank IC and the prospective journal in all earlier studies (longrun.Study.label, hindcast.label_cc, shadow.score_matured)",
+  "Y_EXEC_v1": "exchange-adjusted open(t+1) -> exchange-adjusted close(t+H); the registered executable target of execsim.py (positions entered at the next open, exited at the close of the 20th session after the origin)",
+  "relation": "for H = 20 the two windows differ in entry price (close versus open of session t+1) and in exit (session t+21 versus t+20); neither is changed by this experiment, the executable target is only added as a distinctly versioned training and evaluation target"
+ },
+ "panel": "private-data/research/pit/panel.npz (securities with ended listings; pit_build.py; the residual data defects of PIT_PANEL_AUDIT.md apply) and panel_neutral.npz as a sensitivity; ALL and PIT250 as-of universes; weekly origins 2012-01 to the last origin with 21 later sessions; v1 as-of composite from pit/v1_composite.npz",
+ "arms": {
+  "C0_control": "ensemble of the frozen learners trained on rank(Y_CC_v1) (reproduces the frozen ensemble)",
+  "E1_exec_rank": "same learners, same features, trained on rank(Y_EXEC_v1) (alignment only)",
+  "T1_exec_top10": "same learners, same features, trained on 1[rank_pct(Y_EXEC_v1) >= 0.90] - 0.10 (top-decile objective on the executable target)"
+ },
+ "incumbents_locked": [
+  "V1 (frozen legacy_v1 as-of composite)",
+  "MOM12_1 (twelve-minus-one-month momentum baseline of longrun.BASELINES)",
+  "C0_control"
+ ],
+ "metrics": {
+  "primary": "M1: per origin, mean Y_EXEC_v1 of the 20 highest-scored eligible stocks with finite Y_EXEC_v1 (equal weight, gross, rupee-liquid names only: as-of ADV > 0), paired by origin against each incumbent",
+  "M2_precision": "share of the 20 picks that fall in the realised top decile of the eligible universe on Y_EXEC_v1 (chance 10%) and in the upper half (chance 50%); picks, opportunities (origins) and coverage (scored names over eligible names, fraction of picks with unresolved Y) reported",
+  "M3_rank_ic": "per-origin Spearman on Y_EXEC_v1 and on Y_CC_v1",
+  "M4_turnover": "mean share of the 20 picks replaced between consecutive weekly origins",
+  "M5_executable": "execsim.simulate, capital 25 lakh, 20 names, weekly origins (spacing 5), 10 bp slippage per side, haircut 0, kept panel and neutralised panel; annualised net return and the paired daily difference with a 63-day block bootstrap 95% interval"
+ },
+ "margin": {
+  "practical_improvement": "+0.25 percentage points of M1 per 20-session holding period (about +3.2 points a year gross)",
+  "justification": "development data: the locked incumbents differ by 0.0-0.33 points in M1 (V1 1.56, ensemble 1.45, MOM12_1 1.89 in ALL); at the sourced cost model plus 10 bp slippage a side the round trip costs about 0.40% of the traded value, so 0.25 points is about the extra cost of replacing 60% of a 20-name book every 20 sessions; a gross gain smaller than this is not expected to survive the cost of a more active rule. The empirical sd and the minimum detectable effect of the paired M1 difference are reported in the results."
+ },
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE (never a validated label)": "for an arm, in BOTH universes and against BOTH V1 and MOM12_1: (1) mean paired M1 difference >= +0.25 points; (2) conservative stack p (inference.conservative_stack) < 0.00625 (Bonferroni over the 8 arm x incumbent x universe tests) with the size gate OK; (3) share of origins with positive difference > 0.55; (4) positive in at least 60% of calendar years; (5) M5 paired net annualised difference positive in the kept panel. All five or the arm is not supportive.",
+  "FUTILE": "for an arm and incumbent: the one-sided 95% upper bound of the paired M1 difference is below +0.25 points in both universes",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable effect"
+ },
+ "multiplicity": "two arms x two incumbents x two universes = 8 primary tests; Bonferroni 0.05/8 within this experiment; global ledger family 397 + 8 = 405 (uncorrected development ledger, not a confirmation family)",
+ "confirmation": "none: any arm that passes would still need a locked, hash-registered prospective or independent-vintage confirmation with an exact entry, exit, benchmark and decision date before it could carry any label",
+ "not_run": "top-selection objectives other than the top-decile indicator, turnover-aware or sector-neutral selection rules, tuning of the learners, any change of features, portfolio construction other than equal weight / the registered simulator",
+ "sha256_of_body_without_hash": "22ac88519ce4910714ff62782d7ab4f8cca74df6e4981b9498e63f44b05881a5"
+}

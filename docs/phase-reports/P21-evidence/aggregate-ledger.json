@@ -1,0 +1,115 @@
+{
+ "schema": "P21_AGGREGATE_LEDGER_V1",
+ "note": "Every candidate freeze, in order, with what ran on it and why it was superseded. Only the LAST entry is evidence for the final candidate; earlier entries are retained so that failures and repairs are not hidden. All runs: disposable synthetic world, no commit/push/deploy/provider activation/real scan/notification/trade.",
+ "freezes": [
+  {
+   "n": 1,
+   "digest": "33f742a4c8285e43e7bac8afc6440454168689c6dfa866007eb76100b41e1fae",
+   "backend": "2,881 executed, 1 FAILURE",
+   "superseded_because": "the real-tree secret scan refused to publish the generated execution-plan file: my own parametrized credential tests put fake key values into pytest node ids, which the runner wrote into evidence. Repaired with explicit test ids.",
+   "history": "attempt-history/backend-attempt-1*"
+  },
+  {
+   "n": 2,
+   "digest": "9ba6b368a60a928c833bee0a292ea4f705dce725788b0b60258df7a2ac527769",
+   "backend": "2,881/2,881 PASS",
+   "frontend": "attempt 1: 30/31 (p18-candidates-live failed once: UNEXPLAINED INTERMITTENT, 5 reruns passed, R-P21-25); clean re-run 31/31",
+   "ci": "policy PASS; pip-audit 0; npm production 0; npm full 8 moderate",
+   "mutation": "110 killed, S11 equivalent, C25 SURVIVED (real test gap: assembly containment guard), M37/C24/T11 NOT_APPLICABLE (stale patterns)",
+   "superseded_because": "the mutation run exposed an untested containment guard and stale patterns; a regression test and retargeting changed the candidate.",
+   "history": "attempt-history/frontend-attempt-1*, attempt-history/superseded-9ba6b368"
+  },
+  {
+   "n": 3,
+   "digest": "fc263e380dcda633b7230ff89660dda12939ca1e2defe2a3efba2bf682e107a6",
+   "backend": "ABORTED by me",
+   "security_review": "FAIL: 6 mandatory findings with running exploits (hidden code, private-key shapes, assemble/verify not bound to the approved digest, hostile git config, study analyser counting one person as several, incomplete rollback floors)",
+   "superseded_because": "all six repaired with regressions and 28 mutants.",
+   "history": "attempt-history/aborted-fc263e38"
+  },
+  {
+   "n": 4,
+   "digest": "807fb8a47cbd4e854d76a576854e77310a8ae167f6d4819234ee91ab4801217f",
+   "backend": "2,937/2,937 PASS",
+   "frontend": "ABORTED by me",
+   "security_review": "FAIL: 1 mandatory finding (core.worktree redirects git to a copy of the approved tree; an added file vanishes from the digest with no blocker)",
+   "superseded_because": "repaired in three layers (config refusal, repository-identity check, reconciliation walk of the real directory) plus the cheap recommended items.",
+   "history": "attempt-history/aborted-807fb8a4"
+  },
+  {
+   "n": 5,
+   "digest": "2625df773904d66911a492aaad3b563a24024dd6a010f4700b77bcc45c8cede2",
+   "backend": "2,973/2,973 PASS",
+   "frontend": "31/31 PASS",
+   "security_review": "PASS_WITH_RESIDUALS (no mandatory finding; residuals recorded in reviews/REVIEWS.md)",
+   "drills": "groups PASS but overall FAIL: the rehearsal itself passed; my parser only accepted one-line JSON and the rehearsal prints indented multi-line JSON (first end-to-end run on real output)",
+   "superseded_because": "tooling defect fixed with a regression test built from the real output and a mutant.",
+   "history": "attempt-history/drills-2625df77-parser-defect"
+  },
+  {
+   "n": 6,
+   "digest": "09fd54f61edb11f5fa5b9bb1716211b77448e3145c1516b1215bfa2a6bda4f28",
+   "drills": "PASS",
+   "backend": "2,974/2,974 PASS",
+   "frontend": "31/31 PASS",
+   "ci": "PASS",
+   "mutation": "150 killed, 2 equivalent, 6 NOT_APPLICABLE (M41, M43, C17, C22, T04, Q04: stale patterns); M41 also exposed a real gap (a real multi-line private key inside a test zone had no test)",
+   "superseded_because": "harness retargeted and the in-zone key test added.",
+   "history": "attempt-history/chain-09fd54f6"
+  },
+  {
+   "n": 7,
+   "digest": "1bc6b7a6ffe4f60822639d1085bac44325b99af2d8d24fddc5fb1ad424fb2454",
+   "chain": "drills PASS, backend 2,977/2,977, frontend 31/31, mutation 156 killed + 2 declared equivalent, CI PASS",
+   "reviews": "quantitative FAIL narrow (UI called a zero-valued stand-in 'neutral'; one absolute claim in counsel-facing text); test-quality FAIL on sufficiency (nine fail-open or boundary behaviours no test pinned)",
+   "superseded_because": "repaired (UI wording through a tested helper, label corrections, extractor shapes, claims-scan bug and lexicon, nine test groups, drill-runner hollow-pass guards, study analyser and drill runner added to the mutation harness).",
+   "history": "attempt-history/chain-1bc6b7a6"
+  },
+  {
+   "n": 8,
+   "digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+   "chain": "drills PASS (584 tests), backend 3,112/3,112, frontend 31/31 (unit 226), mutation 188/188 killed, CI PASS",
+   "reviews": "quantitative PASS_WITH_RESIDUALS, test-quality PASS_WITH_RESIDUALS, security bounded PASS_WITH_RESIDUALS, UX PASS_WITH_RESIDUALS for journeys/wording but TWO MANDATORY study-kit findings",
+   "superseded_because": "(M1) the keyboard-only task K defined in the scenarios could not be recorded by the analyser (my own task-id validation accepted only T1-T12); (M2) raw records were destroyed at 90 days although the independent audit of exactly those records is the only control against invented participants. Repaired with cheap recommended items.",
+   "history": "attempt-history/chain-3a9fbb53"
+  },
+  {
+   "n": 9,
+   "digest": "b85c6b0868ed78af8d62090e856fc8957d3dc552aa1311ca16016507f536d3b0",
+   "role": "FINAL CANDIDATE",
+   "files": 1537,
+   "drills": "PASS (8 groups, 586 tests; rehearsal PASS; digest stable before/after; P20 hash check compared 9 suites, none unexplained)",
+   "backend": "3,124/3,124 PASS (0 failures, 0 errors, 0 skipped)",
+   "frontend": "31/31 gates PASS (unit 226; browser 550 passed + 2 expected skips; journeys 49; private snapshot 2; p18-candidates-live passed)",
+   "mutation": "194 mutants: 193 KILLED, 1 NOT_APPLICABLE (V09: stale pattern after the task-K change; the retargeted mutant was KILLED from a scratch copy of the harness); none declared equivalent",
+   "ci": "validate_ci PASS; verify_ci plan PASS; dependencies PASS (pip-audit 0 vulnerabilities / 55 packages; npm production 0; npm full diagnostic 8 moderate development-tool findings); hosted CI NOT_RUN",
+   "isolated_reproduction": "PASS (1,537 files assembled and verified before and after a test run in a scrubbed environment; not a sandbox)",
+   "reviews": "UX PASS_WITH_RESIDUALS on this digest; quantitative and test-quality PASS_WITH_RESIDUALS on 3a9fbb53; security PASS_WITH_RESIDUALS (bounded, 3a9fbb53; analyser changes since reviewed by UX only)"
+  }
+ ],
+ "flaky_or_unexplained": [
+  {
+   "id": "R-P21-25",
+   "what": "p18-candidates-live failed once on freeze 2 (restore left the model 'Killed'); 0 failures in 5 immediate reruns and in every later full matrix; root cause not established; P18 source and test not changed"
+  }
+ ],
+ "defects_found_in_my_own_work_by_verification": [
+  "secret-shaped fixture values leaking into pytest node ids / evidence",
+  "untested assembly containment guard",
+  "stale mutation patterns after refactors",
+  "drill rehearsal parser accepting only one-line JSON",
+  "real private key in a test zone had no test",
+  "vacuous study test (consent id derived from the typed id)",
+  "loose manifest-tamper assertion",
+  "task-id validation that rejected the protocol's own task K",
+  "kit retention schedule that destroyed the records the audit needs",
+  "UI wording calling a zero default 'neutral'",
+  "a mutation pattern left stale by a legitimate change (V09)"
+ ],
+ "not_run": [
+  "hosted CI",
+  "human user study (HUMAN_USER_VALIDATION)",
+  "assistive-technology validation",
+  "anything requiring a real source licence, provider, counsel or production environment"
+ ]
+}

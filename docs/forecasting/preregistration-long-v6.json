@@ -1,0 +1,24 @@
+{
+ "comparison": "same as v5: walk-forward weekly origins from 2012-01 to the latest labelled origin, frozen RIDGE, ELASTICNET, GBT, NN3 and their ENSEMBLE, refit every 63 sessions on matured labels, ALL and PIT250 (rank features computed inside the universe); paired RankIC uplift of each feature set over the 18-feature twin and over V1.",
+ "context": "the owner asked for any real data that can improve accuracy. NSE publishes security-wise delivery position (MTO) files back to at least 2012: the share of traded quantity that was delivered, a participation signal that no price-only feature carries. Files are fetched serially and paced into the private research store (R-FC-11: automated collection from nseindia.com; the residual terms risk is the owner's).",
+ "data": "MTO files 2011-06 .. latest; 'EQ' series only; NSE symbol joined to the panel ticker (ticker without '.NS'); a symbol without a row on a date gets NaN. Renamed symbols are not mapped (disclosed: their pre-rename history is lost).",
+ "decision_rule": "PROMISING only if the ENSEMBLE of the feature set beats the 18-feature ENSEMBLE AND V1 with Holm p < 0.05 in BOTH universes, is positive in at least 60% of calendar years, and has PIT250 RankIC at least 0.03. Otherwise NOT_SUPPORTED. RESEARCH_ONLY until prospective evidence exists.",
+ "feature_sets": {
+  "F22": "the 18 earlier features + the 4 delivery features",
+  "F30": "18 + the 8 sector features of preregistration-long-v5.json + the 4 delivery features"
+ },
+ "new_features": {
+  "deliv_value63": "log of the 63-session median of delivered quantity x raw close",
+  "dp21": "mean delivery percentage over the last 21 sessions (min 15 observations)",
+  "dp_signed21": "mean over 21 sessions of delivery percentage x sign(daily return): high delivery on up days versus down days",
+  "dp_surge": "mean delivery percentage over 5 sessions minus its 63-session mean"
+ },
+ "principle": "nothing is tuned; frozen learner settings from frozen-choices.json; only the feature set changes.",
+ "registered_before": "any delivery-percentage feature was constructed or scored (the download had only just started), and before any RankIC of the v4 neural candidates or the v5 sector features was seen",
+ "registered_utc": "2026-11-19T06:29:59+00:00",
+ "rules": "all trailing, causal; NaN after ranking becomes the neutral rank 0 for these columns only.",
+ "schema": "TR_LONG_PREREG_V6_DELIVERY",
+ "sha256_of_body_without_hash": "bfb019d6944825d0e7463142d6d7a089f715d128e6ae7e7abce04b91dc207df0",
+ "tests": "2 feature sets x 5 models x 2 universes = 20 paired uplift tests (conservative p, one-sided) added to the Holm family (v3 282 + v4 36 + v5 12 + 20 = 350)",
+ "universe_note": "499 survivors; PIT250 reduces size confounding but not survivorship"
+}

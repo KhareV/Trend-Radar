@@ -1,0 +1,46 @@
+{
+ "A_long_walk_forward": {
+  "baselines": [
+   "MOM12_1",
+   "MOM63",
+   "V1 (as-of frozen composite)",
+   "RANDOM"
+  ],
+  "models": "RIDGE, ELASTICNET, GBT, NN3, ENSEMBLE with the hyper-parameters frozen in the earlier run's frozen-choices.json (chosen on 2019-22: a mild look-ahead for earlier years, disclosed), refit every 63 sessions on matured labels, embargo 1",
+  "origins": "weekly, 2012-01-02 .. labels end before 2025-10-16; H20 primary",
+  "reports": "RankIC by year and by regime block, paired uplift vs V1, conservative p, share of years positive",
+  "variants": [
+   "trained and evaluated on ALL",
+   "trained and evaluated within PIT250 (rank features computed inside the universe)",
+   "trained on ALL, evaluated within PIT250",
+   "feature ablation: without log_traded_value"
+  ]
+ },
+ "B_pretrained_zero_shot": {
+  "configuration": "one fixed configuration per model; nothing tuned; failures reported; contamination: every checkpoint post-dates the evaluated period, so the label is RETROSPECTIVE_PRETRAINED_CHECKPOINT, never point-in-time",
+  "models": {
+   "Chronos-2 (amazon/chronos-2, 120M)": "context = last 252 daily simple returns (percent), horizon 20, score = sum of the median forecast",
+   "Kronos-small (24.7M, Kronos-Tokenizer-base)": "native adjusted OHLCV K-lines, context 400 sessions, pred_len 20, T=1.0, top_p=0.9, sample_count=3 with a fixed seed, score = mean predicted close at t+20 divided by the last close minus 1",
+   "TiRex-2 (NX-AI/TiRex-2, 82.5M)": "same input and score",
+   "TimesFM 2.5 (200M)": "same input and score, only if the official package installs on this machine"
+  },
+  "origins": "every 20 sessions from 2019-01-02 to the last origin whose 20-session label matured; also the exposed year reported separately",
+  "universe": "PIT250 only"
+ },
+ "C_combinations": "candidates: ML ENSEMBLE, each pretrained score, V1, and rank-average combinations of (ML ensemble + best pretrained), (ML ensemble + V1), (all). Weights equal (rank average) or a ridge stack fitted on VALIDATION origins 2019-2022 only; evaluated on 2023-2025-09 and the exposed year, both counted as development-exposed.",
+ "context": "extends preregistration-long.json after its locked block (2023-01..2025-09) was consumed and reviewed; owner (19 Nov 2026) asked to use any means incl. pretrained models and ensembles, on real data only",
+ "decision_rule": "a candidate is PROMISING only if (i) paired RankIC uplift over V1 positive with conservative Holm p < 0.05 over the long walk-forward (A) in BOTH ALL and PIT250; (ii) it survives the log_traded_value ablation with a RankIC at least half of its full value; (iii) its uplift is positive in at least 60% of calendar years; (iv) beats the random-score 99th percentile. Anything else is NOT_SUPPORTED. No candidate can leave RESEARCH_ONLY without prospective journal evidence.",
+ "economics": "not used for any decision: survivor-universe portfolio numbers are not evidence",
+ "multiple_testing": "Holm over all tests in this extension + the earlier 96 + 36 earlier looks (counted as p=1)",
+ "principle": "the consumed locked block can no longer confirm anything. New evidence comes from (a) a much longer walk-forward out-of-sample record (2012-2025) with FIXED pre-registered hyper-parameters, (b) zero-shot pretrained models with one fixed configuration each, (c) the prospective journal. Every test here is counted in the multiple-testing family together with the earlier 96.",
+ "registered_before": "any foundation-model forecast, any point-in-time-universe result, any long walk-forward IC before 2019, or any combination weight was computed",
+ "registered_utc": "2026-11-18T21:10:17+00:00",
+ "schema": "TR_LONG_PREREG_V3_EXTENSION",
+ "sha256_of_body_without_hash": "ecdf9d242a45c9d20b88e724a6126f5c028e96d31219a292f59d7902b2f2fe4e",
+ "universes": {
+  "ALL": "all as-of eligible securities (survivor-conditioned)",
+  "PIT150": "top 150 likewise",
+  "PIT250": "at each origin the 250 eligible securities with the highest as-of median 63-session traded value (a point-in-time liquidity-ranked universe: reduces, but cannot remove, survivorship and size confounding)",
+  "note": "all survive to today; delisted names are absent in every universe"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+ "counts": {
+  "gates": 31,
+  "gates_failed": 0,
+  "unit_passed": 226
+ },
+ "gate_id": "CORE.TECH.FRONTEND_GATES",
+ "note": "Lint, TypeScript, default and all-flags builds, unit, private snapshot build and every browser config (31 gates).",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/frontend-final/frontend-all-verdict.json",
+  "docs/phase-reports/P21-evidence/frontend-final/frontend-all-ledger.json"
+ ]
+}

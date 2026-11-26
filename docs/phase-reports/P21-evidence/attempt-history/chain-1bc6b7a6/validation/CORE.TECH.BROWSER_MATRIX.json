@@ -1,0 +1,16 @@
+{
+ "candidate_digest": "1bc6b7a6ffe4f60822639d1085bac44325b99af2d8d24fddc5fb1ad424fb2454",
+ "counts": {
+  "browser_configs": 25,
+  "failed": 0,
+  "passed": 550,
+  "private_snapshot_passed": 2,
+  "skipped_expected": 2
+ },
+ "gate_id": "CORE.TECH.BROWSER_MATRIX",
+ "note": "2 skips are the known private-snapshot skips in the v2-browser config. One unexplained intermittent failure of the P18 live gate occurred on an EARLIER digest (R-P21-25); it did not recur in this run.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/frontend-final/frontend-all-ledger.json"
+ ]
+}

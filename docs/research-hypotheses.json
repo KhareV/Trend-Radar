@@ -1,0 +1,135 @@
+{
+ "schema": "TR_RESEARCH_HYPOTHESES_V1",
+ "as_of": "2026-11-11",
+ "statuses": [
+  "TESTED_NOT_SUPPORTED_UNDERPOWERED",
+  "BLOCKED_BY_DATA",
+  "NOT_RUN_FEASIBLE",
+  "MECHANICS_ONLY",
+  "NOT_IMPLEMENTED",
+  "NOT_APPLICABLE"
+ ],
+ "ledger": "docs/RESEARCH_LEDGER_20261111.md",
+ "hypotheses": [
+  {
+   "id": 1,
+   "idea": "Event magnitude relative to company economics",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "needs verified events and revenue/order-book denominators; no event source and only provider summary ratios exist"
+  },
+  {
+   "id": 2,
+   "idea": "Novelty and surprise, not sentiment",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "needs dated events and guidance baselines; none stored"
+  },
+  {
+   "id": 3,
+   "idea": "Information not yet reflected in price",
+   "status": "NOT_RUN_FEASIBLE",
+   "evidence": "price and volume reaction proxies (abnormal volume and return after a gap) are testable from the candles without any event data"
+  },
+  {
+   "id": 4,
+   "idea": "News / technical divergence",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "needs events and point-in-time fundamentals"
+  },
+  {
+   "id": 5,
+   "idea": "Post-earnings-announcement drift",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "needs earnings dates, statements and surprise baselines"
+  },
+  {
+   "id": 6,
+   "idea": "Sector-relative opportunities",
+   "status": "TESTED_NOT_SUPPORTED_UNDERPOWERED",
+   "evidence": "one price-only variant (sector-relative 63-day momentum): H5 IC 0.014, H20 IC 0.026, no significance, minimum detectable IC 0.06-0.13: underpowered, so neither supported nor rejected"
+  },
+  {
+   "id": 7,
+   "idea": "Factor orthogonalisation and redundancy control",
+   "status": "NOT_RUN_FEASIBLE",
+   "evidence": "the 10 v1 factor scores exist for today only: a cross-sectional correlation study is possible but says nothing about forward returns without history"
+  },
+  {
+   "id": 8,
+   "idea": "Regime-conditioned decisions",
+   "status": "NOT_RUN_FEASIBLE",
+   "evidence": "IC by market-volatility regime is computable from prices, but one year holds too few regimes to be conclusive"
+  },
+  {
+   "id": 9,
+   "idea": "Negative-event avoidance",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "needs events"
+  },
+  {
+   "id": 10,
+   "idea": "Confidence-aware abstention",
+   "status": "MECHANICS_ONLY",
+   "evidence": "the sufficiency gate and NO_VALID_FORECAST are implemented; abstention value cannot be measured without a model that beats baseline"
+  },
+  {
+   "id": 11,
+   "idea": "Company relationship propagation",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "no sourced relationships for real companies"
+  },
+  {
+   "id": 12,
+   "idea": "Contradictory evidence and thesis invalidation",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": "saved theses (P14) are fixture-only; the assistant reports contradictions only inside a single answer"
+  },
+  {
+   "id": 13,
+   "idea": "Horizon-specific event effects",
+   "status": "BLOCKED_BY_DATA",
+   "evidence": "price-only horizons H5/H20 tested (nothing supported); event part needs events; H60 has 2 independent dates"
+  },
+  {
+   "id": 14,
+   "idea": "Opportunity ranking after costs",
+   "status": "TESTED_NOT_SUPPORTED_UNDERPOWERED",
+   "evidence": "costs were applied with measured turnover (persistent signals 13-22% at H5): net excess is about zero to slightly positive and not distinguishable from noise; no cost-driven rejection can be claimed"
+  },
+  {
+   "id": 15,
+   "idea": "Dynamic experts and online learning",
+   "status": "NOT_APPLICABLE",
+   "evidence": "an ensemble needs candidates that beat the baseline; none has been shown to"
+  },
+  {
+   "id": 16,
+   "idea": "Research automation through model disagreement",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": "needs an extraction pipeline over a real corpus"
+  },
+  {
+   "id": 17,
+   "idea": "Evidence-first event clustering",
+   "status": "MECHANICS_ONLY",
+   "evidence": "duplicate/syndication clustering exists in the local news store (tested with fixtures); its predictive value is untested"
+  },
+  {
+   "id": 18,
+   "idea": "Multi-stage decision pipeline",
+   "status": "MECHANICS_ONLY",
+   "evidence": "screen, local lookups and the assistant exist; there is no benchmarked decision pipeline"
+  },
+  {
+   "id": 19,
+   "idea": "Model and factor drift detection",
+   "status": "NOT_RUN_FEASIBLE",
+   "evidence": "a rolling rank-IC series is computable now; it would show instability, not skill, over one year"
+  },
+  {
+   "id": 20,
+   "idea": "Other defensible ideas (reversal, low volatility, quality, accruals, ownership)",
+   "status": "TESTED_NOT_SUPPORTED_UNDERPOWERED",
+   "evidence": "only 5-day reversal and 63-day low volatility were tested (underpowered); quality, accruals and ownership are blocked by missing statements"
+  }
+ ]
+}

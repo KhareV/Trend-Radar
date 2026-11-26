@@ -1,0 +1,13 @@
+{
+ "schema": "TR_LONG_PREREG_V15_AMENDMENT_1",
+ "amends": "preregistration-long-v15-earnings-restored.json",
+ "amends_sha256": "705677904cb4dd8ec3849cee22d2d58d9bedae2004effab0b2ba37c0aa56bac8",
+ "registered_utc": "2026-11-21T21:09:31+00:00",
+ "registered_before": "any v15 score, rank correlation or return had been computed",
+ "change": "parser e1-2026-11-20 -> e2-2026-11-22: banks of the integrated-filing lists are identified from the document itself (template header `IFBanking` or the bank-only element `InterestEarned`) because the integrated list has no bank flag; their top line is then total income (`Income`), as for banks of the older listing. An explicit flag of the older listing is never overridden; insurers (IFLI, IFGI, IFInsuranceIndAs), whose premium-based top lines and surplus definitions are not comparable, and the March-2025 filings without a quarter column stay MISSING",
+ "reason": "the coverage measurement (integrated_coverage.py), run before the study as the preregistration requires, showed that banks were unusable only because of the missing flag: usable share of expected issuers 90.2% -> 95.4% in the latest quarter (September 2026), 88.8-92.0% -> 94.3-97.3% across the seven quarters; bank-class issuers 83 of 84 usable",
+ "unchanged": "the candidate (F38E = F30 + eight earnings features), frozen learners and ensemble members, matching rule, comparator, margin (+0.010 IC), decision rules A and B, the coverage precondition and the output gate",
+ "effect_on_earlier_results": "none: the v11 study (older listing, banks flagged by the listing) is unchanged; only filings whose list row lacks a bank flag change",
+ "tests": "backend/tests/test_earnings.py (two tests, mutation-checked)",
+ "sha256_of_body_without_hash": "520e954d06a685fb6d7d54f6f153565713aae68d102849734a795340593ce396"
+}

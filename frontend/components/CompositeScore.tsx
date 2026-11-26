@@ -26,15 +26,15 @@ function FactorBar({ factor }: { factor: TopFactor }) {
 }
 
 export default function CompositeScore({ stock }: Props) {
-  const score = stock.composite_score ?? 0;
+  const score = stock.composite_score;
   const tops  = stock.top_factors ?? [];
 
   return (
     <div className="rounded-lg border border-border bg-surface p-4">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">Composite Score</h3>
-        <span className={clsx("text-4xl font-bold tabular-nums", scoreColor(score))}>
-          {score.toFixed(1)}
+        <span className={clsx("text-4xl font-bold tabular-nums", score == null ? "text-muted" : scoreColor(score))}>
+          {score == null ? "—" : score.toFixed(1)}
         </span>
       </div>
 

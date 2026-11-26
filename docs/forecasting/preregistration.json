@@ -1,0 +1,92 @@
+{
+ "data": "saved real NSE panel from the 10 Nov 2026 scan export: provider-adjusted daily OHLCV, 262 sessions 2025-10-16..2026-11-09, current-survivor universe (CURRENT_SURVIVOR_CONDITIONED)",
+ "economics": {
+  "capital_inr": 1000000,
+  "comparison": "same rule for every model; equal-weight eligible universe reference (no costs) labelled research reference",
+  "costs": "costs.py BASE scenario on actual executed buys/sells; OPTIMISTIC and CONSERVATIVE as sensitivity",
+  "k_sensitivity": [
+   10,
+   30
+  ],
+  "strategy": "long-only top-K=20 equal weight among eligible names with as-of median 63-day traded value >= Rs1 crore, rebalance every H sessions, entry open(t+1), exit close(t+H), no leverage/short"
+ },
+ "evidence_grade": "RECONSTRUCTED_PRICE_HINDCAST",
+ "falsification": [
+  "no positive paired RankIC improvement over MOM63 and over the shuffled/random controls",
+  "negative-control or random models passing means the test is not trustworthy",
+  "sign changes across halves of the sample",
+  "no positive net economic result after costs"
+ ],
+ "features": [
+  "mom63",
+  "mom126_skip21",
+  "rev5",
+  "lowvol63",
+  "prox126"
+ ],
+ "features_excluded": [
+  "current sector tags (not point in time)",
+  "current Yahoo ratios (not point in time)",
+  "legacy_v1 composite (needs 253 closes; not as-of evaluable)",
+  "news/events (no historical source)"
+ ],
+ "horizons": {
+  "primary": 20,
+  "secondary": [
+   5,
+   60
+  ]
+ },
+ "labels": {
+  "benchmark": "Nifty 500 TRI UNAVAILABLE: Track A uses the cross-sectional mean of the eligible cohort (ranks are unchanged by any common benchmark); labelled UNIVERSE_RELATIVE",
+  "executable_oc": "open(t+1) -> close(t+H), adjusted (research proxy for a next-open fill; daily data do not guarantee a fill)",
+  "statistical_cc": "close(t+1) -> close(t+1+H), adjusted close-to-close (research label)"
+ },
+ "models": {
+  "baselines": [
+   "ZERO_NO_SKILL",
+   "TRAIN_MEAN",
+   "MOM63",
+   "MOM126_21",
+   "REV5",
+   "LOWVOL63",
+   "PROX126",
+   "RANDOM_CONTROL(seed 7)"
+  ],
+  "estimated": [
+   "RIDGE_RANK(lam=1.0)",
+   "ELASTICNET_RANK(alpha=0.05,l1=0.5)"
+  ],
+  "hyperparameters": "fixed as listed, no tuning (tuning needs a validation block the sample cannot spare)",
+  "negative_control": "ELASTICNET_SHUFFLED (labels permuted within each training date, seed 11)",
+  "not_run": {
+   "P18 candidates": "interface only, no real-data estimator to reuse; RIDGE_RANK_EVENT disabled (no event history)",
+   "gradient_boosted_tree": "no tree library installed and no dependency added for a sample this small",
+   "nn3": "conditional challenger: effective sample does not support it"
+  },
+  "refit": "at every weekly test origin on matured labels only (quarterly refit would give two fits in this span)",
+  "track_b": [
+   "BASE_RATE",
+   "LOGIT_RIDGE(lam=1.0)"
+  ]
+ },
+ "origins": "first session of each ISO week; feature warm-up 126 sessions; origin must have a mature label (t+1+H <= last session) for evaluation",
+ "registered_before": "any hindcast model outcome was computed or inspected (no hindcast code existed at this time)",
+ "registered_utc": "2026-11-18T18:04:07+00:00",
+ "schema": "TR_HINDCAST_PREREG_V1",
+ "sha256_of_body_without_hash": "90f417ec8cdb2e4abf1dfc759a60ddc4623f23d433711cb448f783c2e7eed755",
+ "statistics": {
+  "effective_blocks": "floor(span from first test origin to last label end / H); minimum 6 required for any statement beyond RESEARCH_ONLY",
+  "multiple_testing": "Holm over every model x horizon IC test in the family (negative controls included in the count)",
+  "paired": "date-level IC difference vs MOM63 (the simplest baseline)",
+  "track_a_primary": "date-wise Spearman RankIC vs cc label; mean over test origins; Newey-West HAC SE with Bartlett lag ceil(H/5)-1 (weekly origins); one-sided t p-value, df = origins-1",
+  "track_b": "Brier skill vs the training base rate, calibration-in-the-large, per-origin Brier differences with the same HAC"
+ },
+ "trial_count": "models(10 Track A incl. controls) x horizons(3) = 30 Track A IC tests; Track B 2 x 3 = 6; all reported whether or not evaluable",
+ "validation": {
+  "locked_test": "IMPOSSIBLE: the whole history is about one year; no locked period of at least one year can be reserved. No result may exceed RESEARCH_ONLY.",
+  "min_train_origins": 8,
+  "purge": "label windows of training rows end before the test cutoff",
+  "train": "origins j with j+1+H+1(embargo) <= t, expanding window"
+ }
+}

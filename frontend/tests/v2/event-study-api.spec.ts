@@ -1,0 +1,32 @@
+import { expect, test } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { parseCapabilities, parseList, parseStudy, parseReproduction } from "../../lib/event-study/api";
+test.setTimeout(300000);
+const root = mkdtempSync(join(tmpdir(), "tr-p17-unit-"));
+let fx: Record<string, unknown>;
+test.beforeAll(() => { execFileSync("../backend/.venv312/bin/python", ["tests/v2/build_event_study_fixture.py", root], { env: { ...process.env, PYTHONPATH: "../backend", AUTO_SCAN_ON_STARTUP: "false", DISABLE_SCHEDULER: "1", PYTHONDONTWRITEBYTECODE: "1" }, stdio: "pipe" }); fx = JSON.parse(readFileSync(join(root, "p17.json"), "utf8")); });
+test.afterAll(() => rmSync(root, { recursive: true, force: true }));
+test("backend P17 API JSON parses through registration, lock, selection and single-use evaluation", () => {
+  expect(parseCapabilities(fx.capabilities).state).toBe("ACTIVE");
+  expect(["registered", "locked", "searched", "tested"].map(k => parseStudy(fx[k]).state)).toEqual(["REGISTERED", "LOCKED", "SELECTED_TEST_PENDING", "TEST_EVALUATED"]);
+  expect(parseStudy(fx.tested).claims.empirically_validated).toBe(false);
+  expect(parseList(fx.list)).toHaveLength(1);
+  expect(parseReproduction(fx.reproduce_test).match).toBe(true);
+  expect(parseReproduction(fx.reproduce_trial).match).toBe(true);
+  expect(parseStudy(fx.prior_exposed).test_status).toBe("PREVIOUSLY_EXPOSED_WINDOW");
+  expect(parseStudy(fx.failed).test?.state).toBe("FAILED");
+  expect(parseStudy(fx.empty).cohort?.state).toBe("EMPTY");
+  expect(parseStudy(fx.invalidated).validity?.results_visible).toBe(false);
+});
+test("financial payload rejects unsupported claims, bad states, nonfinite values and hidden results", () => {
+  const clone = () => JSON.parse(JSON.stringify(fx.tested));
+  const a = clone(); a.claims.causal_effect_established = true; expect(() => parseStudy(a)).toThrow();
+  const b = clone(); b.state = "LIVE"; expect(() => parseStudy(b)).toThrow();
+  const c = clone(); c.test.aggregate.mean_car = Infinity; expect(() => parseStudy(c)).toThrow();
+  const d = clone(); d.validity.results_visible = false; expect(() => parseStudy(d)).toThrow();
+  const e = clone(); e.state = "LOCKED"; expect(() => parseStudy(e)).toThrow();
+  const f = clone(); f.test.claims.future_returns_predicted = true; expect(() => parseStudy(f)).toThrow();
+});

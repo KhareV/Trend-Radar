@@ -1,0 +1,6 @@
+{
+  "status": "INCOMPLETE_RESTARTED",
+  "reason": "Full-API outage test widened before browser execution; restart aggregate on final test tree",
+  "unit_result": "218PASS",
+  "source_scope": "Unit files unchanged; no aggregate final verdict claimed"
+}

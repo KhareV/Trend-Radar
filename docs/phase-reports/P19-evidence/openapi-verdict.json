@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "timestamp_utc": "2026-11-05T10:21:46.561221+00:00",
+  "openapi": "3.1.0",
+  "paths": 90,
+  "assistant_paths": [
+    "/api/v2/assistant/capabilities",
+    "/api/v2/assistant/plan",
+    "/api/v2/assistant/answer",
+    "/api/v2/assistant/usage",
+    "/api/v2/assistant/sessions/{session_id}",
+    "/api/v2/assistant/sessions/{session_id}/citations/{evidence_id}"
+  ],
+  "sha256": "8f75f1766899c84edcdbc70ef4dd55c8ab9b1697a890ed06f84697e70eee2b7f",
+  "command": "AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1 backend/.venv312/bin/python <in-process main import/OpenAPI check; disposable SQLITE_DB_PATH; no startup lifecycle>",
+  "network": "No runtime provider/source fetch/startup lifecycle invoked"
+}

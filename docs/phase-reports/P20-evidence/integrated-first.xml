@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="60" time="28.887" timestamp="2026-11-06T01:11:08.884942+05:30" hostname="MacBook-Air.local"><testcase classname="tests.test_full_app_contract" name="test_complete_app_openapi_and_route_registration" time="0.369" /><testcase classname="tests.test_full_app_contract" name="test_v1_health_leaderboard_sectors_status_config_and_detail" time="0.039"><failure message="AssertionError: assert (404 == 404 and 'No data' in {'schema_version': 'P20_V1', 'code': 'NOT_FOUND'})&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tmp_path = PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-897/test_v1_health_leaderboard_sec0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10dc754f0&gt;
+
+    def test_v1_health_leaderboard_sectors_status_config_and_detail(tmp_path, monkeypatch):
+        engine = _client_with_rows(tmp_path, monkeypatch)
+        try:
+            with ops_client(app, tmp_path, monkeypatch) as client:
+                health = client.get("/health")
+                assert health.status_code == 200 and health.json() == {"status": "ok"}
+    
+                leaderboard = client.get("/api/leaderboard")
+                assert leaderboard.status_code == 200
+                rows = leaderboard.json()
+                assert [row["ticker"] for row in rows] == ["AAA.NS", "BBB.NS"]
+                assert rows[0]["sparkline"] == [100, 120]
+                assert rows[0]["scan_date"] == "2024-01-02"
+                assert client.get("/api/leaderboard", params={"sector": "Synthetic Tech"}).json()[0]["ticker"] == "AAA.NS"
+                assert [row["ticker"] for row in client.get("/api/leaderboard", params={
+                    "trend_template": "true", "limit": 1}).json()] == ["AAA.NS"]
+                assert client.get("/api/leaderboard", params={"limit": 501}).status_code == 422
+                assert client.get("/api/leaderboard", params={"order": "invalid"}).status_code == 422
+    
+                sectors = client.get("/api/sectors")
+                assert sectors.status_code == 200
+                assert sectors.json() == ["Synthetic Finance", "Synthetic Tech"]
+    
+                status = client.get("/api/scan/status")
+                assert status.status_code == 200
+                assert status.json()["status"] == "completed"
+                assert status.json()["has_data"] is True
+                assert status.json()["is_running"] is False
+                assert status.json()["server_time"].endswith("Z")
+    
+                config = client.get("/api/config")
+                assert config.status_code == 200
+                assert {"universe", "signal_weights", "rs_return_weights"}.issubset(config.json())
+    
+                stock = client.get("/api/stock/aaa.ns")
+                assert stock.status_code == 200
+                detail = stock.json()
+                assert detail["ticker"] == "AAA.NS"
+                assert detail["sparkline"] == [100, 120]
+                assert detail["top_factors"] == []
+                assert {"entry_signal", "trend_template_criteria", "rsi_read"}.issubset(detail)
+                missing = client.get("/api/stock/MISSING.NS")
+&gt;               assert missing.status_code == 404 and "No data" in missing.json()["detail"]
+E               AssertionError: assert (404 == 404 and 'No data' in {'schema_version': 'P20_V1', 'code': 'NOT_FOUND'})
+E                +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+tests/test_full_app_contract.py:119: AssertionError</failure></testcase><testcase classname="tests.test_full_app_contract" name="test_v1_chart_stub_and_v2_rights_universe" time="0.010"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tmp_path = PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-897/test_v1_chart_stub_and_v2_righ0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10dc4d4c0&gt;
+
+    def test_v1_chart_stub_and_v2_rights_universe(tmp_path, monkeypatch):
+        engine = _client_with_rows(tmp_path, monkeypatch)
+    
+        def fake_prices(ticker):
+            if ticker != "AAA.NS":
+                return pd.DataFrame()
+            return pd.DataFrame({"Open": [100.0, 101.0], "High": [102.0, 103.0],
+                                 "Low": [99.0, 100.0], "Close": [101.0, 102.0],
+                                 "Volume": [1000.0, 1100.0]},
+                                index=pd.to_datetime(["2024-01-01", "2024-01-02"]))
+    
+        fixture_fetcher = types.ModuleType("app.data.fetcher")
+        fixture_fetcher.get_price_df = fake_prices
+        monkeypatch.setitem(sys.modules, "app.data.fetcher", fixture_fetcher)
+        monkeypatch.delenv("TR_IDENTITY_FIXTURE_MODE", raising=False)
+        params = {"session_date": "2024-01-02", "as_known_at": "2024-01-02T00:00:00Z"}
+        try:
+            with ops_client(app, tmp_path, monkeypatch) as client:
+                chart = client.get("/api/stock/AAA.NS/chart")
+&gt;               assert chart.status_code == 200
+E               assert 404 == 200
+E                +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+tests/test_full_app_contract.py:143: AssertionError</failure></testcase><testcase classname="tests.test_full_app_contract" name="test_checked_in_csv_is_fully_accounted_without_official_membership_claim" time="0.007" /><testcase classname="tests.test_full_app_contract" name="test_v1_empty_database_response_shapes" time="0.017" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[POST-/api/scan]" time="0.386" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[POST-/api/v2/monitor/evaluate]" time="0.490" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[POST-/api/v2/research/experiments]" time="0.547" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[POST-/api/v2/event-studies/studies]" time="0.517" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[POST-/api/v2/candidates/studies]" time="0.554" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[POST-/api/v2/assistant/plan]" time="0.564" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[DELETE-/api/v2/assistant/sessions/forged]" time="0.636" /><testcase classname="tests.test_ops_boundary_p20" name="test_no_fixture_flag_or_environment_token_is_production_auth[GET-/api/v2/ops/health]" time="0.723" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers0-FIXTURE_CAPABILITY_REQUIRED]" time="0.600" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers1-HOST_DENIED]" time="0.479" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers2-ORIGIN_DENIED]" time="0.469" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers3-ORIGIN_DENIED]" time="0.434" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers4-CSRF_DENIED]" time="0.479" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers5-UNTRUSTED_PROXY]" time="0.403" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_api_host_origin_csrf_and_forged_capability_denied[headers6-UNTRUSTED_PROXY]" time="0.409" /><testcase classname="tests.test_ops_boundary_p20" name="test_public_peer_cannot_use_local_fixture_capability" time="0.481" /><testcase classname="tests.test_ops_boundary_p20" name="test_rate_limit_cannot_be_bypassed_by_forwarded_identity" time="0.473" /><testcase classname="tests.test_ops_boundary_p20" name="test_concurrent_actual_health_requests_respect_global_worker_limit" time="0.547" /><testcase classname="tests.test_ops_boundary_p20" name="test_actual_request_stream_size_is_enforced_before_parser" time="0.379" /><testcase classname="tests.test_ops_boundary_p20" name="test_errors_and_http_logs_never_echo_paths_secrets_or_private_query" time="0.457" /><testcase classname="tests.test_ops_boundary_p20" name="test_health_view_does_not_expose_capability_filesystem_or_private_source" time="0.559" /><testcase classname="tests.test_ops_boundary_p20" name="test_legacy_chart_is_cache_only_and_real_scan_never_activated" time="0.521" /><testcase classname="tests.test_ops_boundary_p20" name="test_bad_optional_scheduler_settings_are_visible_not_core_crash" time="0.528" /><testcase classname="tests.test_ops_boundary_p20" name="test_optional_research_ai_import_failures_and_broken_config_do_not_break_core" time="1.001" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_verification_job_is_idempotent_read_only_and_reports_durable_outcome" time="0.589" /><testcase classname="tests.test_ops_runtime_p20" name="test_maintenance_fences_actual_api_and_jobs" time="0.500" /><testcase classname="tests.test_ops_runtime_p20" name="test_worker_expiry_during_callback_never_reports_success" time="0.004" /><testcase classname="tests.test_ops_runtime_p20" name="test_optional_invalid_store_does_not_block_core_but_is_unavailable_in_health" time="0.534" /><testcase classname="tests.test_ops_runtime_p20" name="test_bounded_metrics_have_no_arbitrary_labels_and_expire" time="0.000" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_cli_backup_health_and_inactive_restore" time="0.912" /><testcase classname="tests.test_ops_recovery_p20" name="test_verified_restore_new_inactive_epoch_and_wal_snapshot" time="0.058" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[checksum]" time="0.040" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[extra]" time="0.042" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[symlink]" time="0.033" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[traversal]" time="0.036" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[schema]" time="0.033" /><testcase classname="tests.test_ops_recovery_p20" name="test_post_backup_rights_consent_session_deletion_and_test_kill_preserved" time="0.091" /><testcase classname="tests.test_ops_recovery_p20" name="test_newer_serving_generation_and_snapshot_preserved_together" time="0.052" /><testcase classname="tests.test_ops_recovery_p20" name="test_mixed_serving_state_rejected" time="0.042" /><testcase classname="tests.test_ops_recovery_p20" name="test_unattested_change_missing_authority_and_rollback_fail_closed" time="0.047" /><testcase classname="tests.test_ops_recovery_p20" name="test_restore_requires_quiescence_and_reconcile_interruption" time="0.036" /><testcase classname="tests.test_ops_recovery_p20" name="test_online_per_component_backup_cannot_be_cross_store_restored" time="0.033" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_restore_keeps_last_good_and_cleans_stage" time="0.035" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_backup_keeps_previous_generation" time="0.036" /><testcase classname="tests.test_ops_recovery_p20" name="test_signed_unsafe_member_path_still_rejected" time="0.033" /><testcase classname="tests.test_ops_recovery_p20" name="test_revocation_during_restore_aborts_before_epoch_publish" time="0.054" /><testcase classname="tests.test_ops_recovery_p20" name="test_corrupt_native_registry_checkpoint_refuses_backup" time="0.023" /><testcase classname="tests.test_ops_recovery_p20" name="test_concurrent_sqlite_writer_never_torn_backup" time="1.181" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_export_restores_same_pin_with_private_artifacts" time="0.840" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_mixed_pin_rejected_then_newer_triple_preserved" time="0.984" /><testcase classname="tests.test_ops_integration_p20" name="test_actual_discovery_evidence_context_monitor_snapshot_journey" time="0.997" /><testcase classname="tests.test_ops_integration_p20" name="test_concurrent_publication_api_snapshot_reads_never_mix_generations" time="5.503" /><testcase classname="tests.test_ops_integration_p20" name="test_outage_corrupt_snapshot_and_rights_withdrawal_are_explicit" time="0.544" /><testcase classname="tests.test_ops_integration_p20" name="test_p01_identity_to_p02_available_bars_and_actual_api_gates" time="0.543" /><testcase classname="tests.test_ops_integration_p20" name="test_current_source_rights_revocation_withholds_context_without_disabling_core" time="0.890" /></testsuite></testsuites>

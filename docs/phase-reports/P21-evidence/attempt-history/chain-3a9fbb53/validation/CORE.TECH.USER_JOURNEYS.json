@@ -1,0 +1,15 @@
+{
+ "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+ "counts": {
+  "failed": 0,
+  "journeys": 11,
+  "passed": 49,
+  "viewport_projects": 5
+ },
+ "gate_id": "CORE.TECH.USER_JOURNEYS",
+ "note": "J1-J11 at 390/768/1024/1440 px plus a 320 px reflow-only project; keyboard, axe, no 4xx/5xx, no non-loopback request, no console error. Synthetic fixture world only.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/frontend-final/browser-v2-journeys-live.log"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "phase": "P19",
+  "scope": "FRONTEND_IMPLEMENTATION_REPAIR_CHECKPOINT_ONLY",
+  "status": "SOURCE_FROZEN_FOR_INDEPENDENT_REVIEW",
+  "overall_phase_verdict": null,
+  "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+  "gates": [
+    {
+      "command": "npx playwright test -c playwright.v2-assistant.config.ts --output=/tmp/tr-p19-frontend-repair-browser-v3",
+      "exit_code": 1,
+      "passed": 38,
+      "failed": 1,
+      "log": "frontend-repair-browser-v3.log",
+      "disposition": "Test accessible-name heuristic incorrectly omitted the existing GitHub link title; replaced with browser computed accessible-name assertions."
+    },
+    {
+      "command": "npx playwright test -c playwright.v2-assistant.config.ts --output=/tmp/tr-p19-frontend-repair-browser-v4",
+      "exit_code": 0,
+      "passed": 40,
+      "failed": 0,
+      "log": "frontend-repair-browser-v4.log"
+    },
+    {
+      "command": "npx playwright test -c playwright.v2-assistant-live.config.ts --output=/tmp/tr-p19-frontend-repair-live",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 1,
+      "log": "frontend-repair-live.log",
+      "disposition": "Full application flow reached final hygiene assertion and detected two third-party Vercel telemetry script requests. Primary guarded root layout while assistant build is enabled; assertion unchanged."
+    },
+    {
+      "command": "npx playwright test -c playwright.v2-assistant.config.ts --output=/tmp/tr-p19-frontend-repair-browser-v5",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "log": "frontend-repair-browser-v5.log"
+    },
+    {
+      "command": "npx playwright test -c playwright.v2-assistant.config.ts --grep 'axe zero for backend-produced' --output=/tmp/tr-p19-frontend-repair-axe-states",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "frontend-repair-axe-states.log"
+    },
+    {
+      "command": "npx playwright test -c playwright.v2-assistant-live.config.ts --output=/tmp/tr-p19-frontend-repair-live-v2",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "log": "frontend-repair-live-v2.log"
+    },
+    {
+      "command": "npx playwright test -c playwright.v2-unit.config.ts tests/v2/assistant --workers=4",
+      "exit_code": 0,
+      "passed": 45,
+      "failed": 0,
+      "log": "frontend-repair-unit-v2.log"
+    },
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "log": "frontend-repair-typecheck-final.log"
+    },
+    {
+      "command": "npx eslint app/ask components/assistant lib/assistant tests/v2-assistant-browser tests/v2-assistant-live tests/v2/assistant*.spec.ts playwright.v2-assistant*.config.ts --max-warnings=0",
+      "exit_code": 0,
+      "log": "frontend-repair-lint-final.log"
+    }
+  ],
+  "final_browser_inventory": 43,
+  "browser_results": "42 full-suite pass plus one later-added dedicated four-state axe test pass; primary must rerun the combined final 43-case suite.",
+  "runtime_network": "capture blocks all socket/DNS; live server loopback only; live browser asserts zero requests outside its own local origin",
+  "fixture_payloads": 75,
+  "stale_fixture_policy": "stale_after_days=0, explicit test-only trusted policy to exercise older actual vintages",
+  "not_run": [
+    "real browser zoom",
+    "screen reader",
+    "human validation",
+    "public authenticated or production deployment",
+    "external model inference"
+  ],
+  "source_hashes": {
+    "frontend/components/assistant/AssistantClient.tsx": "07a97875e66602bd0f309abbef98935750b84b6e09a22c86123383166031feaf",
+    "frontend/components/assistant/useAssistant.ts": "96dfc688d772be816042526aed69dad1558961cc698d089d54c7cec2beec6d0e",
+    "frontend/components/assistant/PlanView.tsx": "d100d331d23c4dfbe6165bf9fbe8b75f2e08eea8628291e6485de0521250a4e4",
+    "frontend/components/assistant/AskForm.tsx": "baf76d0a4c1074b334acdb20b018a9daf5ce5e5ad4728fc0f03ebfdc07ea2a90",
+    "frontend/lib/assistant/form.ts": "f0cb9159e28aed9922532d2aa2770887e014bd6ce660f3898089b9e080bf6139",
+    "frontend/lib/assistant/text.ts": "08e5ed011dbf2ec5e2165fad01a6212fc5cd62a11fd1c5adcb44a3165ddabbdb",
+    "frontend/tests/v2/assistant-form.spec.ts": "3b99d8d6f00313cc82d32a876084446225dd25ad6534c610633fbe52f52fb08e",
+    "frontend/tests/v2/assistant-contract.spec.ts": "ca855a3c0a7cf1f092cf48c45cc235d25700b59eeb5b2b7df79c1af90ace9346",
+    "frontend/tests/v2-assistant-browser/fixtures.ts": "9f9bdec0d6201821c929294f22df5541a41bcd9e22fc4d9dc8fb1ad624702082",
+    "frontend/tests/v2-assistant-browser/build_assistant_fixtures.py": "b855325bea285ad9ebbf85902e8bb50e32deb66ecb57ae6c2f70a9e434253d89",
+    "frontend/tests/v2-assistant-browser/p19-a11y.spec.ts": "7ad7beadff33c8f4e8dc1418a3f0a7e3e5d3d243bf8ea547082d2cacd52f5f90",
+    "frontend/tests/v2-assistant-browser/p19-flow.spec.ts": "992b41e028d89ec56c77a3682f7ae580dd4b111ceee1465fda16cf62ba67bbb1",
+    "frontend/tests/v2-assistant-browser/p19-states.spec.ts": "f766416af4a4651b5da970976d2263eb3da409d753a0e8ac0e246a321f5a8a57",
+    "frontend/tests/v2-assistant-live/serve_assistant_fixture.py": "f6f6aa1a24083d898250ff94a92fb3b86d8c6ba95d6bdcdd6df84a0fcd1f25b5",
+    "frontend/tests/v2-assistant-live/p19-assistant-live.spec.ts": "147f7709258571609d60b123ceedb2248f470cc0a1d78a2696d57f2d2513d0d8"
+  }
+}

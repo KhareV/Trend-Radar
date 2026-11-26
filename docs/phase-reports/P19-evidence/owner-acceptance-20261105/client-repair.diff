@@ -1,0 +1,62 @@
+--- a/frontend/components/assistant/useAssistant.ts
++++ b/frontend/components/assistant/useAssistant.ts
+@@ -202,6 +202,7 @@
+       const ok = c.session_id === planned.session_id && sameSource(c.source_ref, source);
+       if (!ok) {
+         cancelCitations();
++        setCitations({});
+         const text = "The citation changed on the server. The answer and its passages were removed; build a new plan to retrieve current evidence.";
+         setAnswer({ phase: "error", data: null, stale: false, error: { text, field: null, kind: "INVALID_RESPONSE", code: null, denied: false, clearSensitive: false } });
+         setPlan(p => ({ ...p, stale: true })); announce(text); return;
+@@ -216,14 +217,15 @@
+       if (err.denied) { scrub(err); return; }
+       if (!guard.isCurrent(tok)) return;
+       const gone = err.code === "CITATION_NOT_FOUND" || err.kind === "NOT_FOUND" || err.kind === "EXPIRED";
+-      if (gone) {
+-        cancelCitations();
+-        const text = "This citation is no longer available or no longer authorized. The answer and its passages were removed; build a new plan.";
+-        setAnswer({ phase: "error", data: null, stale: false, error: { ...err, text } });
+-        setPlan(p => ({ ...p, stale: true })); announce(text); return;
+-      }
+-      setCitations(p => ({ ...p, [id]: gone ? { phase: "gone", at: null, text: "This citation is no longer available or no longer authorized. Treat the claim as unverified." } : { phase: "error", at: null, text: err.text } }));
+-      if (err.kind === "OFFLINE" || err.kind === "TIMEOUT") setAnswer(p => (p.data ? { ...p, stale: true } : p));
++      // An unsuccessful fresh check cannot renew the old answer's authority.
++      // This includes unavailable stores, rate/server errors and malformed 200s:
++      // none proves that the previously displayed passage is still authorized.
++      cancelCitations(); setCitations({});
++      const text = gone
++        ? "This citation is no longer available or no longer authorized. The answer and its passages were removed; build a new plan."
++        : `The citation could not be validated. The answer and its passages were removed; build a new plan. ${err.text}`;
++      setAnswer({ phase: "error", data: null, stale: false, error: { ...err, text } });
++      setPlan(p => ({ ...p, stale: true })); announce(text);
+     } finally { guard.end(tok); sync(); }
+   }, [guard, citeKeys, cancelCitations, scrub, sync, announce]);
+ 
+--- a/frontend/tests/v2-assistant-browser/p19-states.spec.ts
++++ b/frontend/tests/v2-assistant-browser/p19-states.spec.ts
+@@ -378,3 +378,25 @@
+   await expect(question(page)).toHaveValue(""); await expect(page.getByLabel(/Free notes/)).toHaveValue("");
+   await expect(page.getByLabel(/Let the local mock model/)).not.toBeChecked();
+ });
++
++const unconfirmedCitations: [string, Opts["citationFail"]][] = [
++  ["final authorization contract refusal", [{ status: 503, body: { detail: { schema_version: "P19_V1", code: "INVALID_RESPONSE_CONTRACT" } } }]],
++  ["unavailable store", [{ status: 503, body: { detail: { schema_version: "P19_V1", code: "STORE_UNAVAILABLE" } } }]],
++  ["server error", [{ status: 500, raw: "PRIVATE_RESPONSE_SENTINEL" }]],
++  ["malformed success", [{ status: 200, body: { fabricated: "PRIVATE_RESPONSE_SENTINEL" } }]],
++  ["rate limit", [{ status: 429, body: { detail: { schema_version: "P19_V1", code: "RATE_LIMITED" } } }]],
++];
++for (const [state, citationFail] of unconfirmedCitations) test(`a citation ${state} withdraws previously authorized claims and passages`, async ({ page }) => {
++  const b = await open(page, { citationFail }); await ready(page);
++  await investigate(page); await build(page).click(); await run(page).click();
++  await expect(page.getByTestId("answer-auth")).toHaveText("Passed server authorization", { timeout: 30000 });
++  await page.getByRole("button", { name: /^Re-check this citation/ }).first().click();
++  await expect(page.getByTestId("answer-error")).toContainText("The citation could not be validated");
++  await expect(page.getByTestId("answer-error")).toContainText("answer and its passages were removed");
++  await noClaims(page); await expect(page.getByTestId("answer-auth")).toHaveCount(0);
++  await expect(page.locator('[data-testid^="quote-"]')).toHaveCount(0);
++  await expect(page.getByTestId("plan-stale")).toContainText("STALE"); await expect(run(page)).toBeDisabled();
++  await expect(page.getByTestId("live-status")).toContainText("citation could not be validated");
++  expect(await page.locator("body").innerText()).not.toContain("PRIVATE_RESPONSE_SENTINEL");
++  expect(b.seen.filter(s => s.method === "GET" && s.path.includes("/citations/"))).toHaveLength(1);
++});

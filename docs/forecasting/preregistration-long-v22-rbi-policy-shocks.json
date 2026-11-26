@@ -1,0 +1,44 @@
+{
+ "schema": "TR_LONG_PREREG_V22_RBI_POLICY_SHOCKS",
+ "registered_utc": "2026-11-22T07:56:43+00:00",
+ "registered_before": "any return of any stock group on any event date had been related to any shock value. Known beforehand: the workbook's structure and README (events, columns, caveats); the two PIB source checks; the stock panel (live 499-name store); the static sector tag",
+ "grade": "EX_POST_MEASUREMENT: an exploratory historical measurement of whether announced policy content is associated with the cross-section of stock reactions. It is NOT a forecast input and NOT a tradable test, for the reasons in 'limits'",
+ "source": {
+  "name": "Lakdawala and Sengupta monetary-policy shock series (OIS-based), workbook monetary_shocks_may2026.xlsx, sheet monetary_shocks_1day (152 RBI announcement dates 2003-11-03 to 2026-04-08; target factor, path factor, first principal component)",
+  "url": "https://aeimit.weebly.com/data.html (file /uploads/2/5/5/8/25585085/monetary_shocks_may2026.xlsx, 'Updated through May 2026')",
+  "citation": "Lakdawala, A. and Sengupta, R. (2025), Measuring monetary policy shocks in emerging economies: Evidence from India, Journal of Money, Credit and Banking 57(2-3), 407-437 (the data page asks readers to see the paper; the workbook README asks for this citation)",
+  "retrieved": "one request, honest User-Agent, 22 Nov 2026; kept locally with sha256; derived tables stay local",
+  "definition": "1-day window: the change of overnight-index-swap rates from the close of day t-1 to day t, for an RBI announcement on day t; factors rotated from OIS changes (target scaled to a one-unit effect on the 1-month OIS, path scaled to the same 1-year effect); these are ANNOUNCED-content measures relative to market-implied expectations, built from market data, not from a stated survey"
+ },
+ "limits_stated_in_advance": [
+  "the factors are rotated using ALL dates of the sample (ex post): the exact value was not knowable on the day; no live historical input is claimed",
+  "the workbook gives DATES only: the release time of each decision is not in the workbook and was not verified; an event is used only if its date is an exchange session, the shock is treated as known at that day's close (the 1-day OIS window ends at the day's close) and any entry is at the NEXT open; announcements made after the close, if any, would only make this conservative",
+  "the README warns that OIS rates are unreliable around 2007-2009: the primary window starts 2010-01-01",
+  "exposure is the STATIC current NSE industry tag (Financial Services = rate-sensitive); it is not dated, so history uses today's classification; no filed rate-sensitive balance-sheet measure with a timestamp is used",
+  "the OIS series behind the shocks is not itself available to this workstation (no free historical vintage): a live version is impossible from these files"
+ ],
+ "events": "rows of sheet monetary_shocks_1day with date in [2010-01-01, 2026-04-08] whose date is a session of the stock panel (others reported and excluded); events are about two months apart so 20-session windows do not overlap",
+ "outcomes": {
+  "group_definition": "Financial Services stocks (static tag) versus all other stocks, among the stocks eligible (trailing rules) at the event session e; equal weights",
+  "T1_event_day": "mean log(close[e]/close[e-1]) of the Financial Services group minus that of the others: the contemporaneous relative reaction (measurement, not a forecast)",
+  "T2_20_sessions": "mean Y_EXEC_LOG (log(close[e+20]/open[e+1])) of Financial Services minus the others: the relative return over the 20 sessions after an entry at the next open (the event day's own reaction is excluded)"
+ },
+ "regressions": {
+  "M0_controls": "intercept + the broad-market log return over the same window (bench500) + the trailing 63-session market return at e-1",
+  "M1_content": "intercept + target factor + path factor",
+  "M2_both": "M0 + target + path",
+  "inference": "OLS point estimates with White (HC3) standard errors, and a PERMUTATION test (10,000 permutations, seed 20261122) that shuffles the (target, path) pairs across events: p-values for the incremental R-squared of M2 over M0, and for each slope's absolute t statistic in M2",
+  "placebos": "the same M2 regressions with every event session shifted by -20, -10, +10 and +20 sessions (same shock values): the real-event slope is compared with the placebo slopes; a real association should not be matched by shifted timing",
+  "clustering": "events are the clusters (one observation per release)"
+ },
+ "decision_rule": {
+  "SUPPORTED_AS_EX_POST_TRANSMISSION (never a forecast label)": "for at least one factor, the permutation p of its |t| is < 0.0125 in T1 AND the same sign has a permutation p < 0.025 in T2, and the real-timing |t| exceeds the 95th percentile of the |t| over the placebo shifts",
+  "NOT_SUPPORTED": "no factor reaches p < 0.0125 in T1",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable correlation for the number of events",
+  "POWER": "with n events the minimum detectable correlation at 80% power (two-sided 5%) is about 2.8/sqrt(n)"
+ },
+ "multiplicity": "two factors x two horizons = four tests, Bonferroni 0.0125 for the primary and 0.025 for the persistence; development ledger family 425 + 4 = 429",
+ "not_run": "expectation-based (survey) surprise, a stance category (not in the workbook), dated rate-sensitive exposure from filings, stock-level (rather than group-level) reactions, any live or prospective use",
+ "confirmation": "none",
+ "sha256_of_body_without_hash": "ebe26cbf973c07c35a112ce0ce68ac14ce08f06f8f0dbf2f5bd93003f9276cdb"
+}

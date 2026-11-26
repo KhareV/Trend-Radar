@@ -1,0 +1,56 @@
+{
+  "status": "PRELIMINARY_NOT_VERDICTS",
+  "source_in_progress": true,
+  "checks_for_final_review": [
+    {
+      "id": "PR01",
+      "area": "timeouts",
+      "question": "Does a timed-out ThreadPoolExecutor worker keep running and mutating ToolContext after its request releases concurrency? Require bounded outstanding workers and no late result leakage."
+    },
+    {
+      "id": "PR02",
+      "area": "rights",
+      "question": "Third-party AI rights metadata currently uses historical cutoff; final authorization must use trusted current time and must never enable an external adapter."
+    },
+    {
+      "id": "PR03",
+      "area": "privacy",
+      "question": "Secret detection should cover all free-form context fields, including sector/exclusion labels, not only question/notes; compiled plans must not persist credential-like labels."
+    },
+    {
+      "id": "PR04",
+      "area": "storage",
+      "question": "Verify downgrade/admission race and check active state/trigger integrity within the serialized transaction, not only before BEGIN IMMEDIATE."
+    },
+    {
+      "id": "PR05",
+      "area": "grounding",
+      "question": "Real source ID alone is insufficient: quote/hash/value/identity/time and claim wording must be bound to the actual authorized inventory."
+    },
+    {
+      "id": "PR06",
+      "area": "compatibility",
+      "question": "Provider-disabled/no-AI paths must preserve the deterministic workstation and avoid P18 inference dependency."
+    },
+    {
+      "id": "PR07",
+      "area": "planning",
+      "question": "Discover currently resolves selected_universe but _screen does not apply it. Selected/excluded security scope must be enforced or refused explicitly; unknown sectors/excluded industries must not be silently dropped."
+    },
+    {
+      "id": "PR08",
+      "area": "planning",
+      "question": "Natural-language numeric threshold currently applies every above/over phrase to composite_score. Require explicit score context or disclose/refuse ambiguous intent before retrieval."
+    },
+    {
+      "id": "PR09",
+      "area": "evidence",
+      "question": "Contested relationship text currently says Source-confirmed relationship even when claim type is UNVERIFIED_REPORT; inspect wording and source/claim distinction."
+    },
+    {
+      "id": "PR10",
+      "area": "counterevidence",
+      "question": "A provider may select only supporting items from a mixed retrieved catalog. Verify that material available counterevidence cannot be omitted silently by its selection, including final rights-reduced responses."
+    }
+  ]
+}

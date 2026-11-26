@@ -1,0 +1,505 @@
+[
+  {
+    "gate": "unit",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-unit.config.ts",
+      "--workers=4"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 141.69,
+    "log": "unit.log"
+  },
+  {
+    "gate": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 6.97,
+    "log": "lint.log"
+  },
+  {
+    "gate": "typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 1.15,
+    "log": "typecheck.log"
+  },
+  {
+    "gate": "build-default",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 5.85,
+    "log": "build-default.log"
+  },
+  {
+    "gate": "build-all-flags",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {
+      "NEXT_PUBLIC_TR_V2_ENABLED": "1",
+      "NEXT_PUBLIC_TR_V2_FIXTURE_MODE": "1",
+      "NEXT_PUBLIC_TR_V2_EVIDENCE": "1",
+      "NEXT_PUBLIC_TR_V2_CONTEXT": "1",
+      "NEXT_PUBLIC_TR_V2_KNOWLEDGE": "1",
+      "NEXT_PUBLIC_TR_V2_RESEARCH": "1",
+      "NEXT_PUBLIC_TR_V2_RELATIONSHIPS": "1",
+      "NEXT_PUBLIC_TR_V2_MONITOR": "1",
+      "NEXT_PUBLIC_TR_V2_REPLAY": "1",
+      "NEXT_PUBLIC_TR_V2_LAB": "1",
+      "NEXT_PUBLIC_TR_V2_EVENT_STUDIES": "1",
+      "NEXT_PUBLIC_TR_V2_CANDIDATES": "1",
+      "NEXT_PUBLIC_TR_V2_ASSISTANT": "1",
+      "NEXT_PUBLIC_TR_V2_OPS": "1"
+    },
+    "exit_code": 0,
+    "seconds": 5.31,
+    "log": "build-all-flags.log"
+  },
+  {
+    "gate": "browser-config.ts",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-config.ts"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 38.47,
+    "log": "browser-config.ts.log"
+  },
+  {
+    "gate": "browser-prod-flagoff",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.prod-flagoff.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-prod-flagoff"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 12.29,
+    "log": "browser-prod-flagoff.log"
+  },
+  {
+    "gate": "browser-v2-assistant-flagoff",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-assistant-flagoff.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-assistant-flagoff"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 5.37,
+    "log": "browser-v2-assistant-flagoff.log"
+  },
+  {
+    "gate": "browser-v2-assistant-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-assistant-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-assistant-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 7.41,
+    "log": "browser-v2-assistant-live.log"
+  },
+  {
+    "gate": "browser-v2-assistant",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-assistant.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-assistant"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 83.3,
+    "log": "browser-v2-assistant.log"
+  },
+  {
+    "gate": "browser-v2-browser",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-browser.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-browser"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 100.84,
+    "log": "browser-v2-browser.log"
+  },
+  {
+    "gate": "browser-v2-candidates-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-candidates-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-candidates-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 124.82,
+    "log": "browser-v2-candidates-live.log"
+  },
+  {
+    "gate": "browser-v2-candidates",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-candidates.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-candidates"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 64.22,
+    "log": "browser-v2-candidates.log"
+  },
+  {
+    "gate": "browser-v2-event-study-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-event-study-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-event-study-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 55.4,
+    "log": "browser-v2-event-study-live.log"
+  },
+  {
+    "gate": "browser-v2-event-study",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-event-study.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-event-study"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 164.34,
+    "log": "browser-v2-event-study.log"
+  },
+  {
+    "gate": "browser-v2-journeys-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-journeys-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-journeys-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 197.4,
+    "log": "browser-v2-journeys-live.log"
+  },
+  {
+    "gate": "browser-v2-knowledge",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-knowledge.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-knowledge"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 17.41,
+    "log": "browser-v2-knowledge.log"
+  },
+  {
+    "gate": "browser-v2-lab-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-lab-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-lab-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 10.64,
+    "log": "browser-v2-lab-live.log"
+  },
+  {
+    "gate": "browser-v2-lab",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-lab.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-lab"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 54.89,
+    "log": "browser-v2-lab.log"
+  },
+  {
+    "gate": "browser-v2-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 5.24,
+    "log": "browser-v2-live.log"
+  },
+  {
+    "gate": "browser-v2-monitor-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-monitor-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-monitor-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 5.11,
+    "log": "browser-v2-monitor-live.log"
+  },
+  {
+    "gate": "browser-v2-monitor",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-monitor.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-monitor"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 31.36,
+    "log": "browser-v2-monitor.log"
+  },
+  {
+    "gate": "browser-v2-ops-flagoff",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-ops-flagoff.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-ops-flagoff"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 3.57,
+    "log": "browser-v2-ops-flagoff.log"
+  },
+  {
+    "gate": "browser-v2-ops-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-ops-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-ops-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 7.76,
+    "log": "browser-v2-ops-live.log"
+  },
+  {
+    "gate": "browser-v2-ops-performance",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-ops-performance.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-ops-performance"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 47.47,
+    "log": "browser-v2-ops-performance.log"
+  },
+  {
+    "gate": "browser-v2-ops",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-ops.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-ops"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 14.32,
+    "log": "browser-v2-ops.log"
+  },
+  {
+    "gate": "browser-v2-relationships",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-relationships.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-relationships"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 14.63,
+    "log": "browser-v2-relationships.log"
+  },
+  {
+    "gate": "browser-v2-replay-live",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-replay-live.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-replay-live"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 6.64,
+    "log": "browser-v2-replay-live.log"
+  },
+  {
+    "gate": "browser-v2-replay",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-replay.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-replay"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 26.5,
+    "log": "browser-v2-replay.log"
+  },
+  {
+    "gate": "browser-v2-research",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-research.config.ts",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-v2-research"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 22.62,
+    "log": "browser-v2-research.log"
+  },
+  {
+    "gate": "private-snapshot",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-browser.config.ts",
+      "--grep",
+      "private snapshot",
+      "--output=/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/docs/phase-reports/P21-evidence/frontend-final/artifacts-private-snapshot"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {
+      "TR_P05_BROWSER_SNAPSHOT_ROOT": "/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/tr-ci-private-snapshot-8rfyjrd1/snapshot"
+    },
+    "exit_code": 0,
+    "seconds": 4.64,
+    "log": "private-snapshot.log"
+  }
+]

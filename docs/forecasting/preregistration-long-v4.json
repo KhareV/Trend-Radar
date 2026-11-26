@@ -1,0 +1,62 @@
+{
+ "candidates": {
+  "DIVINE_STYLE": "SM with an auxiliary masked-channel reconstruction loss (weight 0.1); a local variant inspired by the registry description of DIVINE (indicator reconstruction). The cited paper has no verified code or checkpoint, so this is NEVER called DIVINE.",
+  "GRU": "2-layer GRU(32) over the same 16 x 8 sequence: a plain neural baseline so any benefit of mixing/attention is measured against recurrence",
+  "MASTER": "MASTER-style: market-guided feature gating (gate from benchmark context) + per-stock temporal self-attention + cross-stock attention, d=32, 2 heads. Local re-implementation of the idea; not the authors' code.",
+  "SM": "StockMixer-style: independent re-implementation of the architecture described in the AAAI-2024 paper (indicator/time/channel mixing with multi-scale time mixing and a market-size stock-mixing MLP over fixed security slots, hidden 20). The official repository states no licence, so no code was copied; this is not the authors' code or their results.",
+  "SM_NOLIQ": "SM without the log_traded_value_rank channel (survivorship / size-liquidity signature control)",
+  "SM_NOSTOCK": "same without the stock-mixing branch (isolates the paper's central component)"
+ },
+ "combinations": "after single-model results: rank-average of (ENSEMBLE, best neural, V1) and (all neural + ENSEMBLE + V1), equal weights, fixed here; no stack weights fitted. Added to the Holm family.",
+ "comparators": [
+  "V1 (as-of frozen composite)",
+  "MOM12_1",
+  "MOM63",
+  "RIDGE and ENSEMBLE of the earlier study (frozen settings)",
+  "RANDOM"
+ ],
+ "context": "owner (19 Nov 2026) asked that the remaining candidates (StockMixer, MASTER, DIVINE-style) be tried on real data. Extends preregistration-long-v3.json; every test here is added to the Holm family of v3 (282 + the tests below).",
+ "data": "history-max store, adjusted OHLCV, 499 survivors; sessions = ^NSEI calendar. Daily input channels are cross-sectionally rank-normalised per date among securities with a valid bar (causal); the 18 slow features are the existing PF.FEATURES rank features at the origin.",
+ "decision_rule": "A candidate is PROMISING only if (i) paired RankIC uplift over V1 positive with Holm-adjusted conservative p < 0.05 over 2013..2025-09 in BOTH ALL and PIT250 evaluation; (ii) uplift positive in at least 60% of calendar years; (iii) RankIC in PIT250 at least 0.03; (iv) the SM_NOLIQ-style liquidity-free counterpart keeps at least half of the full RankIC (applies to SM; for others an ablation without the traded-value channel is reported post hoc); (v) it beats the 99th percentile of random-score mean RankIC. Anything else is NOT_SUPPORTED. PROMISING is RESEARCH_ONLY until prospective journal evidence exists; it never becomes a forecast the app presents as reliable.",
+ "economics": "not used for any decision (survivor universe)",
+ "failure_policy": "any run that diverges or fails is reported as FAILED, not retried with new settings; one repair of a code defect is allowed and must be disclosed",
+ "label": "H=20 sessions, close(t+1)->close(t+21), cross-sectional rank-normalised for training; origins weekly",
+ "lookback_sessions": 16,
+ "multiple_testing": "Holm over the v3 family (282) plus 6 candidates x 2 universes + 2 combinations x 2 universes = 298; looks not completed count as p=1",
+ "periods": {
+  "A_2013_2018": "never used for any selection",
+  "B_2019_2022": "earlier selection window of the old models",
+  "C_2023_2025_09": "consumed locked block of the old models (new models are evaluated here for the first time but it is still development-exposed)",
+  "D_exposed": "2025-10-16 onward, already seen: reported separately"
+ },
+ "principle": "NOTHING IS TUNED. One fixed configuration per architecture, fixed before any score exists. Three seeds are averaged (rank-average) per architecture. Training only on matured labels (embargo 1) with warm starts from the previous refit's weights (earlier data only). Hyper-parameters are taken from the published papers where they state them, otherwise set here once and never changed.",
+ "registered_before": "any neural-sequence, stock-mixing or attention model was trained or scored on this panel",
+ "registered_utc": "2026-11-19T06:20:45+00:00",
+ "schema": "TR_LONG_PREREG_V4_NEURAL",
+ "sequence_channels": [
+  "ret1",
+  "gap_open",
+  "intraday",
+  "range",
+  "log_volume_ratio_21",
+  "ma5_gap",
+  "ma20_gap",
+  "log_traded_value_rank"
+ ],
+ "sha256_of_body_without_hash": "ed337c357c4c832bb7a2273760c84cb0b4f4bb1fdc94a39993cee576b43b60fd",
+ "universe_note": "all 499 securities survive to today; PIT250 reduces size/liquidity confounding but not survivorship",
+ "universes": [
+  "ALL",
+  "PIT250 (evaluation within the as-of top-250 by median traded value)"
+ ],
+ "walk_forward": {
+  "batch": "8 origins (cross-sections) per step",
+  "epochs_first_fit": 24,
+  "epochs_warm_start": 8,
+  "first_scored_origin": "first weekly origin with at least 200 matured training origins",
+  "loss": "MSE on rank-normalised label + 0.1 x pairwise hinge rank loss (StockMixer paper alpha 0.1)",
+  "optimizer": "Adam lr 1e-3, weight decay 1e-5, gradient clip 1.0",
+  "refit_every_sessions": 126,
+  "seeds": 3
+ }
+}

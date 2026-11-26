@@ -29,10 +29,12 @@ from app.data.fetcher import (
     get_price_df,
 )
 from app.data.universe import load_universe
+from app.scans.accounting import FAILED, SCORED, classify_member, reconcile
 from app.database import (
     get_engine,
     log_scan_end,
     log_scan_start,
+    record_scan_members,
     upsert_scan_result,
 )
 from app.signals.adx_signal import compute_adx
@@ -129,11 +131,12 @@ def _run_full_scan_impl(engine, log_id: int, force_refresh: bool = False) -> dic
     except Exception as exc:
         log.warning("Fundamentals bulk-fetch error: %s", exc)
 
+    members: dict[str, tuple[str, str]] = {}
     scanned = 0
     errors  = 0
     for ticker in tickers:
         try:
-            _scan_single(
+            members[ticker] = _scan_single(
                 ticker       = ticker,
                 df           = get_price_df(ticker),
                 bench_df     = bench_df,
@@ -144,14 +147,17 @@ def _run_full_scan_impl(engine, log_id: int, force_refresh: bool = False) -> dic
                 scan_dt      = scan_dt,
                 engine       = engine,
             )
-            scanned += 1
         except Exception as exc:
             errors += 1
+            members[ticker] = (FAILED, f"{type(exc).__name__}: {str(exc)[:120]}")
             log.error("Scan failed for %s: %s", ticker, traceback.format_exc())
+    scanned = sum(1 for d, _ in members.values() if d == SCORED)       # only securities that actually received a score
 
+    accounting = reconcile(tickers, members)                          # raises if any member lacks a disposition or the totals differ
+    record_scan_members(engine, scan_dt, log_id, members)
     status = "completed" if errors == 0 else f"completed_with_{errors}_errors"
     log_scan_end(log_id, scanned, status, None, engine)
-    log.info("Scan complete: %d scanned, %d errors.", scanned, errors)
+    log.info("Scan complete: %d of %d configured securities scored; %s", scanned, accounting["universe"], accounting["dispositions"])
 
     # Static JSON snapshot for the offline frontend.  Best-effort: a failed
     # export must never mark an otherwise good scan as failed.
@@ -161,7 +167,7 @@ def _run_full_scan_impl(engine, log_id: int, force_refresh: bool = False) -> dic
     except Exception:
         log.exception("Static snapshot export failed (scan itself is fine)")
 
-    return {"scanned": scanned, "errors": errors, "scan_date": str(scan_dt)}
+    return {"scanned": scanned, "errors": errors, "scan_date": str(scan_dt), "accounting": accounting}
 
 
 def _scan_single(
@@ -174,7 +180,8 @@ def _scan_single(
     info: Any,
     scan_dt: date,
     engine: Any,
-) -> None:
+) -> tuple[str, str]:
+    """Score one security with the frozen legacy_v1 method. Returns its terminal disposition (SCORED, or why it could not be scored)."""
     from app.config import (
         ATR_PERIOD,
         ATR_STOP_MULTIPLIER,
@@ -184,12 +191,13 @@ def _scan_single(
         RISK_MED_VOL_THRESHOLD,
     )
 
-    if df is None or df.empty or len(df) < 22:
-        return
+    rows = 0 if df is None else len(df)
+    valid = 0 if df is None or df.empty else int(df["Close"].dropna().shape[0])
+    unscorable = classify_member(getattr(info, "name", None), getattr(info, "isin", None), valid, rows)
+    if unscorable is not None:
+        return unscorable                                         # the original returned None here and the caller still counted it as scanned
 
     closes = df["Close"].dropna()
-    if len(closes) < 22:
-        return
     current_price = float(closes.iloc[-1])
 
     # ── Signals ───────────────────────────────────────────────────────────
@@ -334,3 +342,4 @@ def _scan_single(
     }
 
     upsert_scan_result(record, engine)
+    return SCORED, "scored"

@@ -1,0 +1,15 @@
+{
+  "reason": "Before the pending P19 browser/live commands start, require actual PARTIAL plus explicit unavailable historical-source coverage; remove obsolete ANSWERED assertions. No application source changed.",
+  "files": [
+    {
+      "path": "frontend/tests/v2-assistant-browser/p19-flow.spec.ts",
+      "before": "438c65e8680c41e00f3c46409d00bce03bad06165a77dcfe5f682e9ad0df9dbe",
+      "after": "9e92176fedf4dfa23469f073c9d1d9581ea0dc9ab31681e77592bc2a30a00b85"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-live/p19-assistant-live.spec.ts",
+      "before": "147f7709258571609d60b123ceedb2248f470cc0a1d78a2696d57f2d2513d0d8",
+      "after": "d86a12c3655d8f22b6060aa17523ae1cbc13e5574a2110c1fd68a005547ab4b1"
+    }
+  ]
+}

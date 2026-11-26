@@ -1,0 +1,26 @@
+[
+  {
+    "name": "pip-check",
+    "command": "backend/.venv312/bin/python -m pip check > docs/phase-reports/P19-evidence/pip-check-final.log 2>&1",
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar",
+    "exit_code": 0
+  },
+  {
+    "name": "pip-audit",
+    "command": "/tmp/tr-p16-recovery/audit-env/bin/pip-audit --path backend/.venv312/lib/python3.12/site-packages --format json > docs/phase-reports/P19-evidence/pip-audit-final.json 2> docs/phase-reports/P19-evidence/pip-audit-final.log",
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar",
+    "exit_code": 0
+  },
+  {
+    "name": "npm-production",
+    "command": "npm audit --omit=dev --json > ../docs/phase-reports/P19-evidence/npm-production-final.json 2> ../docs/phase-reports/P19-evidence/npm-production-final.log",
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "exit_code": 0
+  },
+  {
+    "name": "npm-full",
+    "command": "npm audit --json > ../docs/phase-reports/P19-evidence/npm-full-final.json 2> ../docs/phase-reports/P19-evidence/npm-full-final.log",
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "exit_code": 1
+  }
+]

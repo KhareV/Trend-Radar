@@ -1,0 +1,18 @@
+{
+  "status": "INTERRUPTED_NOT_PASS",
+  "reason": "Completed independent Sonnet final evidence review foundfive mandatory correctable defects; preservebroad baselineoutput but rerun allfinalgatesafterrepairs. No app source changed during the interruptedrun.",
+  "recorded_at_utc": "2026-11-04T19:40:07.562626+00:00",
+  "owned_process_groups": [
+    45142,
+    45143
+  ],
+  "collected_backend": 2223,
+  "logs": [
+    "final-backend-run.log",
+    "final-backend/",
+    "final-frontend-run.log",
+    "final-frontend/"
+  ],
+  "archived_under": "interrupted-broad-r1",
+  "also_required_by": "Completed optional Opus5.5 review found additional binding/audit/budget defects; fix and Sonnet re-review required. No second Opus review authorized or attempted."
+}

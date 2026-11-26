@@ -1,0 +1,17 @@
+{
+ "schema": "TR_LONG_PREREG_V18_AMENDMENT_1",
+ "registered_utc": "2026-11-22T06:14:52+00:00",
+ "registered_before": "the first run of the replay (no prediction of any v18 model had been computed)",
+ "amends": "preregistration-long-v18-replay-earnings-return.json sha256 91013e58b9f491644b91f2fb2daf2d7f4590fc825295cc74ae4046eeb57d9b39",
+ "conventions_fixed_here": {
+  "ridge_penalty_scaling": "the penalty added to the diagonal of the centred X'X is alpha * n_rows / 1000 (alpha from the registered grid {1,10,100,1000,10000}); an unpenalised intercept",
+  "C_MEAN": "the plain mean of the matured, un-winsorised training labels at the refit",
+  "inner_validation": "training origins are split chronologically at the 75th percentile of their count; origins whose exit window overlaps (within 22 sessions before) the first validation origin are purged from the fit part; the penalty with the lowest raw mean squared error on the validation part is used, ties to the larger penalty",
+  "TOP250_training": "the TOP250 universe models are trained on the TOP250 rows only (as in v11/v15 'PIT250' inside the live store)",
+  "D2_sensitivity": "R_EARN_D2 is compared with R_BASE on stocks matched under BOTH the primary and the +2-session delayed availability",
+  "matched_minimum": "an origin enters the primary metric only if at least 40 stocks are matched; fewer -> the origin is reported under 'all eligible' only",
+  "event_stock": "a stock with a filing assigned to a session within the 10 sessions up to and including the origin",
+  "liquidity_tercile": "terciles of trailing traded value within the matched stocks of the origin"
+ },
+ "sha256_of_body_without_hash": "bb3dea30aa89ce8b78e689b059e752d2a34f82ca2067e4cb2b6af04897843901"
+}

@@ -1,0 +1,13 @@
+{
+  "code_hash": "a17abebbdd6a9223aca87ac99786f56156d1ede99cdad94cf76f1f41df861709",
+  "runtime": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "sqlalchemy": "2.1.6",
+    "pydantic": "2.14.2",
+    "python": "3.12.14"
+  },
+  "openapi": "3.1.0",
+  "paths": 84
+}

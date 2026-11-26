@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ChevronRight, ArrowDown, ArrowUp, ChevronsUpDown, Check } from "lucide-react";
 import clsx from "clsx";
 import type { LeaderboardRow, SortField } from "@/lib/types";
 import { fmtINR } from "@/lib/format";
-import FilterBar, { EMPTY_FILTERS, type Filters } from "./FilterBar";
+import FilterBar, { type Filters } from "./FilterBar";
 import Sparkline from "./Sparkline";
 import ScoreBar from "./ScoreBar";
 import WatchlistButton from "./WatchlistButton";
@@ -73,24 +74,26 @@ function Th({
 }) {
   return (
     <th
-      className={clsx(TH_BASE, "cursor-pointer select-none transition-colors hover:text-text", className)}
-      onClick={() => onSort(field)}
+      scope="col"
+      aria-sort={sortField === field ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
+      className={clsx(TH_BASE, className)}
     >
-      <span className={clsx("flex items-center gap-1", align === "right" && "justify-end")}>
+      <button type="button" onClick={() => onSort(field)} className={clsx("inline-flex min-h-11 w-full items-center gap-1 text-left hover:text-text", align === "right" && "justify-end text-right")}>
         {children}
         <SortIcon active={sortField === field} dir={sortDir} />
-      </span>
+      </button>
     </th>
   );
 }
 
+const UNIFIED = process.env.NEXT_PUBLIC_TR_UNIFIED === "1";
+const SORT_LABEL: Record<string, string> = { composite_score: "score", rs_rank: "relative strength", last_price: "price", pct_change_1d: "1-day change" };
 const VALID_SORT_FIELDS: SortField[] = [
   "composite_score", "rs_rank", "last_price", "pct_change_1d",
   "adx", "high_proximity", "trend_template_score",
 ];
 
 export default function LeaderboardTable({ rows, sectors }: Props) {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   // Initialise filters/sort from the URL so filtered views are shareable.
@@ -165,9 +168,12 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
     if (filters.vcp) r = r.filter(x => !!x.vcp_detected);
 
     return [...r].sort((a, b) => {
-      const av = ((a as unknown as Record<string, number | null>)[sortField]) ?? 0;
-      const bv = ((b as unknown as Record<string, number | null>)[sortField]) ?? 0;
-      return sortDir === "desc" ? bv - av : av - bv;
+      const av = (a as unknown as Record<string, number | null>)[sortField];
+      const bv = (b as unknown as Record<string, number | null>)[sortField];
+      if (av == null) return bv == null ? a.ticker.localeCompare(b.ticker) : 1;
+      if (bv == null) return -1;
+      const difference = sortDir === "desc" ? bv - av : av - bv;
+      return difference || a.ticker.localeCompare(b.ticker);
     });
   }, [base, filters.tt, filters.vcp, sortField, sortDir]);
 
@@ -193,6 +199,7 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
   const PAGE = 100;
   const [visibleCount, setVisibleCount] = useState(PAGE);
   const sentinelRef = useRef<HTMLTableRowElement>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => { setVisibleCount(PAGE); }, [filters, sortField, sortDir]);
 
@@ -212,7 +219,12 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="fade-up">
+      {UNIFIED && (
+        <button type="button" aria-expanded={filtersOpen} aria-controls="filter-panel" onClick={() => setFiltersOpen(o => !o)} className="min-h-11 rounded-lg border border-border bg-surface px-4 text-left text-sm md:hidden">
+          {filtersOpen ? "Hide search and filters" : "Search and filters"}{filtered.length !== rows.length ? ` · ${filtered.length} of ${rows.length} match` : ""}
+        </button>
+      )}
+      <div id="filter-panel" className={clsx("fade-up", UNIFIED && !filtersOpen && "hidden md:block")}>
         <FilterBar
           filters={filters}
           onChange={setFilters}
@@ -224,8 +236,48 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
         />
       </div>
 
-      <div className="fade-up fade-up-1 max-h-[75vh] overflow-auto rounded-lg border border-border">
-        <table className="w-full text-sm">
+      {UNIFIED && <p role="status" aria-live="polite" className="sr-only">{`${filtered.length} of ${rows.length} stocks, sorted by ${SORT_LABEL[sortField] ?? sortField}, ${sortDir === "asc" ? "lowest first" : "highest first"}`}</p>}
+      {UNIFIED && (
+        <section aria-label="Stocks" className="md:hidden">
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
+            <label htmlFor="mobile-sort" className="text-muted">Sort by</label>
+            <select id="mobile-sort" value={sortField} onChange={e => setSortField(e.target.value as SortField)} className="min-h-11 rounded border border-border bg-surface px-2">
+              <option value="composite_score">Score</option><option value="rs_rank">Relative strength</option><option value="last_price">Price</option><option value="pct_change_1d">1-day change</option>
+            </select>
+            <button type="button" onClick={() => setSortDir(d => (d === "asc" ? "desc" : "asc"))} className="min-h-11 rounded border border-border px-3">{sortDir === "asc" ? "↑ Low to high" : "↓ High to low"}</button>
+          </div>
+          <ul className="flex flex-col gap-2">
+            {visibleRows.map((row, i) => (
+              <li key={row.ticker} className="rounded-lg border border-border bg-surface p-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5"><span className="text-xs text-muted">#{i + 1}</span>
+                      <Link href={`/stock/${encodeURIComponent(row.ticker)}`} className="inline-flex min-h-11 items-center font-mono text-sm font-semibold text-accent underline">{row.ticker}</Link>
+                      <WatchlistButton ticker={row.ticker} /></div>
+                    <div className="truncate text-xs text-muted">{row.name ?? "Name unavailable"}{row.sector ? ` · ${row.sector}` : ""}</div>
+                  </div>
+                  <div className="shrink-0 text-right"><div className="text-sm font-semibold tabular-nums">{row.last_price == null ? "—" : `₹${fmtINR(row.last_price)}`}</div><PctChange v={row.pct_change_1d} /></div>
+                </div>
+                <dl className="mt-2 grid grid-cols-3 gap-2 text-xs">
+                  <div><dt className="text-muted">Score</dt><dd className="font-medium tabular-nums">{row.composite_score == null ? "—" : row.composite_score.toFixed(1)}</dd></div>
+                  <div><dt className="text-muted">RS rank</dt><dd className="font-medium tabular-nums">{row.rs_rank == null ? "—" : Math.round(row.rs_rank)}</dd></div>
+                  <div><dt className="text-muted">Setups</dt><dd className="font-medium">{[row.trend_template_pass ? "Trend" : "", row.vcp_detected ? "VCP" : ""].filter(Boolean).join(" · ") || "—"}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+          {visibleCount < filtered.length && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" onClick={() => setVisibleCount(c => Math.min(filtered.length, c + PAGE))} className="min-h-11 rounded border border-border px-4">Show 100 more</button>
+              <button type="button" onClick={() => setVisibleCount(filtered.length)} className="min-h-11 rounded border border-border px-4">Show all {filtered.length}</button>
+            </div>
+          )}
+        </section>
+      )}
+      <p className={clsx("text-sm text-muted", UNIFIED && "hidden md:block")}>Scroll the table horizontally for all metrics. Open a ticker to examine its evidence.</p>
+      <div id="discover" className={clsx("fade-up fade-up-1 max-h-[75vh] overflow-auto rounded-lg border border-border", UNIFIED && "hidden md:block")} tabIndex={0} aria-label="Leaderboard table, scroll for more columns and rows">
+        <table className="w-full min-w-[900px] text-sm">
+          <caption className="sr-only">{UNIFIED ? "Momentum leaderboard of your saved scan, ranked by composite score" : "Legacy momentum leaderboard; the source and generation are unverified"}</caption>
           <thead>
             <tr>
               <th className={clsx(TH_BASE, "w-10 text-left")}>#</th>
@@ -242,7 +294,7 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
                 VCP
               </th>
               <th className={clsx(TH_BASE, "hidden text-left sm:table-cell")}>30D</th>
-              <th className={clsx(TH_BASE, "w-8")} />
+              <td aria-hidden="true" className={clsx(TH_BASE, "w-8")} />
             </tr>
           </thead>
           <tbody className="divide-y divide-border/60 bg-bg">
@@ -254,20 +306,14 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
               </tr>
             )}
             {visibleRows.map((row, i) => (
-              <tr
-                key={row.ticker}
-                className="group cursor-pointer transition-colors hover:bg-surface-2/60"
-                onClick={() => router.push(`/stock/${encodeURIComponent(row.ticker)}`)}
-              >
+              <tr key={row.ticker} className="group transition-colors hover:bg-surface-2/60">
                 <td className={clsx("px-3 py-2.5 text-xs tabular-nums", rankClass(i))}>{i + 1}</td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center gap-1.5">
-                    <div className="font-mono text-[13px] font-semibold text-text">
-                      <Ticker t={row.ticker} />
-                    </div>
+                    <Link href={`/stock/${encodeURIComponent(row.ticker)}`} className="font-mono text-sm font-semibold text-accent underline-offset-2 hover:underline"><Ticker t={row.ticker} /><span className="sr-only"> stock evidence</span></Link>
                     <WatchlistButton ticker={row.ticker} />
                   </div>
-                  <div className="max-w-[180px] truncate text-xs text-muted">{row.name ?? "—"}</div>
+                  <div className="max-w-[220px] break-words text-xs text-muted">{row.name ?? "Name unavailable"}</div>
                 </td>
                 <td className="hidden px-3 py-2.5 lg:table-cell">
                   {row.sector ? (
@@ -287,7 +333,7 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
                   )}
                 </td>
                 <td className="px-3 py-2.5 text-right text-sm tabular-nums">
-                  ₹{fmtINR(row.last_price)}
+                  {row.last_price == null ? "—" : `₹${fmtINR(row.last_price)}`}
                 </td>
                 <td className="px-3 py-2.5 text-right">
                   <PctChange v={row.pct_change_1d} />
@@ -329,8 +375,8 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
                 <td className="hidden px-3 py-2.5 sm:table-cell">
                   <Sparkline data={row.sparkline ?? []} />
                 </td>
-                <td className="px-2 py-2.5">
-                  <ChevronRight className="h-4 w-4 text-muted opacity-0 transition-opacity group-hover:opacity-100" />
+                <td aria-hidden="true" className="px-2 py-2.5">
+                  <ChevronRight aria-hidden="true" className="h-4 w-4 text-muted" />
                 </td>
               </tr>
             ))}
@@ -338,6 +384,7 @@ export default function LeaderboardTable({ rows, sectors }: Props) {
               <tr ref={sentinelRef}>
                 <td colSpan={11} className="py-4 text-center text-xs text-muted">
                   Loading more — {filtered.length - visibleCount} remaining…
+                  {UNIFIED && <> <button type="button" onClick={() => setVisibleCount(filtered.length)} className="ml-2 min-h-11 rounded border border-border px-3 text-text-dim hover:text-text">Show all {filtered.length}</button></>}
                 </td>
               </tr>
             )}

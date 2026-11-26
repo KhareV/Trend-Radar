@@ -1,0 +1,15 @@
+{
+ "candidate_digest": "1bc6b7a6ffe4f60822639d1085bac44325b99af2d8d24fddc5fb1ad424fb2454",
+ "counts": {
+  "assistant_flagoff_browser": 1,
+  "p19_backend": 336,
+  "prod_flagoff_browser": 16
+ },
+ "gate_id": "AI.TECH.NO_AI_AND_BUDGET_OFF",
+ "note": "Mock/fixture provider only; AI is off by default and no external AI provider was ever contacted.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/backend-final/backend-final-junit.xml",
+  "docs/phase-reports/P21-evidence/frontend-final/browser-prod-flagoff.log"
+ ]
+}

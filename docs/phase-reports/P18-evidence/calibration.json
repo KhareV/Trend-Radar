@@ -1,0 +1,409 @@
+{
+  "cells": {
+    "alt_overlap10_signal_0.25": {
+      "adopted": 134,
+      "adoption_rate": 0.44666666666666666,
+      "kind": "ALTERNATIVE",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 3,
+        "DIRECTION_REGIME_LOW_ADVERSE": 6,
+        "DIRECTION_WINDOW_1_ADVERSE": 16,
+        "DIRECTION_WINDOW_2_ADVERSE": 22,
+        "DIRECTION_WINDOW_3_ADVERSE": 15,
+        "DIRECTION_WINDOW_4_ADVERSE": 9,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 20,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 6,
+        "VALIDATION_DIRECTION_UNSTABLE": 111
+      },
+      "states": {
+        "REJECTED": 166,
+        "UNVERIFIED_SHADOW_ONLY": 134
+      },
+      "wilson95_upper": 0.5032447624160804,
+      "worlds": 300
+    },
+    "alt_signal_0.10": {
+      "adopted": 6,
+      "adoption_rate": 0.02,
+      "kind": "ALTERNATIVE",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 4,
+        "DIRECTION_REGIME_LOW_ADVERSE": 6,
+        "DIRECTION_WINDOW_1_ADVERSE": 10,
+        "DIRECTION_WINDOW_2_ADVERSE": 11,
+        "DIRECTION_WINDOW_3_ADVERSE": 10,
+        "DIRECTION_WINDOW_4_ADVERSE": 6,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 176,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 3,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 4,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 3,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 11,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 83,
+        "VALIDATION_DIRECTION_UNSTABLE": 260
+      },
+      "states": {
+        "REJECTED": 294,
+        "UNVERIFIED_SHADOW_ONLY": 6
+      },
+      "wilson95_upper": 0.04293962106078204,
+      "worlds": 300
+    },
+    "alt_signal_0.25": {
+      "adopted": 149,
+      "adoption_rate": 0.49666666666666665,
+      "kind": "ALTERNATIVE",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 5,
+        "DIRECTION_REGIME_LOW_ADVERSE": 9,
+        "DIRECTION_WINDOW_1_ADVERSE": 20,
+        "DIRECTION_WINDOW_2_ADVERSE": 20,
+        "DIRECTION_WINDOW_3_ADVERSE": 17,
+        "DIRECTION_WINDOW_4_ADVERSE": 13,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 18,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 13,
+        "VALIDATION_DIRECTION_UNSTABLE": 89
+      },
+      "states": {
+        "REJECTED": 151,
+        "UNVERIFIED_SHADOW_ONLY": 149
+      },
+      "wilson95_upper": 0.5529280606464676,
+      "worlds": 300
+    },
+    "null_ar08": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 1,
+        "DIRECTION_REGIME_LOW_ADVERSE": 2,
+        "DIRECTION_WINDOW_1_ADVERSE": 2,
+        "DIRECTION_WINDOW_2_ADVERSE": 3,
+        "DIRECTION_WINDOW_3_ADVERSE": 2,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 206,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 3,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 3,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 3,
+        "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST": 1,
+        "NON_POSITIVE_VALIDATION_IC": 80,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 2,
+        "POSITIVE_CANDIDATE_IC": 2,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 286,
+        "VALIDATION_DIRECTION_UNSTABLE": 288
+      },
+      "states": {
+        "REJECTED": 300
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_heavy_t3": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 2,
+        "DIRECTION_REGIME_LOW_ADVERSE": 1,
+        "DIRECTION_WINDOW_1_ADVERSE": 2,
+        "DIRECTION_WINDOW_2_ADVERSE": 1,
+        "DIRECTION_WINDOW_3_ADVERSE": 1,
+        "DIRECTION_WINDOW_4_ADVERSE": 3,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 213,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 3,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 3,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 3,
+        "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST": 3,
+        "NON_POSITIVE_VALIDATION_IC": 84,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 2,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 286,
+        "VALIDATION_DIRECTION_UNSTABLE": 288
+      },
+      "states": {
+        "REJECTED": 300
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_iid": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 3,
+        "DIRECTION_REGIME_LOW_ADVERSE": 3,
+        "DIRECTION_WINDOW_1_ADVERSE": 3,
+        "DIRECTION_WINDOW_2_ADVERSE": 4,
+        "DIRECTION_WINDOW_3_ADVERSE": 3,
+        "DIRECTION_WINDOW_4_ADVERSE": 2,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 206,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 5,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 5,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 5,
+        "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST": 4,
+        "NON_POSITIVE_VALIDATION_IC": 66,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 4,
+        "POSITIVE_CANDIDATE_IC": 1,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 287,
+        "VALIDATION_DIRECTION_UNSTABLE": 290
+      },
+      "states": {
+        "REJECTED": 300
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_overlap10": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 195,
+        "NON_POSITIVE_VALIDATION_IC": 78,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 295,
+        "VALIDATION_DIRECTION_UNSTABLE": 295
+      },
+      "states": {
+        "REJECTED": 300
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_factors_and_listing_effects": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 4,
+        "DIRECTION_REGIME_LOW_ADVERSE": 5,
+        "DIRECTION_WINDOW_1_ADVERSE": 3,
+        "DIRECTION_WINDOW_2_ADVERSE": 5,
+        "DIRECTION_WINDOW_3_ADVERSE": 6,
+        "DIRECTION_WINDOW_4_ADVERSE": 4,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 182,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 7,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 7,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 7,
+        "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST": 4,
+        "NON_POSITIVE_VALIDATION_IC": 64,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 4,
+        "POSITIVE_CANDIDATE_IC": 4,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 275,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 1,
+        "VALIDATION_DIRECTION_UNSTABLE": 284
+      },
+      "states": {
+        "BLOCKED": 1,
+        "REJECTED": 299
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_long_window_rho0.995_cross_section_only_sector_level": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 1,
+        "DIRECTION_REGIME_LOW_ADVERSE": 1,
+        "DIRECTION_WINDOW_1_ADVERSE": 2,
+        "DIRECTION_WINDOW_2_ADVERSE": 1,
+        "DIRECTION_WINDOW_3_ADVERSE": 3,
+        "DIRECTION_WINDOW_4_ADVERSE": 1,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 40,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 1,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 1,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 3,
+        "NON_POSITIVE_VALIDATION_IC": 4,
+        "NO_TRAIN_TO_TEST_DRIFT_BREACH": 3,
+        "POSITIVE_CANDIDATE_IC": 1,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 15,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 129,
+        "VALIDATION_DIRECTION_UNSTABLE": 168
+      },
+      "states": {
+        "BLOCKED": 129,
+        "REJECTED": 171
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_long_window_rho0.999_cross_section_only": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 57,
+        "NON_POSITIVE_VALIDATION_IC": 2,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 51,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 112,
+        "VALIDATION_DIRECTION_UNSTABLE": 188
+      },
+      "states": {
+        "BLOCKED": 112,
+        "REJECTED": 188
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_long_window_rho0.999_sector_relative": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 69,
+        "NON_POSITIVE_VALIDATION_IC": 4,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 66,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 98,
+        "VALIDATION_DIRECTION_UNSTABLE": 202
+      },
+      "states": {
+        "BLOCKED": 98,
+        "REJECTED": 202
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_rho0.999_drift0.6": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 74,
+        "NON_POSITIVE_VALIDATION_IC": 5,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 85,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 146,
+        "VALIDATION_DIRECTION_UNSTABLE": 135
+      },
+      "states": {
+        "BLOCKED": 146,
+        "REJECTED": 154
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_rho0.99_drift0.4": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 136,
+        "NON_POSITIVE_VALIDATION_IC": 37,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 205,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 41,
+        "VALIDATION_DIRECTION_UNSTABLE": 240
+      },
+      "states": {
+        "BLOCKED": 41,
+        "REJECTED": 259
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_sector_level_cross_section_only": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 32,
+        "NON_POSITIVE_VALIDATION_IC": 2,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 17,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 192,
+        "VALIDATION_DIRECTION_UNSTABLE": 107
+      },
+      "states": {
+        "BLOCKED": 192,
+        "REJECTED": 108
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_persistent_sector_level_sector_relative": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 108,
+        "NON_POSITIVE_VALIDATION_IC": 30,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 292,
+        "TIME_SHIFT_CONTROL_UNDERPOWERED": 3,
+        "VALIDATION_DIRECTION_UNSTABLE": 245
+      },
+      "states": {
+        "BLOCKED": 3,
+        "REJECTED": 297
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_regime_shift": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTIONAL_STABILITY_UNVERIFIED": 5,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 204,
+        "NON_POSITIVE_VALIDATION_IC": 68,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 288,
+        "VALIDATION_DIRECTION_UNSTABLE": 292
+      },
+      "states": {
+        "BLOCKED": 5,
+        "REJECTED": 295
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    },
+    "null_sector_shock": {
+      "adopted": 0,
+      "adoption_rate": 0.0,
+      "kind": "NULL",
+      "reasons": {
+        "DIRECTION_REGIME_HIGH_ADVERSE": 2,
+        "DIRECTION_REGIME_LOW_ADVERSE": 3,
+        "DIRECTION_WINDOW_1_ADVERSE": 3,
+        "DIRECTION_WINDOW_2_ADVERSE": 4,
+        "DIRECTION_WINDOW_3_ADVERSE": 2,
+        "DIRECTION_WINDOW_4_ADVERSE": 3,
+        "DOES_NOT_BEAT_DETERMINISTIC_BASELINE_BY_MARGIN_IN_VALIDATION": 204,
+        "EXCEEDS_LABEL_PERMUTATION_CONTROL_QUANTILE": 4,
+        "EXCEEDS_RANDOM_SCORE_CONTROL_QUANTILE": 4,
+        "EXCEEDS_TIME_SHIFT_CONTROL_QUANTILE": 4,
+        "NET_SPREAD_NOT_NEGATIVE_AFTER_ASSUMED_COST": 2,
+        "NON_POSITIVE_VALIDATION_IC": 66,
+        "PAIRED_BASELINE_INCREMENT_AT_LEAST_DESCRIPTIVE_MARGIN": 3,
+        "POSITIVE_CANDIDATE_IC": 3,
+        "SELECTION_NOT_DISTINGUISHABLE_FROM_TRIAL_FAMILY_NOISE": 295,
+        "VALIDATION_DIRECTION_UNSTABLE": 290
+      },
+      "states": {
+        "REJECTED": 300
+      },
+      "wilson95_upper": 0.012642971421476657,
+      "worlds": 300
+    }
+  },
+  "interpretation": "false-adoption rate in NULL worlds with Wilson 95% upper bound; ALTERNATIVE rows are descriptive power only",
+  "worlds_per_cell": 300,
+  "seed_start": 2912000,
+  "decision_policy": "P18_DIRECTIONAL_V2",
+  "scope": "Declared synthetic-generator mechanics; NOT statistical size or predictive/superiority validation",
+  "source_hashes": {
+    "backend/app/research/candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/app/research/candidates/capabilities.py": "f8b9dfcae91837a15ed8d1683f1fc502ad628bb1d06e9dbd7e2ae74ff1a0ac9c",
+    "backend/app/research/candidates/contracts.py": "84332122152ede751d2f3a01f7870255aa00afcafc3cebfe296a3460bbf72203",
+    "backend/app/research/candidates/diagnostics.py": "edf28098556bbbbe3b197e856c690546f9a8d1b05e82bdfad330e853ab7bdc87",
+    "backend/app/research/candidates/evaluation.py": "62e030811d1ac7ef9dd8ccb07c7f3f34e6edae026074646b3a95ef1eb2f7ea5a",
+    "backend/app/research/candidates/events.py": "0e4429b8d34e26caa6cebe19d7badb59b9830c553030590abfcddd4b0ae9c2c8",
+    "backend/app/research/candidates/models.py": "105c04cdec7ef1587275bfc7695cb425fc27b44cc3eff064cf43e1f1929e50f3",
+    "backend/app/research/candidates/monitor.py": "83bc0704149023c7e3e9ba7f39e40508afdd63fc25e3ac28ddcae78ccdfb73af",
+    "backend/app/research/candidates/numeric.py": "284ac34c0d8d174c366d7d569358ef4bd575505e8d368f557c784a8cc5c2c853",
+    "backend/app/research/candidates/observation.py": "f8dfbfe8d112c3f08f8a11d946b1f0e5d9b1b964ad80e06817ef47a841c56714",
+    "backend/app/research/candidates/panel.py": "83ad8e6822428b1a07eaa9125aff624f461d5a332dc6a916cce8f55dd8b02e0c",
+    "backend/app/research/candidates/service.py": "e12a216e9a28ab15f27c20aaa8ee5e07257b9282028ab631dfccaded8dcb78e2",
+    "backend/tests/p18_synth.py": "d8ed65b5c8e590e42cf1c8d93e52cf0f711f9f658da99d66100793648765037e",
+    "backend/tests/p18_world.py": "d776e55965e7df3d45ae1633aeecdb7eb020f926bba09958885c10c2e7df7d3b",
+    "tools/p18_sign_switch_calibration.py": "4ffeea4399ad0bfdc54c8b6fdce20ff2c9481d65842e2a20016aba25be55c79c",
+    "tools/p18_calibration.py": "6d521bc9e799f67111da2797a13e7f5d873ae1495331b8b420b2c817b9faab60"
+  },
+  "command": "backend/.venv312/bin/python tools/p18_calibration.py OUT --worlds 300 --workers 2 --seed-start 2912000"
+}

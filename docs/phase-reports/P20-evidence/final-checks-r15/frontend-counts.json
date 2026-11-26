@@ -1,0 +1,139 @@
+{
+ "per_log": {
+  "browser-config.ts.log": {
+   "passed": 66,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-prod-flagoff.log": {
+   "passed": 16,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-assistant-flagoff.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-assistant-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-assistant.log": {
+   "passed": 58,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-browser.log": {
+   "passed": 103,
+   "skipped": 2,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-candidates-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-candidates.log": {
+   "passed": 54,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-event-study-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-event-study.log": {
+   "passed": 25,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-knowledge.log": {
+   "passed": 17,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-lab-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-lab.log": {
+   "passed": 54,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-live.log": {
+   "passed": 3,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-monitor-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-monitor.log": {
+   "passed": 29,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-ops-flagoff.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-ops-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-ops-performance.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-ops.log": {
+   "passed": 4,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-relationships.log": {
+   "passed": 21,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-replay-live.log": {
+   "passed": 1,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-replay.log": {
+   "passed": 25,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "browser-v2-research.log": {
+   "passed": 16,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "private-snapshot.log": {
+   "passed": 2,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  },
+  "unit.log": {
+   "passed": 219,
+   "skipped": 0,
+   "failed_flaky_interrupted": 0
+  }
+ },
+ "browser_total": {
+  "passed": 503,
+  "skipped": 2,
+  "failed": 0
+ }
+}

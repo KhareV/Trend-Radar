@@ -1,0 +1,537 @@
+{
+  "schema": "P20_CORE_BROWSER_PERF_V1",
+  "fixture": "actual_backend_601_synthetic",
+  "browser": "156.0.8078.81",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "samples": [
+    {
+      "mode": "cold",
+      "iteration": 1,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 973.3999999761581,
+      "fcp_ms": 1060,
+      "lcp_ms": 4160,
+      "cls": 0.5316097450521257,
+      "shift_events": [
+        {
+          "at_ms": 3836.600000023842,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 3986,
+          "value": 0.30894042968749996,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa",
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 4022.100000023842,
+          "value": 0.22224831941392686,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 4391,
+      "storage_keys": 1,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "cold",
+      "iteration": 2,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 71.69999998807907,
+      "fcp_ms": 204,
+      "lcp_ms": 3400,
+      "cls": 1.074630578385459,
+      "shift_events": [
+        {
+          "at_ms": 3124.699999988079,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 3231.399999976158,
+          "value": 0.30894042968749996,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa",
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 3274.800000011921,
+          "value": 0.22224831941392686,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        },
+        {
+          "at_ms": 3395.099999964237,
+          "value": 0.5430208333333333,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa"
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 3235,
+      "storage_keys": 1,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "cold",
+      "iteration": 3,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 39.60000002384186,
+      "fcp_ms": 100,
+      "lcp_ms": 2872,
+      "cls": 1.074630578385459,
+      "shift_events": [
+        {
+          "at_ms": 2648.7000000476837,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2751.900000035763,
+          "value": 0.30894042968749996,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa",
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2798.7000000476837,
+          "value": 0.22224831941392686,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        },
+        {
+          "at_ms": 2864.5,
+          "value": 0.5430208333333333,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa"
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2757,
+      "storage_keys": 1,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "warm",
+      "iteration": 1,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 35.5,
+      "fcp_ms": 92,
+      "lcp_ms": 2624,
+      "cls": 1.074630578385459,
+      "shift_events": [
+        {
+          "at_ms": 2409.100000023842,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2498.800000011921,
+          "value": 0.30894042968749996,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa",
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2546.899999976158,
+          "value": 0.22224831941392686,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        },
+        {
+          "at_ms": 2616.699999988079,
+          "value": 0.5430208333333333,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa"
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2500,
+      "storage_keys": 1,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "warm",
+      "iteration": 2,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 34.40000003576279,
+      "fcp_ms": 88,
+      "lcp_ms": 2920,
+      "cls": 1.074630578385459,
+      "shift_events": [
+        {
+          "at_ms": 2684.2999999523163,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2796.899999976158,
+          "value": 0.30894042968749996,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa",
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2834.5,
+          "value": 0.22224831941392686,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        },
+        {
+          "at_ms": 2907.5,
+          "value": 0.5430208333333333,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa"
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2803,
+      "storage_keys": 1,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "warm",
+      "iteration": 3,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 30.600000023841858,
+      "fcp_ms": 80,
+      "lcp_ms": 2580,
+      "cls": 1.074630578385459,
+      "shift_events": [
+        {
+          "at_ms": 2361.300000011921,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2468.600000023842,
+          "value": 0.30894042968749996,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa",
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2505.699999988079,
+          "value": 0.22224831941392686,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        },
+        {
+          "at_ms": 2576,
+          "value": 0.5430208333333333,
+          "sources": [
+            "section#advanced-screener.space-y-5 rounded-lg border border-border bg-surfa"
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2474,
+      "storage_keys": 1,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "outage_cached",
+      "iteration": 1,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 83.40000003576279,
+      "fcp_ms": 160,
+      "lcp_ms": 3940,
+      "cls": 0.7202536321481069,
+      "shift_events": [
+        {
+          "at_ms": 3938.599999964237,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 4006.800000011921,
+          "value": 0.18803265380859374,
+          "sources": [
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 4022.199999988079,
+          "value": 0.5317999823888143,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 4010,
+      "storage_keys": 1,
+      "ui_state": "Offline · verified cached generationSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 e"
+    },
+    {
+      "mode": "outage_cached",
+      "iteration": 2,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 41,
+      "fcp_ms": 108,
+      "lcp_ms": 2624,
+      "cls": 0.7202536321481069,
+      "shift_events": [
+        {
+          "at_ms": 2626.199999988079,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2675.300000011921,
+          "value": 0.18803265380859374,
+          "sources": [
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2689.600000023842,
+          "value": 0.5317999823888143,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2676,
+      "storage_keys": 1,
+      "ui_state": "Offline · verified cached generationSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 e"
+    },
+    {
+      "mode": "outage_cached",
+      "iteration": 3,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 33.09999996423721,
+      "fcp_ms": 96,
+      "lcp_ms": 2360,
+      "cls": 0.7198326361974081,
+      "shift_events": [
+        {
+          "at_ms": 2404.699999988079,
+          "value": 0.18803265380859374,
+          "sources": [
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2425.300000011921,
+          "value": 0.5317999823888143,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2411,
+      "storage_keys": 1,
+      "ui_state": "Offline · verified cached generationSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 e"
+    },
+    {
+      "mode": "outage_snapshot",
+      "iteration": 1,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 32.19999998807907,
+      "fcp_ms": 96,
+      "lcp_ms": 2376,
+      "cls": 0.7206788000265757,
+      "shift_events": [
+        {
+          "at_ms": 2402.800000011921,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2452.699999988079,
+          "value": 0.18803265380859374,
+          "sources": [
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2462.699999988079,
+          "value": 0.5322251502672831,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2454,
+      "storage_keys": 0,
+      "ui_state": "Offline · verified static snapshotSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eli"
+    },
+    {
+      "mode": "outage_snapshot",
+      "iteration": 2,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 29.69999998807907,
+      "fcp_ms": 88,
+      "lcp_ms": 2352,
+      "cls": 0.7206788000265757,
+      "shift_events": [
+        {
+          "at_ms": 2382.400000035763,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2433.100000023842,
+          "value": 0.18803265380859374,
+          "sources": [
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2450.300000011921,
+          "value": 0.5322251502672831,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2432,
+      "storage_keys": 0,
+      "ui_state": "Offline · verified static snapshotSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eli"
+    },
+    {
+      "mode": "outage_snapshot",
+      "iteration": 3,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 29,
+      "fcp_ms": 80,
+      "lcp_ms": 2348,
+      "cls": 0.7206788000265757,
+      "shift_events": [
+        {
+          "at_ms": 2367.600000023842,
+          "value": 0.00042099595069885256,
+          "sources": [
+            "unknown"
+          ]
+        },
+        {
+          "at_ms": 2417,
+          "value": 0.18803265380859374,
+          "sources": [
+            "div.space-y-3 border-t border-border pt-4"
+          ]
+        },
+        {
+          "at_ms": 2428.199999988079,
+          "value": 0.5322251502672831,
+          "sources": [
+            "main#main-content.mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6",
+            "nav.overflow-x-auto border-b border-border bg-surface",
+            "span.",
+            "span.",
+            "span."
+          ]
+        }
+      ],
+      "inp_ms": null,
+      "interaction_ready_ms": 2425,
+      "storage_keys": 0,
+      "ui_state": "Offline · verified static snapshotSession 2026-01-02 · published 2026-11-05T19:34:09.402122Z (UTC)Generation 52df4420d4144a1ebd94321b1b79f95b · method legacy_v1601/601 listings accounted for · 601 eli"
+    }
+  ]
+}

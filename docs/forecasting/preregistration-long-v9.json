@@ -1,0 +1,39 @@
+{
+ "baselines": {
+  "EWMA": "RiskMetrics exponentially weighted mean of r^2, lambda 0.94, needs >= 60 observations",
+  "HAR": "HAR(1,5,21): pooled OLS of the log target on ln(r_t^2 floored), lv5, lv21, refit like the candidates on matured rows; level forecast exp(fit + 0.5 * residual variance)",
+  "NAIVE": "trailing 20-session mean r^2 (the variance forecast is the last realised variance)"
+ },
+ "candidates": {
+  "GBT_RISK": "scikit-learn HistGradientBoostingRegressor(max_depth=3, learning_rate=0.05, max_iter=100, l2_regularization=1.0, random_state=0) on the same features and target; same level conversion",
+  "RIDGE_RISK": "Ridge on the standardised features above predicting ln(target); alpha = 10 (fixed, not tuned); level forecast exp(fit + 0.5 * training residual variance)"
+ },
+ "context": "after the return-ranking studies (v3-v8) the audit (docs/forecasting/final-plan) identified the one target never tested: future RISK. Volatility persists far more than returns, so it is the most plausible first validated output. This study asks whether a fixed learner forecasts the next 20 sessions' variance better than standard baselines. Research-only either way.",
+ "data": "history-max adjusted closes of the 499 survivors (CURRENT_SURVIVOR_CONDITIONED), daily returns r_s = ln(close_s/close_{s-1}); daily high/low/open for range and gap features; ^NSEI for market context. Universes ALL (as-of eligible) and PIT250 (as-of top 250 by traded value), as in v6.",
+ "decision_rule": "RISK_PROMISING_LOCAL only if RIDGE_RISK beats HAR AND EWMA on VAR20 with Holm p < 0.05 in BOTH universes, the paired difference is positive in at least 60% of calendar years, and positive in each of the periods 2019-2022, 2023-2025-09 and 2025-10-onward. Otherwise NOT_SUPPORTED. Even PROMISING stays RESEARCH_ONLY until the promotion standard (docs/forecasting/final-plan/FORECAST_VALIDATION_AND_PROMOTION_STANDARD.md) is met prospectively.",
+ "family": "Holm family = 385 earlier + 8 = 393; unfinished tests count as p = 1",
+ "features": {
+  "lds21/lds63": "ln(mean min(r,0)^2 over the last 21/63 sessions, floored 1e-8)",
+  "lgap21": "ln(mean (ln(open_s/close_{s-1}))^2 over the last 21 sessions, floored 1e-8)",
+  "lmkt21": "ln(mean r^2 of ^NSEI over the last 21 sessions, floored 1e-8)",
+  "lpk21": "ln(mean Parkinson variance (ln(high/low))^2/(4 ln 2) over the last 21 sessions, floored 1e-8)",
+  "ltv": "ln of the 63-session median traded value (raw close x volume)",
+  "lv5/lv21/lv63/lv126/lv252": "ln(mean r^2 over the last 5/21/63/126/252 sessions, floored 1e-8); returns capped at +-0.35 for features",
+  "lvr21": "ln(volume_t / mean volume over the last 21 sessions) (floored volume ratio, missing -> 0)"
+ },
+ "inference": "one-sided conservative p = max(HAC p, worst thinned non-overlap p) as in v3-v8 (LR.paired)",
+ "limits": "survivor-only securities (risk is probably under-stated for stocks that later failed); the 2023-2025 blocks were consumed earlier for other studies; variance forecasts from daily closes are noisy proxies for true integrated variance.",
+ "metrics": "per origin, mean over eligible stocks of QLIKE = h/f - ln(h/f) - 1 (h realised target, f forecast variance; lower is better). Paired series = baseline QLIKE minus candidate QLIKE (positive = candidate better). Descriptive: cross-sectional Spearman of forecast vs realised, mean(h)/mean(f) bias ratio, by calendar year and period.",
+ "origins": "weekly origins from 2012-01 to the last origin whose target window is complete (same list as v6); a stock-origin is excluded if any |r_s| > 0.35 occurs in sessions t-20..t+21 (unadjusted corporate-action artefacts).",
+ "principle": "nothing is tuned; learner settings, features, floors and the decision rule are fixed by this file's hash.",
+ "registered_before": "any volatility or downside target, risk feature, baseline forecast or model score was computed (only this file's design and the module/test code existed)",
+ "registered_utc": "2026-11-19T16:29:09+00:00",
+ "schema": "TR_LONG_PREREG_V9_RISK",
+ "sha256_of_body_without_hash": "b45cdfeaa57fac0581ad17c2d794a5f5bd441dc1fe999ae41510eaccc63beda9",
+ "targets": {
+  "DOWN20": "mean of min(r_s, 0)^2 over the same window, floored at 1e-8 (downside semivariance)",
+  "VAR20": "mean of r_s^2 over s = t+2 .. t+21 (the 20 daily returns from close(t+1) to close(t+21); the same entry convention as the 20-session return label), floored at 1e-8"
+ },
+ "tests": "8 paired tests: RIDGE_RISK vs HAR on VAR20 (ALL, PIT250); RIDGE_RISK vs EWMA on VAR20 (ALL, PIT250); GBT_RISK vs HAR on VAR20 (ALL, PIT250); RIDGE_RISK vs HAR on DOWN20 (ALL, PIT250)",
+ "walk_forward": "refit every 63 sessions on all matured origin rows (origin + 1 + 20 + 1 <= decision session), pooled over stocks; ALL and PIT250 trained and evaluated separately"
+}

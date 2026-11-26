@@ -1,0 +1,25 @@
+{
+  "npm_production": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "npm_full": {
+    "info": 0,
+    "low": 0,
+    "moderate": 16,
+    "high": 0,
+    "critical": 0,
+    "total": 16
+  },
+  "python_vulnerabilities": 0,
+  "dependencies": 56,
+  "manifest_hashes": {
+    "backend/requirements.txt": "b70cb996bd1ed61f56d4982f71816f413cd2487b5694a5f59e0ec5da5ec092ab",
+    "frontend/package.json": "2b31e81530f0b965ea359a8466e732e2069bc63ea557b99599910ad039ceb310",
+    "frontend/package-lock.json": "ae05005e9877942a4880e73783f4d3ff75773b6824213a4c92d0c39d2af910c9"
+  }
+}

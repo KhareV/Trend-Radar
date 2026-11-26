@@ -1,0 +1,146 @@
+{
+  "models": {
+    "primary": [
+      "gpt-6.1-sol",
+      "gpt-6-sol"
+    ],
+    "lightweight": [
+      "gpt-6-luna",
+      "gpt-6.1-sol",
+      "gpt-6-sol"
+    ],
+    "critical": [
+      "gpt-6-astra",
+      "gpt-6.1-sol",
+      "gpt-6-sol"
+    ]
+  },
+  "delegation": {
+    "enabled": true,
+    "expensive_reviewers": false,
+    "max_auxiliary_agents": 2
+  },
+  "defaults": {
+    "model_class": "primary",
+    "effort": "medium"
+  },
+  "phases": {
+    "P00": {
+      "effort": "medium",
+      "rationale": "Evidence baseline and governance; no application refactor."
+    },
+    "P01": {
+      "effort": "high",
+      "rationale": "Rights and issuer/instrument/listing identity contracts.",
+      "reviewer_hint": "tr_critical_reviewer",
+      "review_condition": "Identity collisions or rights contradictions"
+    },
+    "P02": {
+      "effort": "high",
+      "rationale": "Market data, corporate-action vintages and PIT time.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "As-known corporate-action or benchmark semantics"
+    },
+    "P03": {
+      "effort": "high",
+      "rationale": "Atomic scan publication and migration integrity.",
+      "reviewer_hint": "tr_critical_reviewer",
+      "review_condition": "Atomic publication or migration design"
+    },
+    "P04": {
+      "effort": "high",
+      "rationale": "Quantitative method correctness and missingness.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "Formula and missingness correctness"
+    },
+    "P05": {
+      "effort": "high",
+      "rationale": "API, snapshot and offline consistency across systems."
+    },
+    "P06": {
+      "effort": "medium",
+      "rationale": "Product UX, accessibility and task validation."
+    },
+    "P07": {
+      "effort": "medium",
+      "rationale": "Market and sector product features."
+    },
+    "P08": {
+      "effort": "medium",
+      "rationale": "Discovery and saved-screen UX."
+    },
+    "P09": {
+      "effort": "high",
+      "rationale": "Stock evidence, risk calculations and compare semantics.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "Risk calculations and benchmark alignment"
+    },
+    "P10": {
+      "effort": "high",
+      "rationale": "Rights-aware financial/context ingestion."
+    },
+    "P11": {
+      "effort": "high",
+      "rationale": "Evidence revisions, entity links and normalized financial facts.",
+      "reviewer_hint": "tr_critical_reviewer",
+      "review_condition": "Financial revisions or ambiguous entity links"
+    },
+    "P12": {
+      "effort": "medium",
+      "rationale": "Company financial and event product presentation.",
+      "reviewer_hint": "tr_critical_reviewer",
+      "expensive_reviewer": true,
+      "review_condition": "One final independent adversarial review of financial methodology, cross-source consistency, point-in-time integrity and contextual evidence; use Sol High if Astra is unavailable"
+    },
+    "P13": {
+      "effort": "high",
+      "rationale": "Macro vintages and sourced relationship semantics."
+    },
+    "P14": {
+      "effort": "medium",
+      "rationale": "Watchlist and catalyst workflow; external sends remain gated."
+    },
+    "P15": {
+      "effort": "high",
+      "rationale": "PIT archive, replay and corporate-action leakage.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "Historical availability and leakage"
+    },
+    "P16": {
+      "effort": "high",
+      "rationale": "Backtest design, costs and statistical evaluation.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "Backtest methodology and OOS design"
+    },
+    "P17": {
+      "effort": "high",
+      "rationale": "Event studies, confounding and uncertainty.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "Event-study confounding and statistics"
+    },
+    "P18": {
+      "effort": "high",
+      "rationale": "Independent model candidates and locked OOS validation.",
+      "reviewer_hint": "tr_quant_reviewer_sol",
+      "review_condition": "Candidate model validation"
+    },
+    "P19": {
+      "effort": "high",
+      "rationale": "Read-only AI grounding, privacy and security boundaries.",
+      "reviewer_hint": "tr_security_reviewer",
+      "review_condition": "Grounding, source rights and AI boundaries"
+    },
+    "P20": {
+      "effort": "high",
+      "rationale": "Cross-system security, operations and restoration.",
+      "reviewer_hint": "tr_security_reviewer",
+      "review_condition": "Auth, restores and operational security"
+    },
+    "P21": {
+      "effort": "high",
+      "rationale": "Final release evidence and regulatory/privacy gates.",
+      "reviewer_hint": "tr_critical_reviewer",
+      "review_condition": "Difficult final cross-system contradictions"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "combination": "equal-weight average of the members' cross-sectional rank scores within the as-of eligible universe; no weights are fitted anywhere.",
+ "decision_rule": "the combination is declared RESEARCH_PRIMARY (still RESEARCH_ONLY; never a reliable forecast) only if, in the pooled 2023-onward block and in BOTH universes, its paired RankIC uplift over V1 is positive with conservative one-sided p < 0.05 and positive in at least 60% of calendar years, and its RankIC is at least 0.03. Holm-adjusted p over the family (350 + 4 here) is reported next to it and is NOT used to relabel the finding. If the rule fails the combination is reported as NOT_SUPPORTED and v1 stays the primary.",
+ "disclosed_limits": "the frozen ENSEMBLE settings were chosen on 2019-2022, so 2019-2022 is not clean for it; the consumed locked block (2023-2025-09) and the exposed year are already-seen data for every older model; all 499 securities survive to today.",
+ "evaluation": "origins from 2019-01-01 (never used for member selection) in three non-overlapping periods: 2019-2022, 2023-2025-09, 2025-10-16 onward, and the pooled 2023-onward block as the PRIMARY test; ALL and PIT250 universes; paired RankIC uplift over V1 and over the ENSEMBLE alone.",
+ "members": "ENSEMBLE and V1 are always members. Each neural candidate (SM, SM_NOSTOCK, SM_NOLIQ, MASTER, GRU, DIVINE_STYLE) of the BASE profile is a member iff its mean H20 RankIC in the ALL universe on the SELECTION origins (first scored origin .. labels ending before 2019-01-01) is strictly greater than V1's on the same origins. The long-profile neural scores are NOT eligible members (to avoid a second selection path); they are reported separately.",
+ "multiple_testing": "4 additional tests (2 universes x {vs V1, vs ENSEMBLE}); family 354",
+ "purpose": "fix, once, the rule that produces ONE final research combination, so that no member is chosen by looking at the evaluation period",
+ "registered_after": "the base-profile results of preregistration-long-v4.json (all six neural candidates and the three pre-declared combinations) and the v5 sector results had been seen; BEFORE the long-profile neural results, the v6 delivery results and any member-selection computation described below. This ordering is disclosed: the combination idea comes from having seen that an equal-weight rank average of the learned ensemble and v1 beat v1 in the base results.",
+ "registered_utc": "2026-11-19T07:53:53+00:00",
+ "schema": "TR_LONG_PREREG_V7_FINAL_COMBINATION",
+ "sha256_of_body_without_hash": "9813156322113d14d1b8c5f64dbf7a1e36f24c54d6d81f92488e70ee02e56a7d"
+}

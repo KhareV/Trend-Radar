@@ -1,0 +1,286 @@
+{
+  "aggregate": {
+    "incremental_event_clusters": 1,
+    "matched_rows": 36,
+    "mean_car": 0.0005999999989039834,
+    "missing": [],
+    "n_clusters": 1,
+    "n_events": 18,
+    "state": "AVAILABLE"
+  },
+  "claims": {
+    "causal_effect_established": false,
+    "empirically_validated": false,
+    "future_returns_predicted": false,
+    "incremental_information_demonstrated": false,
+    "promoted_to_candidate_model": false
+  },
+  "failed_test_state": "FAILED",
+  "inference": {
+    "assumption": "USER ASSERTION for controlled synthetic examples only: retained batch means approximately independent and Gaussian. Symmetry or finite variance alone is insufficient; rare-loss and skewed distributions are unsupported. Missingness must be noninformative.",
+    "batches": 0,
+    "block_length": 16,
+    "gap_length": 16,
+    "high": null,
+    "level": 0.95,
+    "low": null,
+    "method": "GAP_BATCH_STUDENT_T_V1",
+    "minimum_batches": 8,
+    "n": 1,
+    "p_value": null,
+    "point": null,
+    "population": "AVAILABLE_AR_EVENT_CLUSTER_MEANS_NOT_INCREMENTAL_MATCHED_ROWS",
+    "qualification": "Approximate, calibrated only on the documented synthetic dependence envelope; not evidence of investment performance.",
+    "reason": "INFERENCE_DOMAIN_UNVERIFIED",
+    "retained": 0,
+    "span": 1,
+    "state": "UNAVAILABLE"
+  },
+  "invalidated_validity": {
+    "reasons": [
+      "INPUTS_UNAVAILABLE_OR_RIGHTS_BLOCKED"
+    ],
+    "results_visible": false,
+    "status": "INVALIDATED"
+  },
+  "manifest": {
+    "candidates": [
+      {
+        "candidate": {
+          "event_end": 1,
+          "event_start": -1,
+          "method": "MARKET_ADJUSTED"
+        },
+        "trial_id": "t_865628e448986198"
+      }
+    ],
+    "code_hash": "87ea55f372b2c1f89087be2e099206659da909029ab4e49e98b812187b1f5ffc",
+    "cohort_digest": "51c5a877a8701de00149eec710fec40bcc89f55480acf7a015232b4892c3e95b",
+    "engine_version": "P17_EVENT_ENGINE_V1",
+    "experiment_id": "exp_90bbedc14f5a8814dff13362",
+    "fingerprint": {
+      "calendar_basis": "SYNTHETIC_WEEKDAY_ONLY",
+      "cohort_version": "1d247dc7ad874c92b500ae585d20c9ea3914d9726aa91316f9d5da8e58f53500",
+      "datasets": [
+        {
+          "content_hash": "6884ea5aa60e49eef27fc15d8828c46b5dcbc3eb5143c139d00c3da9fcb871ed",
+          "dataset_id": "ds_ae88cc70a2b959db61ef6a94",
+          "kind": "BENCHMARK_BARS",
+          "manifest_hash": "9aafe6875e75b8df06e760470d316924a6bd8af3c615773db5f98cabb9beafd4",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "bench-v1"
+        },
+        {
+          "content_hash": "b8aa463577a1eafd6f16d515cdc0edfeb7b85a8dcb2aa8fb334d4b109b9b0ba3",
+          "dataset_id": "ds_07296f76ee88f169ea294d3e",
+          "kind": "CORPORATE_ACTIONS",
+          "manifest_hash": "026079f49f59b589d95925b8f74754ceb0e4c44b4b6eb2d3994ff38732b5a3b4",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "actions-v1"
+        },
+        {
+          "content_hash": "49da324a7d767aff56e5f20bd71f30ee8b89b73f4e9eaa366983a67f35d9752a",
+          "dataset_id": "ds_459a26a1fc547fa6d4850feb",
+          "kind": "EVENT_EVIDENCE",
+          "manifest_hash": "ced7263c12c5b31b04b024ddff6c7bfeb09631bcc5aad027aa8386b3f7ff64e9",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "p17-events-v1"
+        },
+        {
+          "content_hash": "d58ec409c5b6c18091e8dafbc510aba3298f8c6583b6ece73e97d31fb531c297",
+          "dataset_id": "ds_c171e944ef7d5c58abcc4b8c",
+          "kind": "PRICE_BARS",
+          "manifest_hash": "f43cc1d83658008c7bba15b247c2a2aa4280db61709b5efb15de0d0856c3233c",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "bars-v1"
+        },
+        {
+          "content_hash": "cdc0d2dd6d7771af0118af629f8403c5c70172ff3c13fc6f44317561b2385fbf",
+          "dataset_id": "ds_3d5ef63de05adeb98b51715e",
+          "kind": "SECURITY_MASTER",
+          "manifest_hash": "75b492393d168d2e34e336f9875647c557c11589de173e0037f93f97cb1b292e",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "master-v1"
+        },
+        {
+          "content_hash": "2402dcfc7c2722a4741873a4fc1335a4c54484a66abc56d68d59844a8308a42f",
+          "dataset_id": "ds_2802b5601f9edc8f85751144",
+          "kind": "SESSIONS",
+          "manifest_hash": "0cf77d572672230361f2be5bdea2f395966bda20f1d2d0902418e153e575860f",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "calendar-SYNTHETIC_WEEKDAY_ONLY"
+        },
+        {
+          "content_hash": "b336588385c1b054f46ea47e5d755bc6e3db960c19daa4aa024022954019dd96",
+          "dataset_id": "ds_ee01e8adb560d91657983043",
+          "kind": "UNIVERSE_MEMBERSHIP",
+          "manifest_hash": "8142ff8730bc4f883f3738b6e3f76a01d3a2800f79ed3bc005cbbcccec7910f3",
+          "provider": "SYNTHETIC",
+          "rights_mode": "SYNTHETIC_ONLY",
+          "vintage": "members-v1"
+        }
+      ],
+      "digest": "7b2bf5b656b02fee93df03cf706e7bf942c4608c11f2d5d09b59c51c11112538",
+      "inactive_coverage_declared": true,
+      "synthetic_only": true,
+      "unavailable": {
+        "FINANCIAL_VINTAGES": "NO_DATASET",
+        "PIT_SECTOR_MEMBERSHIP": "NO_DATASET",
+        "SAVED_OBSERVATIONS": "NO_DATASET"
+      },
+      "withdrawn": [],
+      "withheld": []
+    },
+    "labels": [
+      "SYNTHETIC_EXAMPLE"
+    ],
+    "manifest_hash": "1788c9107efdea65a741ea28cd2ea07e1a64dbd9ab459bd6cc0f56578a06f33c",
+    "plan": {
+      "embargo_sessions": 2,
+      "final_pool": [
+        0,
+        377
+      ],
+      "folds": [
+        {
+          "fold_id": "F1",
+          "train": [
+            0,
+            259
+          ],
+          "validation": [
+            262,
+            291
+          ]
+        },
+        {
+          "fold_id": "F2",
+          "train": [
+            0,
+            289
+          ],
+          "validation": [
+            292,
+            321
+          ]
+        },
+        {
+          "fold_id": "F3",
+          "train": [
+            0,
+            319
+          ],
+          "validation": [
+            322,
+            351
+          ]
+        }
+      ],
+      "purge_max": 4,
+      "test": [
+        380,
+        419
+      ]
+    },
+    "prior_test_exposure": [],
+    "research_pool_policy": "ALL_PRE_TEST_CALENDAR_DATES_RESERVED_INCLUDING_UNUSED_GAPS_AND_PRICE_BASES",
+    "runtime": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "pydantic": "2.14.2",
+      "python": "3.12.14",
+      "scipy": "1.18.1",
+      "sqlalchemy": "2.1.6"
+    },
+    "schedule": {
+      "first": "2024-01-01",
+      "last": "2025-08-08",
+      "sessions": 420
+    },
+    "source_digest": "eff6f7f32839f02471ff6ef3dbce3bddc1dd8cdda2d4b73a0180b3ad62d4b14b",
+    "spec_hash": "90bbedc14f5a8814dff13362a57b8a598932fc607590617968c54efb11b581aa",
+    "test_window": {
+      "first": "2025-06-16",
+      "last": "2025-08-08",
+      "status": "LOCKED_UNTOUCHED"
+    }
+  },
+  "mode": "SYNTHETIC_EXAMPLE",
+  "prior_exposed_test_status": "PREVIOUSLY_EXPOSED_WINDOW",
+  "qualification": "Method/system illustration only; no validated investment performance. Separate allowed and later-revoked fixture states, not an active real source.",
+  "reproduce_test": {
+    "match": true,
+    "recomputed_hash": "b84aa5d870bd8a5a501e65492ba8271cc9888620b582d73ed7b0325e1d84affe",
+    "reproducible": true,
+    "schema_version": "P17_V1",
+    "stored_hash": "b84aa5d870bd8a5a501e65492ba8271cc9888620b582d73ed7b0325e1d84affe",
+    "target": "TEST"
+  },
+  "reproduce_trial": {
+    "match": true,
+    "recomputed_hash": "199ff95a4fcee6b87beda631c034c4e6d89444724b4f5090f2b73a2e7e519961",
+    "reproducible": true,
+    "schema_version": "P17_V1",
+    "stored_hash": "199ff95a4fcee6b87beda631c034c4e6d89444724b4f5090f2b73a2e7e519961",
+    "target": "t_865628e448986198"
+  },
+  "result_hash": "b84aa5d870bd8a5a501e65492ba8271cc9888620b582d73ed7b0325e1d84affe",
+  "spec": {
+    "archive_as_of": "2026-03-01T00:00:00.000000Z",
+    "benchmark_id": "BENCH:NIFTY_FIXTURE",
+    "cohort_as_of": "2025-08-04T11:00:00.000000Z",
+    "confounder_policy": "LABEL",
+    "convention": "NEXT_OPEN",
+    "estimation_gap": 2,
+    "estimation_sessions": 30,
+    "event_end": 5,
+    "event_start": -1,
+    "event_types": [
+      "ORDER_WIN"
+    ],
+    "hypothesis": "Verified disclosures have no supported causal or forward implication.",
+    "listing_exchange": "NSE",
+    "minimum_estimation": 20,
+    "negative_control": {
+      "draws": 4,
+      "seed": 11
+    },
+    "parameter_candidates": [
+      {
+        "event_end": 1,
+        "event_start": -1,
+        "method": "MARKET_ADJUSTED"
+      }
+    ],
+    "research_family": "fixture_events",
+    "sector_benchmark_id": null,
+    "source_ids": [],
+    "spec_version": "P17_SPEC_V1",
+    "split_plan": {
+      "embargo_sessions": 2,
+      "mode": "EXPANDING",
+      "step_sessions": 30,
+      "test_sessions": 40,
+      "train_sessions": 260,
+      "validation_sessions": 30
+    },
+    "title": "Synthetic event chronology",
+    "uncertainty": {
+      "domain": "UNVERIFIED",
+      "level": 0.95,
+      "method": "GAP_BATCH_STUDENT_T",
+      "resamples": 100,
+      "seed": 7
+    },
+    "universe_id": "U_FIXTURE",
+    "verification_states": [
+      "VERIFIED"
+    ]
+  }
+}

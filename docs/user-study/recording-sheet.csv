@@ -1,0 +1,1 @@
+participant_id,participant_type,consent_id,session_id,role,input_method,device_browser,viewport,task_id,outcome,seconds,errors,nav_failures,missingness,provenance,uncertainty,synthetic_vs_real,confidence_1_7,accessibility_issues,notes

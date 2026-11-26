@@ -1,0 +1,384 @@
+{
+ "schema": "TR_REQUIREMENTS_MATRIX_V1",
+ "as_of": "2026-11-10",
+ "scope": "personal-use unified workstation",
+ "statuses": [
+  "REAL_INTEGRATED_AND_VERIFIED",
+  "IMPLEMENTED_BUT_DISCONNECTED",
+  "IMPLEMENTED_FIXTURE_ONLY",
+  "PARTIALLY_FUNCTIONAL",
+  "BLOCKED_BY_SOURCE_OR_RIGHTS",
+  "BLOCKED_BY_CREDENTIALS",
+  "NOT_IMPLEMENTED",
+  "REJECTED_WITH_RATIONALE",
+  "SUPERSEDED_WITH_EQUIVALENCE_PROOF"
+ ],
+ "requirements": [
+  {
+   "id": "P01",
+   "area": "Identity and universe",
+   "requirement": "Issuer/instrument/listing identity, ISIN-based membership; rows with invalid ISIN set aside",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "backend/app/scans/orchestrator.py",
+    "backend/tests/test_scan_orchestrator.py"
+   ],
+   "gap": "Single membership revision per scan: no effective-dated symbol or ISIN history, so renames and demergers are not tracked",
+   "next_action": "A provider with instrument identity and corporate-action history"
+  },
+  {
+   "id": "P02",
+   "area": "Market data",
+   "requirement": "Provider adapters, raw vs adjusted OHLC, market-quality validation",
+   "status": "IMPLEMENTED_BUT_DISCONNECTED",
+   "evidence": [
+    "backend/app/data"
+   ],
+   "gap": "The real scan uses the frozen v1 yfinance fetcher (adjusted prices only; undocumented terms). The P02 adapter layer is not on the real path and no licensed provider is integrated",
+   "next_action": "Owner chooses and licenses a provider (see docs/AI_COPILOT.md section 5, docs/RISK_REGISTER.md R-RC-05)"
+  },
+  {
+   "id": "P03",
+   "area": "Generations",
+   "requirement": "Accountable scan accounting and atomic, immutable generation publication with last-good kept",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "backend/app/scans/orchestrator.py",
+    "backend/app/scans/generations.py",
+    "backend/tests/test_scan_orchestrator.py"
+   ],
+   "gap": "Single publisher per workspace is assumed",
+   "next_action": "None"
+  },
+  {
+   "id": "P04",
+   "area": "Frozen scoring",
+   "requirement": "legacy_v1 ten-factor method preserved byte-for-byte",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "backend/tests/test_legacy_v1_scoring_unchanged.py",
+    "backend/tests/test_quant_golden_p04.py"
+   ],
+   "gap": "Re-pinned once for accounting (ADR-RC-01); differential test covers _scan_single and the golden fixture covers the driver; config keys ATR/risk thresholds are not in the pinned set",
+   "next_action": "Add those config keys to the pin with a new method id if they ever change"
+  },
+  {
+   "id": "P05",
+   "area": "Serving",
+   "requirement": "Typed serving of summary and complete stock detail from the pinned generation",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "backend/app/serving/legacy_view.py",
+    "backend/tests/test_scan_orchestrator.py"
+   ],
+   "gap": "The ~70-field detail is served through the versioned LEGACY_V1_VIEW; the P05 11-field contract is unchanged",
+   "next_action": "None"
+  },
+  {
+   "id": "P06",
+   "area": "Original product",
+   "requirement": "Original leaderboard, stock page, sectors, compare, watchlist, methodology on v2 data; accessible, responsive",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "frontend/tests/personal/unified.spec.ts"
+   ],
+   "gap": "Parity is asserted for sampled stocks and key fields, not every field of every stock; human usability NOT_TESTED_WITH_USERS",
+   "next_action": "User study"
+  },
+  {
+   "id": "P07",
+   "area": "Discovery",
+   "requirement": "Compound AND/OR/NOT screening, saved screens, column presets",
+   "status": "IMPLEMENTED_BUT_DISCONNECTED",
+   "evidence": [
+    "backend/app/analytics"
+   ],
+   "gap": "Analytics fail closed for owner-held personal data (rights mode), so the rule screener is not offered; the leaderboard filters and the assistant's screen tool provide simple AND screens only",
+   "next_action": "Owner decision to extend the personal-data grant to the analytics modules, then wire the UI"
+  },
+  {
+   "id": "P08",
+   "area": "Attribution",
+   "requirement": "Score attribution and rank history",
+   "status": "PARTIALLY_FUNCTIONAL",
+   "evidence": [
+    "frontend/app/stock/[ticker]/StockClient.tsx"
+   ],
+   "gap": "Factor contributions of the current scan are shown (v1). Rank movement over time needs several generations and is not shown",
+   "next_action": "Show history across retained generations after two or more refreshes"
+  },
+  {
+   "id": "P09",
+   "area": "Evidence",
+   "requirement": "Stock evidence, risk and invalidation view over generations",
+   "status": "IMPLEMENTED_BUT_DISCONNECTED",
+   "evidence": [
+    "backend/app/analytics"
+   ],
+   "gap": "Evidence API is rights-blocked for personal data; v1 risk and setup panels are shown instead",
+   "next_action": "Same decision as P07"
+  },
+  {
+   "id": "P10",
+   "area": "News and filings",
+   "requirement": "Authorized ingestion of exchange filings and news with canonical document records",
+   "status": "BLOCKED_BY_SOURCE_OR_RIGHTS",
+   "evidence": [
+    "backend/app/copilot/news.py"
+   ],
+   "gap": "A local news store exists (owner imports / allow-listed feeds) but no source is enabled or fetched. NSE/BSE announcement endpoints are public web endpoints, not licensed APIs; automated extraction is restricted. The assistant reports no stored news rather than inventing any.",
+   "next_action": "Owner supplies an entitled source (licensed news/filings API, or issuer IR feeds) and records its terms"
+  },
+  {
+   "id": "P11",
+   "area": "Financial statements",
+   "requirement": "Point-in-time statements, results, guidance",
+   "status": "BLOCKED_BY_SOURCE_OR_RIGHTS",
+   "evidence": [
+    "backend/app/analytics"
+   ],
+   "gap": "Only the data provider's summary ratios (P/E, growth, debt/equity, ROE, market cap) from the saved scan, labelled as such; no filing-level or point-in-time statements",
+   "next_action": "Filings source with period and restatement metadata"
+  },
+  {
+   "id": "P12",
+   "area": "Macro and commodity",
+   "requirement": "RBI, inflation, FX, crude and relationships to sectors",
+   "status": "BLOCKED_BY_SOURCE_OR_RIGHTS",
+   "evidence": [],
+   "gap": "No macro source connected",
+   "next_action": "Official releases or licensed feed; evidence-backed sector exposure map"
+  },
+  {
+   "id": "P13",
+   "area": "Relationships",
+   "requirement": "Sourced supplier/customer/competitor/sector relationships",
+   "status": "IMPLEMENTED_FIXTURE_ONLY",
+   "evidence": [
+    "backend/app/analytics"
+   ],
+   "gap": "Fixture relationships only; no sourced real-company relationships",
+   "next_action": "Sourced relationship data"
+  },
+  {
+   "id": "P14",
+   "area": "Monitoring",
+   "requirement": "Evidence-based alerts, digests, theses",
+   "status": "IMPLEMENTED_FIXTURE_ONLY",
+   "evidence": [
+    "backend/app/analytics"
+   ],
+   "gap": "Monitoring is rights-blocked for personal data and has no real event source; the watchlist is browser-local",
+   "next_action": "Event source plus the grant decision"
+  },
+  {
+   "id": "P15",
+   "area": "Historical archive",
+   "requirement": "Point-in-time archive and replay",
+   "status": "IMPLEMENTED_FIXTURE_ONLY",
+   "evidence": [],
+   "gap": "Fixture archive only; no licensed history; survivorship-free history unavailable",
+   "next_action": "Licensed historical data"
+  },
+  {
+   "id": "P16",
+   "area": "Research lab",
+   "requirement": "Pre-registered experiments, cost-aware backtests",
+   "status": "IMPLEMENTED_FIXTURE_ONLY",
+   "evidence": [],
+   "gap": "Runs on synthetic fixtures; nothing was run on real history",
+   "next_action": "Licensed history of at least ~3 years"
+  },
+  {
+   "id": "P17",
+   "area": "Event studies",
+   "requirement": "Event-study tooling and news-factor incremental-value tests",
+   "status": "BLOCKED_BY_SOURCE_OR_RIGHTS",
+   "evidence": [],
+   "gap": "No real event stream and no first-availability timestamps",
+   "next_action": "Event source with dissemination timestamps"
+  },
+  {
+   "id": "P18",
+   "area": "Candidate models",
+   "requirement": "Candidate evaluation, drift diagnostics, immutable model records",
+   "status": "IMPLEMENTED_FIXTURE_ONLY",
+   "evidence": [],
+   "gap": "Mechanics only; no real-market evidence",
+   "next_action": "Licensed history"
+  },
+  {
+   "id": "P19-fixture",
+   "area": "Original assistant",
+   "requirement": "P19 assistant: model selects evidence items, deterministic mock provider",
+   "status": "IMPLEMENTED_FIXTURE_ONLY",
+   "evidence": [
+    "backend/app/ai"
+   ],
+   "gap": "Rights-blocked for personal data by design; the model cannot author text",
+   "next_action": "Superseded for real data by the live copilot below; kept as the fixture-tested contract"
+  },
+  {
+   "id": "P19-live",
+   "area": "Ask TrendRadar",
+   "requirement": "Groq-powered read-only copilot over the real scan with four modes, validated tools and citation validation",
+   "status": "PARTIALLY_FUNCTIONAL",
+   "evidence": [
+    "backend/app/copilot",
+    "backend/tests/test_copilot_groq.py",
+    "frontend/components/copilot/AskClient.tsx",
+    "docs/AI_COPILOT.md",
+    "docs/AI_COPILOT_LIVE_EVAL.md"
+   ],
+   "gap": "Live-verified on 10 Nov 2026 against Groq with openai/gpt-oss-120b (no Llama on this account). A 25-question live battery scored against independently computed ground truth passed 22/25 before repairs (findings always equal stored values, no invented stock, no advice/forecast leak, injection ignored); the 3 failures were repaired and re-tested on 4 questions only; the other 21 were not re-run on the repaired code. Provider: 10% of requests rejected tool_use_failed (handled by retry), 4% rate-limited; ~3.4K tokens and median 23 s per question on the free tier. Not measured: prose quality, long-run stability, any news capability. Details: docs/AI_COPILOT_LIVE_EVAL.md",
+   "next_action": "Use it; report wrong or missing answers. A news source and more history are needed for the rest of the original AI scope"
+  },
+  {
+   "id": "P19-groq-llama",
+   "area": "Model choice",
+   "requirement": "Prefer a Llama model on the free account",
+   "status": "REJECTED_WITH_RATIONALE",
+   "evidence": [
+    "backend/app/copilot/groq_client.py"
+   ],
+   "gap": "Groq retired llama-3.3-70b-versatile and llama-3.1-8b-instant for free/developer accounts on 16 Aug 2026; a non-Llama model (gpt-oss or Qwen) will be needed unless the account's models endpoint shows a Llama model",
+   "next_action": "The account's /models answer decides; model id is configuration"
+  },
+  {
+   "id": "P19-news",
+   "area": "Live news retrieval",
+   "requirement": "News/announcement search tool independent of the LLM",
+   "status": "BLOCKED_BY_SOURCE_OR_RIGHTS",
+   "evidence": [
+    "backend/app/copilot/news.py"
+   ],
+   "gap": "Interface, honest empty states and the local store exist (NEWS-LOCAL); no live provider is connected.",
+   "next_action": "See P10"
+  },
+  {
+   "id": "P19-grounding",
+   "area": "Google Search grounding",
+   "requirement": "Google Search grounding or Gemini",
+   "status": "REJECTED_WITH_RATIONALE",
+   "evidence": [],
+   "gap": "Groq models have no Google Search access; Gemini was not selected by the owner; a search snippet is a lead, not proof, and scraping through a model is not allowed",
+   "next_action": "Revisit only if the owner selects Gemini and accepts its terms and costs"
+  },
+  {
+   "id": "EV-1",
+   "area": "Event intelligence",
+   "requirement": "Event model, lifecycle, economic materiality (contract value vs revenue, order book, binding status...)",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": [],
+   "gap": "Deliberately not built: with no source of events there is nothing real to classify, and a materiality calculator run on invented inputs would be a fixture demo. Design is in docs/AI_COPILOT.md section 6",
+   "next_action": "Build when a source exists; unknown denominators must stay unknown"
+  },
+  {
+   "id": "EV-2",
+   "area": "News-aware scoring",
+   "requirement": "Separate contextual event assessment; experimental fusion; default ranking only after out-of-sample evidence",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": [],
+   "gap": "No numeric news bonus exists or will be added; v1 score is untouched; no event data to test fusion",
+   "next_action": "P15-P18 on real history and events"
+  },
+  {
+   "id": "FC-1",
+   "area": "Forecasting",
+   "requirement": "5/20/60-session targets, sufficiency gate, evaluation harness, immutable prediction log (off)",
+   "status": "PARTIALLY_FUNCTIONAL",
+   "evidence": [
+    "backend/app/forecast",
+    "backend/tests/test_forecast.py"
+   ],
+   "gap": "Every horizon is NO_VALID_FORECAST: ~1 year of history vs 627-792 sessions needed; exploratory momentum checks show no detectable skill Price-only candidates were tested 11 Nov 2026 and none is supported (see RES-1).",
+   "next_action": "At least ~3 years of adjusted history, index history, survivorship handling"
+  },
+  {
+   "id": "OPS-1",
+   "area": "Local security",
+   "requirement": "Loopback only, capability header, host/origin rules, private roots, backups with grant and state",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "backend/tests/test_personal_workstation.py",
+    "backend/tests/test_ops_personal_root.py"
+   ],
+   "gap": "No authentication: single-user machine assumption; any local process can connect",
+   "next_action": "None for personal use"
+  },
+  {
+   "id": "OPS-2",
+   "area": "Rights",
+   "requirement": "Owner grant for local viewing; separate grant for sending derived summaries to Groq; revocation immediate",
+   "status": "REAL_INTEGRATED_AND_VERIFIED",
+   "evidence": [
+    "backend/app/scans/rights.py",
+    "backend/app/copilot/config.py",
+    "backend/tests/test_copilot_groq.py"
+   ],
+   "gap": "Grants are owner decisions, not licences; the data provider's terms remain unresolved",
+   "next_action": "Provider choice"
+  },
+  {
+   "id": "REL-1",
+   "area": "Release tiers",
+   "requirement": "CORE / FULL_RESEARCH / AI_ENABLED release eligibility",
+   "status": "NOT_IMPLEMENTED",
+   "evidence": [
+    "backend/app/release"
+   ],
+   "gap": "All three NOT_ELIGIBLE: 17 external approvals unknown; P21 signature pending; personal use only",
+   "next_action": "Not applicable to personal use"
+  },
+  {
+   "id": "SCH-1",
+   "area": "Scheduled research",
+   "requirement": "Periodic watchlist news and briefings",
+   "status": "REJECTED_WITH_RATIONALE",
+   "evidence": [],
+   "gap": "Disabled by design: no source, and no unattended spend or egress without explicit authorization",
+   "next_action": "Owner decision after a source and quota are known"
+  },
+  {
+   "id": "FREE-1",
+   "area": "Free multi-provider AI",
+   "requirement": "Zero-cost router: Groq primary, Cloudflare and OpenRouter free fallbacks, per-provider grants, quota ledger, local no-AI answers",
+   "status": "PARTIALLY_FUNCTIONAL",
+   "evidence": [
+    "backend/app/copilot/router.py",
+    "backend/app/copilot/zero_cost.py",
+    "backend/app/copilot/providers.py",
+    "backend/tests/test_free_router.py",
+    "docs/FREE_PROVIDERS.md"
+   ],
+   "gap": "Groq is live-verified. Cloudflare and OpenRouter are implemented and protocol-tested against scripted transports but have NEVER been contacted (no key): their tool-calling, retention terms and which Cloudflare models are free on the owner's account are unverified. NVIDIA Build is evaluation-only by policy. No second-opinion (class E) cross-check; no news-extraction routing. Independent review FAIL (11 Nov) repaired: body allow-list on every request, cost/model tripwires, billing markers, key-bound expiring attestation, Cloudflare allow-list, per-provider news grants, an OpenRouter cache bug, ledger and regex hardening; re-tested with mutation checks.",
+   "next_action": "Owner: get free keys without any payment method, then ai setup / allow-data / test per provider (docs/FREE_PROVIDERS.md)"
+  },
+  {
+   "id": "NEWS-LOCAL",
+   "area": "Local news store",
+   "requirement": "Owner-imported documents and allow-listed feeds, rights flags, dedup clustering, conservative issuer matching, served to the assistant as unverified leads",
+   "status": "PARTIALLY_FUNCTIONAL",
+   "evidence": [
+    "backend/app/copilot/news_sources.py",
+    "backend/tests/test_news_sources.py"
+   ],
+   "gap": "Mechanics only: no source is enabled and none was fetched (NSE/BSE announcement endpoints are not licensed APIs; no feed's terms were reviewed). No event extraction, materiality model or news-aware score exists. Rights are default-deny and evaluated at read time; items reach a model only with a per-provider news grant.",
+   "next_action": "Owner imports documents or allow-lists a feed whose terms permit it; then the event pipeline can be built on real items"
+  },
+  {
+   "id": "RES-1",
+   "area": "Price-only research",
+   "requirement": "Candidate signals with costs, Holm correction, negative control and a ledger of rejected hypotheses",
+   "status": "PARTIALLY_FUNCTIONAL",
+   "evidence": [
+    "backend/app/forecast/research.py",
+    "backend/tests/test_research_family.py",
+    "docs/RESEARCH_LEDGER_20261111.md",
+    "docs/research-hypotheses.json"
+   ],
+   "gap": "Run on 262 sessions of survivors with 5 date grids, measured-turnover costs and a fixed Holm family of 18: no candidate is supported and none can be rejected: every evaluable row is NOT_SUPPORTED_UNDERPOWERED (minimum detectable IC 0.04-0.19, observed ICs 0.00-0.03). v1 stays by default. H60 cannot be evaluated. Costs are an uncited assumption. 7 of 20 candidate ideas are blocked by missing data and 4 are feasible but not run (docs/research-hypotheses.json).",
+   "next_action": "At least ~3 years of adjusted history, index membership and delistings, then a locked out-of-sample period"
+  }
+ ]
+}

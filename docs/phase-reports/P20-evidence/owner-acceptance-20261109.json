@@ -1,0 +1,68 @@
+{
+ "phase": "P20",
+ "status": "OWNER_ACCEPTED",
+ "scope": "TECHNICAL_SYNTHETIC_FIXTURE_ONLY",
+ "recorded_at_utc": "2026-11-09T18:00:00Z",
+ "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+ "uncommitted_entries": 269,
+ "authorization": "Owner decision on the P20 closure report: 'Fix R-P20-10 before P20 owner acceptance'; conditional authorization: P20 acceptance after the R-P20-10 repair passes all mandatory verification and independent review gates.",
+ "conditions_met": {
+  "r_p20_10_repaired": "CommandPalette.tsx lifecycle separated; diff and root cause in r-p20-10-repair-20261109/",
+  "defect_reproduced_before_fix": "19 palette tests failed on the original component",
+  "negative_controls": "17 mutants killed; 4 survivors classified equivalent",
+  "independent_review": "Sonnet high effort, 3 rounds: FAIL (2 mandatory) -> PASS_WITH_RESIDUALS -> PASS_WITH_RESIDUALS; mandatory findings repaired and re-reviewed",
+  "frontend_matrix": "frontend-final-r15: 30 gates exit 0; unit 219; browser 503 passed, 2 expected skips, 0 failed",
+  "backend": "retained backend-final-r13 2445/2445; backend/fixture digest 2a78f3ab684db4821388d6d3359d85cf071a37ad7a8e093481d065a4c6c14342 unchanged (320 files)",
+  "wall_clock_regressions": "legacy 66 / assistant 58 / monitor 29 pass at +1h, +100d, +400d under effective browser clocks",
+  "git_diff_check": "clean"
+ },
+ "source_hashes": {
+  "frontend_aggregate_sha256": "a31e2c1e6daaa5f3adeb12c3dde27f52b45efb87612e5771af7fdbadab0b5efb",
+  "frontend_files": 277,
+  "backend_fixture_aggregate_sha256": "2a78f3ab684db4821388d6d3359d85cf071a37ad7a8e093481d065a4c6c14342",
+  "backend_fixture_files": 320,
+  "CommandPalette.tsx": "fe96373cf467bbfb",
+  "next.config.js": "a05946e8c2dd42c3",
+  "p20-palette-lifecycle.spec.ts": "5fb71efa9866f802"
+ },
+ "evidence": [
+  "docs/phase-reports/P20.md",
+  "docs/phase-reports/P20-evidence/r-p20-10-repair-20261109/REPORT.md",
+  "docs/phase-reports/P20-evidence/final-checks-r13/aggregate-ledger.json",
+  "docs/phase-reports/P20-evidence/final-checks-r15/",
+  "docs/phase-reports/P20-evidence/frontend-final-r15/",
+  "docs/phase-reports/P20-evidence/wall-clock-closure-20261108/REPORT.md"
+ ],
+ "closed": [
+  "R-P20-10"
+ ],
+ "retained_residuals": [
+  "R-P20-01 attestation is an operator trust act",
+  "R-P20-02 monitor consent protected by whole-store digests",
+  "R-P20-03 local capability reachable by any local process",
+  "R-P20-04 raw sqlite paths in accepted P05/P10 services",
+  "R-P20-05 lease wall-clock / worker slots",
+  "R-P20-06 reviews not examined (HTTP parsing, CSRF execution, fuzzing, static export)",
+  "R-P20-07..09 backup-root detect-on-use (pragmas, modes, serving-group window)",
+  "R-P20-11 clock simulation limits",
+  "R-P20-12 h1 focus checks / calendar exact day",
+  "new: R-P20-13 overlay confined to nav",
+  "new: R-P20-14 focus after Ctrl+K close and navigation",
+  "new: R-P20-15 no live regions / IME Escape",
+  "backup-storage trust boundary",
+  "8 moderate npm development-tool findings (historical 16 item open)"
+ ],
+ "still_blocked_or_untested": [
+  "production authentication and tenant isolation",
+  "licensed historical market data",
+  "real provider activation",
+  "external AI activation",
+  "legal and privacy approval",
+  "public deployment",
+  "human usability and screen-reader validation (NOT_TESTED_WITH_USERS)",
+  "real-market predictive and profitability validation",
+  "hosted CI (NOT_RUN)"
+ ],
+ "not_authorized": "P20 owner acceptance is NOT production release approval, NOT P21 authorization. No commit, push, deployment, migration, provider request, scan, notification or trade occurred.",
+ "next_phase": "P21 NOT_STARTED; STOP BEFORE P21"
+}

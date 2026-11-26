@@ -1,0 +1,25 @@
+{
+ "schema": "TR_PREREGISTRATION",
+ "candidate_version": "REV_FWD_v1",
+ "registered_utc": "2026-11-25T17:22:27+00:00",
+ "status": "PROSPECTIVE_RECORD (no forward record exists at registration; a pilot snapshot of 2026-11-25 informed coverage only, no return was read)",
+ "question": "Do free analyst-expectation revisions rank liquid-250 stocks by their next-20-session return on genuinely fresh weekly origins?",
+ "source": "Yahoo Finance analysis data via yfinance (eps_trend 0y current and 30daysAgo; eps_revisions 0y up/down last 30 days; earnings_estimate 0y numberOfAnalysts; recommendations 0m and -1m); owner authorisation 25 Nov 2026 for free official or unofficial sources",
+ "score": "REV = mean of the within-origin percentile ranks of the available components among scored names: rev30_0y = (EPS0y current - 30 days ago) / |30 days ago|; net_rev30_0y = (up - down last 30 days) / analysts; rec_change_1m = net buy share (strongBuy+buy-sell-strongSell)/total at 0m minus -1m. A name is scored only with >= 3 analysts (0y) and >= 1 component; others are recorded UNSCORED (never zero)",
+ "roster": "as-of liquid-250 members at the origin (app.forecast.pitroster.roster_at on exchange traded value, liquid_top 250, min_observed 120) with a finite exchange close at the origin",
+ "origin_and_grade": "origin = the last regular session of the ISO week; PROSPECTIVE only if the snapshot fetch and the complete issue are both before the next regular open (09:15 IST); otherwise LATE; any other session PILOT; one complete issue per origin (ISSUE_COMPLETE marker)",
+ "target": "log(exchange close at the 20th regular session after the origin x share multiplier / exchange open of the first regular session after it) (RANGE_IV_v1 scorer); unresolved outcomes recorded and excluded",
+ "evaluation": {
+  "when": "once, after 156 counted origins have matured (about three years; not before 2029-11-30)",
+  "primary": "mean within-origin Spearman IC of REV vs the realised target over counted origins (scored names); CLAIM if the conservative stack p (app.forecast.inference.conservative_stack, block 26) < 0.025 and the mean > 0",
+  "secondary_descriptive": [
+   "paired IC of (STACK_FWD_v1 rank + REV rank)/2 vs STACK_FWD_v1 rank alone on common names and origins",
+   "each component's IC",
+   "IC on names with >= 10 analysts"
+  ],
+  "power_stated_in_advance": "with the A1 per-origin uncertainty (SE ~0.0139 at 407 overlapping origins) power ~0.61 at a true IC 0.05 and ~0.27 at 0.03 for 156 origins; the incremental comparison over STACK is not powered",
+  "no_interim_look": "status shows counts only; no IC, loss or outcome is displayed or used before the evaluation"
+ },
+ "separation": "own journal (private-data/research/rev-fwd/); no other forward study is read or written; STACK_FWD_v1 forecasts are read only at evaluation",
+ "sha256": "39da05a86335cca2d53259513bdba04c5d291864ce7d2516d622a3ea5ac03ee5"
+}

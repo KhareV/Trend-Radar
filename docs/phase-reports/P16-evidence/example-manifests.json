@@ -1,0 +1,88 @@
+{
+  "watermark": "SYNTHETIC_EXAMPLE",
+  "code_hash": "66b48e06d717d294f650c6b69fd5cf0a37a3ff5561c788f58ec5891729e989ad",
+  "runtime": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pydantic": "2.14.2",
+    "python": "3.12.14",
+    "scipy": "1.18.1",
+    "sqlalchemy": "2.1.6"
+  },
+  "paper": {
+    "experiment_id": "exp_7f630654ba6302947d93ff6f",
+    "spec_hash": "7f630654ba6302947d93ff6f598ebc2f5c68678ac96680527a301a561381ff65",
+    "manifest_hash": "b01432e19c669d534624073fdb5b78b90f44f901d89f984903ad9c84424e4e3c",
+    "result_hash": "1850aff2162e32563ee9816ce5d8ee0930527dc34de8c8428fb9fe8ebce73bb0",
+    "datasets": [
+      {
+        "content_hash": "6884ea5aa60e49eef27fc15d8828c46b5dcbc3eb5143c139d00c3da9fcb871ed",
+        "dataset_id": "ds_ae88cc70a2b959db61ef6a94",
+        "kind": "BENCHMARK_BARS",
+        "manifest_hash": "9aafe6875e75b8df06e760470d316924a6bd8af3c615773db5f98cabb9beafd4",
+        "provider": "SYNTHETIC",
+        "rights_mode": "SYNTHETIC_ONLY",
+        "vintage": "bench-v1"
+      },
+      {
+        "content_hash": "b8aa463577a1eafd6f16d515cdc0edfeb7b85a8dcb2aa8fb334d4b109b9b0ba3",
+        "dataset_id": "ds_07296f76ee88f169ea294d3e",
+        "kind": "CORPORATE_ACTIONS",
+        "manifest_hash": "026079f49f59b589d95925b8f74754ceb0e4c44b4b6eb2d3994ff38732b5a3b4",
+        "provider": "SYNTHETIC",
+        "rights_mode": "SYNTHETIC_ONLY",
+        "vintage": "actions-v1"
+      },
+      {
+        "content_hash": "d58ec409c5b6c18091e8dafbc510aba3298f8c6583b6ece73e97d31fb531c297",
+        "dataset_id": "ds_c171e944ef7d5c58abcc4b8c",
+        "kind": "PRICE_BARS",
+        "manifest_hash": "f43cc1d83658008c7bba15b247c2a2aa4280db61709b5efb15de0d0856c3233c",
+        "provider": "SYNTHETIC",
+        "rights_mode": "SYNTHETIC_ONLY",
+        "vintage": "bars-v1"
+      },
+      {
+        "content_hash": "cdc0d2dd6d7771af0118af629f8403c5c70172ff3c13fc6f44317561b2385fbf",
+        "dataset_id": "ds_3d5ef63de05adeb98b51715e",
+        "kind": "SECURITY_MASTER",
+        "manifest_hash": "75b492393d168d2e34e336f9875647c557c11589de173e0037f93f97cb1b292e",
+        "provider": "SYNTHETIC",
+        "rights_mode": "SYNTHETIC_ONLY",
+        "vintage": "master-v1"
+      },
+      {
+        "content_hash": "2402dcfc7c2722a4741873a4fc1335a4c54484a66abc56d68d59844a8308a42f",
+        "dataset_id": "ds_2802b5601f9edc8f85751144",
+        "kind": "SESSIONS",
+        "manifest_hash": "0cf77d572672230361f2be5bdea2f395966bda20f1d2d0902418e153e575860f",
+        "provider": "SYNTHETIC",
+        "rights_mode": "SYNTHETIC_ONLY",
+        "vintage": "calendar-SYNTHETIC_WEEKDAY_ONLY"
+      },
+      {
+        "content_hash": "b336588385c1b054f46ea47e5d755bc6e3db960c19daa4aa024022954019dd96",
+        "dataset_id": "ds_ee01e8adb560d91657983043",
+        "kind": "UNIVERSE_MEMBERSHIP",
+        "manifest_hash": "8142ff8730bc4f883f3738b6e3f76a01d3a2800f79ed3bc005cbbcccec7910f3",
+        "provider": "SYNTHETIC",
+        "rights_mode": "SYNTHETIC_ONLY",
+        "vintage": "members-v1"
+      }
+    ],
+    "reproduction": {
+      "schema_version": "P16_V1",
+      "target": "TEST",
+      "reproducible": true,
+      "match": true,
+      "stored_hash": "1850aff2162e32563ee9816ce5d8ee0930527dc34de8c8428fb9fe8ebce73bb0",
+      "recomputed_hash": "1850aff2162e32563ee9816ce5d8ee0930527dc34de8c8428fb9fe8ebce73bb0"
+    }
+  },
+  "factor": {
+    "experiment_id": "exp_99017616e0f560b85c9e5ed8",
+    "spec_hash": "99017616e0f560b85c9e5ed819e4b4039a9a2dcd4606829614d40da17b0ae320",
+    "manifest_hash": "e0f05c18632e81013af2089900d8c36a1711c9b007248c01526e6d8f4bde49cc",
+    "result_hash": "8a0265d84c2eb742dab4169ed2145f92dbcbb0c795e59610eef2357685546faa"
+  }
+}

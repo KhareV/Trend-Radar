@@ -1,0 +1,85 @@
+{
+ "schema_version": "P21_V1",
+ "candidate_id": "WORKTREE-b85c6b0868ed78af",
+ "generated_at": "2026-11-10T00:21:31.842954Z",
+ "runbooks": [
+  {
+   "path": "docs/OPERATIONS_RUNBOOK.md",
+   "sha256": "80ff16aa5fe2acf3f95ff7bbf98efaf85c8547d6abb1dd966719d1856f41832c",
+   "synthetic": false
+  },
+  {
+   "path": "docs/RELEASE_CHECKLIST.md",
+   "sha256": "6d091cd5d7b797006e771c0c3f8d377321db34275d1dfa29a91011c1173251b6",
+   "synthetic": false
+  },
+  {
+   "path": "docs/REGULATORY_AND_PRIVACY_READINESS.md",
+   "sha256": "7b08e93c0375b3e1295b8861fbb2d1958fdef0a9023aacbe5d3c13ebe7248369",
+   "synthetic": false
+  },
+  {
+   "path": "docs/PRODUCT_VALIDATION.md",
+   "sha256": "3c23efb11af0ad0c1570df337f0c3668593ddf59aea99f5fe63c040382832521",
+   "synthetic": false
+  }
+ ],
+ "limitations": [
+  "Every dataset is synthetic; no real source has an allowed use.",
+  "Fixture capability is not production authentication or tenant isolation.",
+  "Experimental research output is synthetic-only and UNVERIFIED for inference.",
+  "Hosted CI has not run.",
+  "Human and assistive-technology validation not performed."
+ ],
+ "unapproved_actions": [
+  "deployment",
+  "production migration",
+  "scheduler/scan activation",
+  "real provider or AI activation",
+  "public data distribution",
+  "notifications"
+ ],
+ "owner_next_steps": [
+  "AI.BUDGET.APPROVAL [UNKNOWN] — No budget approved.",
+  "AI.PRIVACY.REVIEW [UNKNOWN] — No privacy review.",
+  "AI.PROVIDER.APPROVAL [UNKNOWN] — No AI provider is approved; a mock adapter is not a provider.",
+  "AI.RIGHTS.THIRD_PARTY_PROCESSING [UNKNOWN] — No source grants third-party AI processing rights.",
+  "CORE.HUMAN.ASSISTIVE_TECH [UNKNOWN] — NOT_TESTED_WITH_USERS.",
+  "CORE.HUMAN.USER_VALIDATION [UNKNOWN] — HUMAN_USER_VALIDATION is NOT_RUN: no participants.",
+  "CORE.LEGAL.REGULATORY_CLASSIFICATION [UNKNOWN] — No counsel determination exists.",
+  "CORE.OPS.DEPLOYMENT_APPROVAL [UNKNOWN] — No deployment target, account or approval exists.",
+  "CORE.PHASE.P21 [UNKNOWN] — No signed owner acceptance of P21 for this candidate.",
+  "CORE.PRIVACY.DPDP_ASSESSMENT [UNKNOWN] — No privacy assessment exists.",
+  "CORE.RATIFY.EARLY_PHASES [UNKNOWN] — P00-P15 lack signed or machine-checkable receipts.",
+  "CORE.RIGHTS.REAL_SOURCE_LICENSES [UNKNOWN] — No real source has any allowed use; yfinance/NSE are UNKNOWN or REQUIRES_APPROVAL.",
+  "CORE.SECURITY.AUTH_TENANCY [UNKNOWN] — No production principal or tenant isolation exists; fixture capability only.",
+  "CORE.TECH.HOSTED_CI [UNKNOWN] — Hosted CI has never run for this tree; no CI owner attestation exists.",
+  "FULL.LEGAL.RESEARCH_CLAIMS [UNKNOWN] — No counsel determination.",
+  "FULL.RESEARCH.EMPIRICAL_VALIDATION [UNKNOWN] — No empirical validation on real data.",
+  "FULL.RIGHTS.HISTORICAL_LICENSE [UNKNOWN] — No licensed historical dataset exists; every replay is a synthetic fixture."
+ ],
+ "outstanding_approvals": [
+  "AI.BUDGET.APPROVAL [UNKNOWN] — No budget approved.",
+  "AI.PRIVACY.REVIEW [UNKNOWN] — No privacy review.",
+  "AI.PROVIDER.APPROVAL [UNKNOWN] — No AI provider is approved; a mock adapter is not a provider.",
+  "AI.RIGHTS.THIRD_PARTY_PROCESSING [UNKNOWN] — No source grants third-party AI processing rights.",
+  "CORE.HUMAN.ASSISTIVE_TECH [UNKNOWN] — NOT_TESTED_WITH_USERS.",
+  "CORE.HUMAN.USER_VALIDATION [UNKNOWN] — HUMAN_USER_VALIDATION is NOT_RUN: no participants.",
+  "CORE.LEGAL.REGULATORY_CLASSIFICATION [UNKNOWN] — No counsel determination exists.",
+  "CORE.OPS.DEPLOYMENT_APPROVAL [UNKNOWN] — No deployment target, account or approval exists.",
+  "CORE.PHASE.P21 [UNKNOWN] — No signed owner acceptance of P21 for this candidate.",
+  "CORE.PRIVACY.DPDP_ASSESSMENT [UNKNOWN] — No privacy assessment exists.",
+  "CORE.RATIFY.EARLY_PHASES [UNKNOWN] — P00-P15 lack signed or machine-checkable receipts.",
+  "CORE.RIGHTS.REAL_SOURCE_LICENSES [UNKNOWN] — No real source has any allowed use; yfinance/NSE are UNKNOWN or REQUIRES_APPROVAL.",
+  "CORE.SECURITY.AUTH_TENANCY [UNKNOWN] — No production principal or tenant isolation exists; fixture capability only.",
+  "CORE.TECH.HOSTED_CI [UNKNOWN] — Hosted CI has never run for this tree; no CI owner attestation exists.",
+  "FULL.LEGAL.RESEARCH_CLAIMS [UNKNOWN] — No counsel determination.",
+  "FULL.RESEARCH.EMPIRICAL_VALIDATION [UNKNOWN] — No empirical validation on real data.",
+  "FULL.RIGHTS.HISTORICAL_LICENSE [UNKNOWN] — No licensed historical dataset exists; every replay is a synthetic fixture."
+ ],
+ "tier_status": {
+  "CORE": "NOT_ELIGIBLE",
+  "FULL_RESEARCH": "NOT_ELIGIBLE",
+  "AI_ENABLED": "NOT_ELIGIBLE"
+ }
+}

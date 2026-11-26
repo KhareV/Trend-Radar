@@ -1,0 +1,50 @@
+{
+ "schema": "TR_LONG_PREREG_V13_DISTRIBUTION",
+ "registered_utc": "2026-11-21T14:11:55+00:00",
+ "registered_before": "any quantile forecast, pinball loss, coverage or width of any model of this study had been computed (the v9 risk study and its saved ridge/EWMA/HAR variance forecasts are reused; no return-distribution quantity existed)",
+ "grade": "EXPLORATORY_HISTORICAL: 2012-2026 development data on the survivorship-reduced historical panel; a result here can at most make the model 'research-visible with evidence', never a validated label",
+ "question": "For one named stock and the stated entry and exit, what 20-session return distribution is supported, and does a risk-scaled interval forecast beat the stock's own trailing history after the registered scoring rules?",
+ "target": {
+  "id": "Y_EXEC_LOG_v1",
+  "definition": "log( exchange-adjusted close(t+20) / exchange-adjusted open(t+1) ) for origin session t: entry at the next session's open, exit at the close of the 20th session after the origin (the executable target of execsim.py, converted to log units so quantiles map exactly to simple returns by exp(q) - 1)",
+  "units": "natural-log return over the holding period; shown on screen as a percentage return"
+ },
+ "panel": "private-data/research/pit/panel.npz (ended listings included; residual defects per PIT_PANEL_AUDIT.md); ALL and PIT250 as-of universes; weekly origins 2012-01 to the last origin with 21 later sessions; windows with an absolute daily log return above riskfeat.CAP inside the window (t-20..t+21) are 'unclean' (unresolved corporate-action artefacts): the PRIMARY evaluation uses clean windows, the all-windows evaluation is reported beside it",
+ "quantile_levels": [
+  0.05,
+  0.25,
+  0.5,
+  0.75,
+  0.95
+ ],
+ "models": {
+  "D_RISK": "median-centred scale model: Q_q = sigma_hat * z_q where sigma_hat = sqrt(20 * v_hat), v_hat the RIDGE_RISK forecast of the next-20-session mean squared daily log return (riskshadow.fit_risk / predict_risk, frozen ALPHA, refit every 63 sessions on matured origins only), and z_q the pooled empirical quantiles of Y / sigma_hat over the matured training rows of the same refit",
+  "D_EWMA": "identical but with the EWMA variance forecast (control: does the ridge risk model add anything over EWMA?)",
+  "B_POOL": "the pooled unconditional empirical quantiles of Y over the matured training rows (no stock-specific scale)",
+  "B_HIST": "the stock's OWN trailing empirical quantiles of its matured 20-session log returns, every 5th session inside the trailing 756 sessions ending 22 sessions before the origin, requiring at least 60 observations (the 'historical baseline')",
+  "B_ZERO_POINT": "point forecast 0 (zero return) for the median-error comparison"
+ },
+ "maturity": "a training or history window j is used at origin t only if j + 21 + 1 <= t (the label of j has ended and one session of embargo has passed); fits use no later information",
+ "common_observations": "every model is scored on the same (origin, stock) observations: eligible in the universe, clean window, finite outcome, and finite forecasts of all four models (B_HIST needs >= 60 history observations); coverage of this set over the eligible set and the share of unresolved (ended-listing) outcomes are reported",
+ "metrics": {
+  "primary": "M1: per-origin mean pinball loss averaged over the five quantile levels (lower is better), paired against B_HIST by origin; d_t = L_hist - L_model (positive = model better); relative improvement = mean(d)/mean(L_hist)",
+  "calibration": "empirical coverage of the central 90% interval [q05,q95] and the central 50% interval [q25,q75], pooled and by calendar year; mean width of the 90% interval",
+  "median_error": "mean absolute error of the model median against the realised log return, versus the zero-return point forecast and versus B_HIST's median (paired, per origin)",
+  "secondary": "pinball by level; against D_EWMA and B_POOL; all-windows evaluation; ALL and PIT250 separately"
+ },
+ "margin": {
+  "practical_improvement": "a relative mean-pinball reduction of at least 1.0% against B_HIST",
+  "justification": "development facts: the ridge risk model cut the QLIKE loss by about 24% against EWMA and 9% against HAR on variance, so a sharper, correctly calibrated scale should be able to remove a visible share of interval loss; below 1% an improvement is smaller than the difference between two reasonable history lengths of the baseline itself (to be reported as the baseline-window sensitivity) and has no practical meaning for a user choosing a risk budget"
+ },
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE (never a validated label)": "for D_RISK against B_HIST in BOTH universes: (1) relative improvement >= 1.0%; (2) conservative stack p < 0.025 (Bonferroni over the 2 primary tests) with the size gate OK; (3) share of origins improved > 0.55 and calendar years improved >= 60%; (4) pooled coverage of the 90% interval within [0.87, 0.93] and of the 50% interval within [0.45, 0.55], and the 90% coverage within +-0.05 of nominal in at least 80% of calendar years; (5) the interval is not trivially wide: its mean 90% width is not larger than that of B_HIST. All five or not supportive.",
+  "FUTILE": "the one-sided 95% upper bound of the relative improvement against B_HIST is below 1.0% in both universes",
+  "MISCALIBRATED": "criterion (4) fails whatever the pinball result",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable effect"
+ },
+ "probability_outputs": "NOT part of this study: the probability of an up move or of beating a benchmark stays UNAVAILABLE (earlier Track B calibration slope about 0.1) until a separately registered, training-only calibrated event forecast beats a rolling base-rate forecast on Brier score and calibration",
+ "multiplicity": "two primary tests (one per universe), Bonferroni 0.025 inside this study; global development ledger family 405 + 2 = 407",
+ "confirmation": "none: prospective quantile forecasts will be journaled (candidate version DIST_RISK_v1) and scored when matured; only a later, hash-registered evaluation with a fixed endpoint can carry a validated label",
+ "not_run": "conditional-location models (the median is the pooled standardised median, not a return forecast), downside-specific or skewed distributions beyond the empirical standardised quantiles, intraday data, event-dependent scale (earnings or news dates), dependence between stocks",
+ "sha256_of_body_without_hash": "261221d4d7a907f0c97fa0ca12b7e9329e969fa45e44d5415697f3cc8e0957b2"
+}

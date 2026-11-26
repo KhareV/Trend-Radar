@@ -1,0 +1,30 @@
+[
+  {
+    "gate": "legacy",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.config.ts",
+      "--output=/tmp/tr-p18-browser-legacy"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "exit_code": 0,
+    "seconds": 55.48
+  },
+  {
+    "gate": "v2",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-browser.config.ts",
+      "--output=/tmp/tr-p18-browser-v2"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "exit_code": 0,
+    "seconds": 222.39
+  }
+]

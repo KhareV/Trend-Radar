@@ -1,0 +1,14 @@
+# Analysis plan (fixed before data collection)
+
+Computed only by `tools/p21_study_analyze.py` from `recording-sheet.csv`. Every figure carries its denominator; nothing is a population estimate; there are no p-values.
+
+* **Eligible rows:** `participant_type = HUMAN`, a valid anonymous ID, a `consent_id` + `session_id` that match a row of `consent-register.csv` (with a moderator ID), valid numbers (seconds 0–4 h, counts ≥ 0, confidence an integer 1–7), valid grades, and a unique (participant, task) pair. Everything else is *rejected and counted by reason*, never analysed. The tool cannot prove humanity; an independent audit of raw records is required (see README).
+* **Task completion:** unaided / prompted / incomplete counts per task over the participants who attempted it.
+* **Time:** median seconds over *completed* attempts, and separately over UNAIDED attempts only (a PROMPTED time includes the hint wait), with n. Errors are reported as a total and per attempt.
+* **Errors / navigation failures:** total and per attempt.
+* **Comprehension:** correct / partial / incorrect counts for missingness, provenance, uncertainty and synthetic-vs-real, per task.
+* **Confidence:** median 1-7 and the count of participants who rated; report next to comprehension so over-confidence with wrong answers is visible.
+* **Segments:** by role and by input method (keyboard, screen reader, touch); suppress a segment with fewer than 2 participants.
+* **Accessibility issues:** list verbatim with participant and task.
+* **Baseline:** P00/P06 recorded none. The tool prints `BASELINE: NONE_RECORDED` and does not compute any difference.
+* **Status:** `NOT_RUN` (0 eligible participants), `DIAGNOSTIC_ONLY` (anything less than six participants who each have at least three eligible task rows), `COMPLETED_SMALL_SAMPLE` (at least six such participants). Free-text notes are never scanned for simulation wording; rows whose notes mention it are kept and listed for the auditor. Accessibility issues are printed only for participants whose register entry has `quotes_ok = YES`. Confidence is reported beside comprehension per task; a per-participant cross-tab is an analysis step for the auditor, not a tool output. **The analyser output is always `audit_status: UNAUDITED`.** The independent audit of the raw records and the analyser run must finish, and be signed in the `CORE.HUMAN.USER_VALIDATION` approval, before the 90-day destruction date (the register is destroyed with the raw notes, after which the sheet can no longer be re-analysed or audited); keep the analysis output. Only non-INCOMPLETE rows count toward the "three tasks" coverage. Six participants with three tasks each is a plumbing threshold for the analysis to be meaningful at all, not coverage of tasks T1-T12 and K. None of these approves anything; the `CORE.HUMAN.USER_VALIDATION` gate needs a signed independent approval.

@@ -1,0 +1,457 @@
+{
+ "schema_version": "P21_V1",
+ "gates": [
+  {
+   "gate_id": "CORE.PHASE.P00",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P00",
+   "criterion": "P00 (evidence baseline) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P00 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P01",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P01",
+   "criterion": "P01 (rights and identity master) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P01 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P02",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P02",
+   "criterion": "P02 (market data and PIT adjustments) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P02 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P03",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P03",
+   "criterion": "P03 (atomic scan publication) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P03 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P04",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P04",
+   "criterion": "P04 (quantitative integrity) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P04 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P05",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P05",
+   "criterion": "P05 (v2 serving, snapshot, offline) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P05 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P06",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P06",
+   "criterion": "P06 (design, accessibility, outcome protocol) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P06 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P07",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P07",
+   "criterion": "P07 (market and sector intelligence) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P07 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P08",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P08",
+   "criterion": "P08 (advanced screener) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P08 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P09",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P09",
+   "criterion": "P09 (stock evidence, risk, comparison) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P09 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P10",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P10",
+   "criterion": "P10 (rights-aware source ingestion) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P10 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P11",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P11",
+   "criterion": "P11 (events and normalized facts) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P11 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P12",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P12",
+   "criterion": "P12 (company intelligence) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P12 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P13",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P13",
+   "criterion": "P13 (macro and relationship intelligence) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P13 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P14",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P14",
+   "criterion": "P14 (watchlists, catalysts, alerts) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P14 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P20",
+   "tier": "CORE",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P20",
+   "criterion": "P20 (operational hardening) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P20 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "FULL.PHASE.P15",
+   "tier": "FULL_RESEARCH",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P15",
+   "criterion": "P15 (point-in-time archive and replay) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P15 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "FULL.PHASE.P16",
+   "tier": "FULL_RESEARCH",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P16",
+   "criterion": "P16 (research laboratory) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P16 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "FULL.PHASE.P17",
+   "tier": "FULL_RESEARCH",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P17",
+   "criterion": "P17 (event studies) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P17 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "FULL.PHASE.P18",
+   "tier": "FULL_RESEARCH",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P18",
+   "criterion": "P18 (candidate models) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P18 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "AI.PHASE.P19",
+   "tier": "AI_ENABLED",
+   "kind": "PHASE_ACCEPTANCE",
+   "phase": "P19",
+   "criterion": "P19 (governed AI copilot) is recorded OWNER_ACCEPTED in the progress register and its recorded evidence digests still match.",
+   "blocker": "P19 acceptance record missing, altered or not accepted."
+  },
+  {
+   "gate_id": "CORE.PHASE.P21",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "The owner personally accepts P21 for this exact candidate digest; a self-generated report cannot create this acceptance.",
+   "required_roles": [
+    "OWNER"
+   ],
+   "expiry_required": false,
+   "blocker": "No signed owner acceptance of P21 for this candidate.",
+   "bind_manifest": true
+  },
+  {
+   "gate_id": "CORE.RATIFY.EARLY_PHASES",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "The owner ratifies the P00-P15 acceptance records, which exist only as register rows and report text without machine-checkable receipts.",
+   "required_roles": [
+    "OWNER"
+   ],
+   "expiry_required": false,
+   "blocker": "P00-P15 lack signed or machine-checkable receipts.",
+   "bind_manifest": true
+  },
+  {
+   "gate_id": "CORE.TECH.CANDIDATE_IDENTITY",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "The working-tree candidate manifest is deterministic, secret-free, and reproduces byte-for-byte in an isolated directory that passes meaningful tests.",
+   "evidence_requires": {
+    "isolated_reproduction": true
+   },
+   "blocker": "Isolated candidate reproduction evidence missing for this digest."
+  },
+  {
+   "gate_id": "CORE.TECH.BACKEND_SUITE",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "The complete backend suite passes against this exact candidate digest.",
+   "evidence_requires": {},
+   "blocker": "Backend suite evidence missing or failing for this digest."
+  },
+  {
+   "gate_id": "CORE.TECH.FRONTEND_GATES",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "Frontend unit, lint, TypeScript, default and flag-combination builds pass against this digest.",
+   "evidence_requires": {},
+   "blocker": "Frontend gate evidence missing or failing."
+  },
+  {
+   "gate_id": "CORE.TECH.BROWSER_MATRIX",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "All browser suites, keyboard and automated accessibility checks pass at 390, 768, 1024 and 1440 px.",
+   "evidence_requires": {},
+   "blocker": "Browser matrix evidence missing or failing."
+  },
+  {
+   "gate_id": "CORE.TECH.USER_JOURNEYS",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "The eleven cross-product journeys pass against the real routes and a disposable synthetic backend.",
+   "evidence_requires": {},
+   "blocker": "Journey evidence missing or failing."
+  },
+  {
+   "gate_id": "CORE.TECH.SCIENTIFIC_INTEGRITY",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "Quantitative and contextual integrity checks (legacy_v1, missingness, PIT, claims, warnings) pass.",
+   "evidence_requires": {},
+   "blocker": "Scientific integrity evidence missing or failing."
+  },
+  {
+   "gate_id": "CORE.TECH.RELEASE_DRILLS",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "Staged migration, failed migration, corrupt manifest/backup, rights revocation, last-good recovery and rollback drills pass.",
+   "evidence_requires": {},
+   "blocker": "Release drill evidence missing or failing."
+  },
+  {
+   "gate_id": "CORE.TECH.DEPENDENCY_AUDIT",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "Python and npm production advisories are zero for this candidate; development-tool findings are recorded.",
+   "evidence_requires": {},
+   "blocker": "Dependency audit evidence missing."
+  },
+  {
+   "gate_id": "CORE.TECH.INDEPENDENT_REVIEW",
+   "tier": "CORE",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "Independent security, quantitative, UX and release-gate reviews completed without open mandatory defects.",
+   "evidence_requires": {},
+   "blocker": "Independent review incomplete or interrupted."
+  },
+  {
+   "gate_id": "CORE.TECH.HOSTED_CI",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "A hosted CI run of this exact candidate passed; the CI owner attests it with the run URL and artifact hashes attached as evidence (a local run, or a self-set flag, never satisfies this gate).",
+   "blocker": "Hosted CI has never run for this tree; no CI owner attestation exists.",
+   "required_roles": [
+    "OPERATOR"
+   ],
+   "expiry_required": true
+  },
+  {
+   "gate_id": "CORE.RIGHTS.REAL_SOURCE_LICENSES",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Every real source used by CORE has a written licence for retrieval, retention, display, derived calculation and the intended public distribution.",
+   "required_roles": [
+    "LICENSOR"
+   ],
+   "expiry_required": true,
+   "blocker": "No real source has any allowed use; yfinance/NSE are UNKNOWN or REQUIRES_APPROVAL."
+  },
+  {
+   "gate_id": "CORE.SECURITY.AUTH_TENANCY",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Production authentication, authorization and tenant isolation are implemented and independently tested for the intended exposure.",
+   "required_roles": [
+    "SECURITY_OFFICER"
+   ],
+   "expiry_required": true,
+   "blocker": "No production principal or tenant isolation exists; fixture capability only."
+  },
+  {
+   "gate_id": "CORE.LEGAL.REGULATORY_CLASSIFICATION",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Qualified Indian counsel has classified rankings, alerts and research-style outputs under current SEBI regulation for the intended offering.",
+   "required_roles": [
+    "COUNSEL"
+   ],
+   "expiry_required": true,
+   "blocker": "No counsel determination exists."
+  },
+  {
+   "gate_id": "CORE.PRIVACY.DPDP_ASSESSMENT",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Privacy and data-protection assessment (DPDP Act/Rules provisions in force, consent, retention, deletion, processors, breach response) is completed for the actual data flows.",
+   "required_roles": [
+    "COUNSEL",
+    "DPO"
+   ],
+   "expiry_required": true,
+   "blocker": "No privacy assessment exists."
+  },
+  {
+   "gate_id": "CORE.OPS.DEPLOYMENT_APPROVAL",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Named owner and operator approve the specific production deployment, scheduler activation and rollback plan for this candidate.",
+   "required_roles": [
+    "OWNER",
+    "OPERATOR"
+   ],
+   "expiry_required": true,
+   "blocker": "No deployment target, account or approval exists.",
+   "bind_manifest": true
+  },
+  {
+   "gate_id": "CORE.HUMAN.USER_VALIDATION",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "A representative, consented task study using the P00/P06 protocol was run and independently reviewed.",
+   "required_roles": [
+    "RESEARCH_VALIDATOR"
+   ],
+   "expiry_required": true,
+   "blocker": "HUMAN_USER_VALIDATION is NOT_RUN: no participants."
+  },
+  {
+   "gate_id": "CORE.HUMAN.ASSISTIVE_TECH",
+   "tier": "CORE",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Assistive-technology (screen reader, zoom) validation by people was completed.",
+   "required_roles": [
+    "ACCESSIBILITY_AUDITOR"
+   ],
+   "expiry_required": true,
+   "blocker": "NOT_TESTED_WITH_USERS."
+  },
+  {
+   "gate_id": "FULL.RIGHTS.HISTORICAL_LICENSE",
+   "tier": "FULL_RESEARCH",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Licensed point-in-time historical data with explicit backtest and derived-result rights covers every research feature exposed.",
+   "required_roles": [
+    "LICENSOR"
+   ],
+   "expiry_required": true,
+   "blocker": "No licensed historical dataset exists; every replay is a synthetic fixture."
+  },
+  {
+   "gate_id": "FULL.RESEARCH.EMPIRICAL_VALIDATION",
+   "tier": "FULL_RESEARCH",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Independent empirical validation on licensed data supports each research claim presented; synthetic backtests do not count.",
+   "required_roles": [
+    "RESEARCH_VALIDATOR"
+   ],
+   "expiry_required": true,
+   "blocker": "No empirical validation on real data."
+  },
+  {
+   "gate_id": "FULL.LEGAL.RESEARCH_CLAIMS",
+   "tier": "FULL_RESEARCH",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Counsel approves the presentation of historical research, event studies and candidate models.",
+   "required_roles": [
+    "COUNSEL"
+   ],
+   "expiry_required": true,
+   "blocker": "No counsel determination."
+  },
+  {
+   "gate_id": "FULL.TECH.RESEARCH_REGRESSIONS",
+   "tier": "FULL_RESEARCH",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "P15-P18 research, trial-registration, locked-window and model-kill regressions pass against this digest.",
+   "evidence_requires": {},
+   "blocker": "Research regression evidence missing."
+  },
+  {
+   "gate_id": "AI.RIGHTS.THIRD_PARTY_PROCESSING",
+   "tier": "AI_ENABLED",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Each source used by the copilot has written permission for third-party AI processing.",
+   "required_roles": [
+    "LICENSOR"
+   ],
+   "expiry_required": true,
+   "blocker": "No source grants third-party AI processing rights."
+  },
+  {
+   "gate_id": "AI.PROVIDER.APPROVAL",
+   "tier": "AI_ENABLED",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "A named provider, contract, data-processing terms, credentials custody and region are approved.",
+   "required_roles": [
+    "OWNER",
+    "SECURITY_OFFICER"
+   ],
+   "expiry_required": true,
+   "blocker": "No AI provider is approved; a mock adapter is not a provider."
+  },
+  {
+   "gate_id": "AI.PRIVACY.REVIEW",
+   "tier": "AI_ENABLED",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "Privacy review of question/context handling, retention and cross-border transfer for the chosen provider is completed.",
+   "required_roles": [
+    "DPO",
+    "COUNSEL"
+   ],
+   "expiry_required": true,
+   "blocker": "No privacy review."
+  },
+  {
+   "gate_id": "AI.BUDGET.APPROVAL",
+   "tier": "AI_ENABLED",
+   "kind": "EXTERNAL_APPROVAL",
+   "criterion": "A spend budget and cut-off are approved by the owner.",
+   "required_roles": [
+    "OWNER"
+   ],
+   "expiry_required": true,
+   "blocker": "No budget approved."
+  },
+  {
+   "gate_id": "AI.TECH.NO_AI_AND_BUDGET_OFF",
+   "tier": "AI_ENABLED",
+   "kind": "TECHNICAL_EVIDENCE",
+   "criterion": "The product works with AI disabled, refuses with budget unavailable, and no adapter activates from credentials alone.",
+   "evidence_requires": {},
+   "blocker": "AI-off evidence missing."
+  }
+ ]
+}

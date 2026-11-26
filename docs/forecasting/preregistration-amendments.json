@@ -1,0 +1,53 @@
+{
+ "schema": "TR_HINDCAST_PREREG_AMENDMENTS_V1",
+ "amendments": [
+  {
+   "id": "D1",
+   "registered_utc": "2026-11-18T18:06:22+00:00",
+   "made_before": "any portfolio or IC result was computed",
+   "change": "economic simulation basis: trades at open(t+1) and each period runs open(t+1) -> open(t+1+H), instead of exit at close(t+H)",
+   "reason": "an exit at close(t+H) combined with keeping names that are re-selected is not executable: the re-selection decision is made after that same close. Trading everything at the next open is the executable, consistent basis; the statistical label stays close(t+1)->close(t+1+H) and the proxy label open(t+1)->close(t+H) is still reported as a separate IC.",
+   "effect_on_outcomes": "none known: no result existed"
+  },
+  {
+   "id": "D2",
+   "registered_utc": "2026-11-18T18:06:22+00:00",
+   "made_before": "any result was computed",
+   "change": "estimator penalties are applied to standardised features and target (ridge lam=1.0 on unit-variance columns; elastic net alpha=0.05, l1=0.5 on the standardised objective)",
+   "reason": "the preregistration listed the numbers but not the scale they apply to; rank features have variance 1/12, so unstandardised penalties would be arbitrary",
+   "effect_on_outcomes": "none known"
+  },
+  {
+   "id": "D3",
+   "registered_utc": "2026-11-18T18:16:55+00:00",
+   "made_before": "the repaired re-run; the first results had already been seen",
+   "change": "the shuffled-label negative control shuffles globally across all pooled training rows, not within each training date",
+   "reason": "a global shuffle is the stronger no-information null; within-date shuffling would keep the date structure",
+   "effect_on_outcomes": "none known (disclosed by the independent review)"
+  },
+  {
+   "id": "D4",
+   "registered_utc": "2026-11-18T18:16:55+00:00",
+   "made_before": "the repaired re-run",
+   "change": "HAC lag floor is 1 origin (not ceil(H/5)-1 = 0 at H5)",
+   "reason": "conservative",
+   "effect_on_outcomes": "none"
+  },
+  {
+   "id": "D5",
+   "registered_utc": "2026-11-18T18:16:55+00:00",
+   "made_before": "the repaired re-run",
+   "change": "POST-RESULT repair after the first results were visible: (a) Holm now runs on the larger of the HAC p and the worst thinned non-overlapping p, because the review showed HAC alone is 16% oversized in this design; (b) the family counts unevaluable cells and the 18 earlier same-data ledger tests as p=1; (c) p-values are withheld below 6 independent blocks; (d) simulation: last full period kept, rebalances snap to real origins, no overdraft, final liquidation and exit costs charged, no filter on the t+1 open",
+   "reason": "independent quantitative review findings M1-M5",
+   "effect_on_outcomes": "makes inference more conservative; the earlier displayed HAC/Holm numbers (e.g. 0.00098 for MOM63 at 20 sessions) are SUPERSEDED and must not be quoted"
+  },
+  {
+   "id": "D6",
+   "registered_utc": "2026-11-18T18:16:55+00:00",
+   "made_before": "the repaired re-run",
+   "change": "disclosure: baselines are evaluated only on origins that also have 8 matured training origins (a common sample for fair comparison); this restricts H20 to 12 origins (2026-07-20 to 2026-10-05) and MOM63's H20 IC there (0.069) differs from the 0.018 of the earlier full-history ledger; Track B logistic penalty is effectively negligible with thousands of pooled rows (calibration is reported as failing)",
+   "reason": "review disclosure",
+   "effect_on_outcomes": "none"
+  }
+ ]
+}

@@ -6,10 +6,10 @@ import { fmtINR, fmtPct } from "@/lib/format";
 interface Props { stock: StockDetail; }
 
 function CheckIcon({ pass }: { pass: boolean | null }) {
-  if (pass === null) return <CircleHelp className="h-3.5 w-3.5 text-muted" />;
+  if (pass === null) return <CircleHelp aria-hidden="true" className="h-3.5 w-3.5 text-muted" />;
   return pass
-    ? <Check className="h-3.5 w-3.5 text-bull" strokeWidth={2.5} />
-    : <X className="h-3.5 w-3.5 text-bear" strokeWidth={2.5} />;
+    ? <Check aria-hidden="true" className="h-3.5 w-3.5 text-bull" strokeWidth={2.5} />
+    : <X aria-hidden="true" className="h-3.5 w-3.5 text-bear" strokeWidth={2.5} />;
 }
 
 function SignalBadge({ label }: { label: string }) {
@@ -68,13 +68,15 @@ export default function SetupPanel({ stock }: Props) {
               <span className={pass === true ? "text-text" : "text-muted"}>
                 {criterion}
               </span>
+              <span className="sr-only">{pass == null ? "Unavailable" : pass ? "Pass" : "Fail"}</span>
             </li>
           ))}
+          {Object.keys(tt).length === 0 && <li className="text-sm text-muted">Criterion evidence unavailable</li>}
         </ul>
         <div className="mt-3 flex items-center gap-2.5 border-t border-border pt-3">
           <CheckIcon pass={stock.trend_template_pass} />
           <span className="text-sm font-medium">
-            {stock.trend_template_pass ? "All criteria met" : "Some criteria not met"}
+            {stock.trend_template_pass == null ? "Trend Template result unavailable" : stock.trend_template_pass ? "All criteria met" : "Some criteria not met"}
           </span>
         </div>
       </div>
@@ -87,8 +89,8 @@ export default function SetupPanel({ stock }: Props) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
           <div className="flex items-center gap-1.5">
             <span className="text-muted">Detected:</span>
-            <CheckIcon pass={stock.vcp_detected ?? false} />
-            <span>{stock.vcp_detected ? "Yes" : "No"}</span>
+            <CheckIcon pass={stock.vcp_detected} />
+            <span>{stock.vcp_detected == null ? "Unavailable" : stock.vcp_detected ? "Yes" : "No"}</span>
           </div>
           {stock.vcp_contractions != null && (
             <div>
@@ -109,6 +111,8 @@ export default function SetupPanel({ stock }: Props) {
                 <span className="badge badge-warn">
                   Cleared — {fmtPct(pivotDistance, 0, false)} above entry
                 </span>
+              ) : stock.last_price == null ? (
+                <span className="text-xs text-muted">Current price unavailable; pivot comparison withheld</span>
               ) : (
                 <span className="text-xs text-muted">
                   (potential entry above this level on volume)
@@ -129,17 +133,17 @@ export default function SetupPanel({ stock }: Props) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <SetupCard
           title="Pocket Pivot"
-          active={stock.pocket_pivot ?? false}
+          active={stock.pocket_pivot}
           desc="Up-day volume exceeds highest down-day vol in prior 10 sessions."
         />
         <SetupCard
           title="Volume Surge"
-          active={stock.volume_surge ?? false}
+          active={stock.volume_surge}
           desc="Today's volume ≥ 1.5× the 20-day average."
         />
         <SetupCard
           title="Mansfield Stage 2"
-          active={stock.mansfield_stage2 ?? false}
+          active={stock.mansfield_stage2}
           desc={`Advancing above rising 30-week MA. Mansfield RS: ${stock.mansfield_rs?.toFixed(2) ?? "—"}`}
         />
       </div>
@@ -147,24 +151,25 @@ export default function SetupPanel({ stock }: Props) {
   );
 }
 
-function SetupCard({ title, active, desc }: { title: string; active: boolean; desc: string }) {
+/** The saved v1 records store these flags as SQLite booleans, 0 or 1 (null = unavailable); every other reader tests them by truthiness. A strict `=== true`
+ * here once labelled every recorded 1 (for example 199 Mansfield Stage 2 stocks in the 20 Nov 2026 scan) "Not present" while tinting the card as active. */
+function SetupCard({ title, active: raw, desc }: { title: string; active: boolean | 0 | 1 | null | undefined; desc: string }) {
+  const active = raw == null ? null : Boolean(raw);
   return (
-    <div className={clsx(
+    <div data-testid={`setup-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} data-state={active === null ? "unavailable" : active ? "present" : "not-present"} className={clsx(
       "rounded-lg border p-3",
       active ? "border-bull/30 bg-bull/5" : "border-border bg-surface"
     )}>
       <div className="mb-1 flex items-center gap-1.5">
-        {active
+        {active === true
           ? <Check className="h-3.5 w-3.5 text-bull" strokeWidth={2.5} />
-          : <Minus className="h-3.5 w-3.5 text-muted" />}
+          : active === null ? <CircleHelp className="h-3.5 w-3.5 text-muted" /> : <Minus className="h-3.5 w-3.5 text-muted" />}
         <span className={clsx("text-sm font-medium", active ? "text-text" : "text-text-dim")}>
           {title}
         </span>
-        {!active && (
-          <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-muted">
-            Not present
-          </span>
-        )}
+        <span className={clsx("ml-auto text-[10px] font-medium uppercase tracking-wider", active ? "text-bull" : "text-muted")}>
+          {active === null ? "Unavailable" : active ? "Present" : "Not present"}
+        </span>
       </div>
       <p className="text-xs leading-relaxed text-muted">{desc}</p>
     </div>

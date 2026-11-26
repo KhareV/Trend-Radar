@@ -1,0 +1,48 @@
+{
+ "schema": "TR_PREREG_RANGE_IV_V1",
+ "candidate": "RANGE_IV_v1",
+ "status": "PROSPECTIVE RESEARCH SHADOW: a separate research version beside DIST_RISK_v1; it changes nothing in DIST_RISK_v1, its contract, its journal, its confirmation rules or the Friday issuance",
+ "owner_authorisation": "2026-11-25: owner approved a forward-only shadow record of the implied-volatility range after OPT_A1 (docs/forecasting/final-plan/OPT_A1_20261125.md)",
+ "motivation": "OPT_A1 exploratory historical: implied-volatility scale beat the EWMA scale by +1.08% [+0.69%, +1.49%] relative pinball at equal coverage on 66,535 F&O stock-dates (conservative p 0.034, Holm 0.067)",
+ "population": "every stock with a stock-options series in that origin's NSE F&O bhavcopy whose ATM implied volatility is computable and whose exchange-close EWMA scale exists (>= 60 observations)",
+ "origin": "the last REGULAR session of each ISO week (app.forecast.tradingcal); a record counts only if written after that session's F&O bhavcopy and CM bhavcopy are published and before the next regular open (09:15 IST); later records are kept and marked LATE (never counted); midweek or pilot records are kept and never counted",
+ "target": "log(exchange close at the 20th regular session after the origin x share multiplier / exchange open of the first regular session after it); share multiplier from the exchange corporate-actions (Bc) records; terminal or unresolved outcomes recorded as such and excluded from the loss",
+ "forecasts": {
+  "RANGE_IV_v1": "Q_q = s_iv * z_iv[q], s_iv = ATM implied volatility of the nearest expiry with >= 7 days left (Black-Scholes on settlement prices, r 6.5%, spot = exchange close) * sqrt(20/252)",
+  "RANGE_EWMA_POOLED (comparator)": "Q_q = s_ew * z_ew[q], s_ew = sqrt(20 * EWMA variance of exchange close-to-close log returns, lambda 0.94, |r| capped 0.35)",
+  "quantile_levels": [
+   0.05,
+   0.25,
+   0.5,
+   0.75,
+   0.95
+  ],
+  "z_frozen_from_history": {
+   "z_iv": [
+    -1.5390890054154895,
+    -0.5363286323699691,
+    0.056921009538188676,
+    0.6467738517556006,
+    1.5707663688005025
+   ],
+   "z_ew": [
+    -1.7609409916367245,
+    -0.5969146401667085,
+    0.06256809461085236,
+    0.7179450904361184,
+    1.8162569594260145
+   ],
+   "bank": "date-equal weighted quantiles of y/s over 123388 matured v2 liquid-250 F&O stock-dates on 771 weekly origins 2012-01-03..2026-10-19 (OPT_A1 rows); fixed for the whole evaluation"
+  }
+ },
+ "evaluation": {
+  "when": "once, after 52 counted weekly origins have matured (not before 2027-11-26)",
+  "primary": "per-origin mean pinball (five levels) on identical stock-weeks; d_t = (L_EWMA - L_IV) / L_EWMA; CLAIM if the one-sided 97.5% lower bound (26-origin moving-block bootstrap) exceeds 0.005 and the conservative stack p of H0 mean(d) <= 0.005 is below 0.025",
+  "calibration": "pooled 90% coverage of RANGE_IV_v1 within [0.86, 0.94] and 50% within [0.44, 0.56]; a claim requires calibration",
+  "reading": "I03 review: at small n such a test is underpowered; INCONCLUSIVE is uninformative, not evidence against"
+ },
+ "sealing": "outcomes are scored into the shadow's own outcome ledger; nothing aggregated is displayed before the evaluation",
+ "storage": "private-data/research/range-iv-shadow/{predictions,outcomes}.ndjson (hash-chained)",
+ "sha256": "9c5a1080bf1235a23600ae7cbfd62ca2c1b351d68b9f07b0612ccaad4b696f14",
+ "registered_utc": "2026-11-24T21:47:57+00:00"
+}

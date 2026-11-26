@@ -1,0 +1,17 @@
+{
+ "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+ "counts": {
+  "errors": 0,
+  "executed": 3112,
+  "expected": 3112,
+  "failures": 0,
+  "skipped": 0
+ },
+ "gate_id": "CORE.TECH.BACKEND_SUITE",
+ "note": "Full backend suite, 4 isolated groups, source unchanged during the run.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/backend-final/backend-completeness.json",
+  "docs/phase-reports/P21-evidence/backend-final/backend-final-junit.xml"
+ ]
+}

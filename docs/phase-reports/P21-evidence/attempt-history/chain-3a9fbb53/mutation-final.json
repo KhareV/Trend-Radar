@@ -1,0 +1,1506 @@
+[
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M01",
+  "result": "KILLED",
+  "meaning": "signature not verified",
+  "detail": "1 failed, 3 passed in 0.20s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M02",
+  "result": "KILLED",
+  "meaning": "approval not bound to candidate digest",
+  "detail": "1 failed, 15 passed in 0.29s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M03",
+  "result": "KILLED",
+  "meaning": "approval not bound to criterion",
+  "detail": "1 failed, 16 passed in 0.30s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M04",
+  "result": "KILLED",
+  "meaning": "self approval allowed",
+  "detail": "1 failed, 11 passed in 0.25s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M05",
+  "result": "KILLED",
+  "meaning": "trust-root pin mismatch ignored",
+  "detail": "1 failed, 14 passed in 0.29s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M06",
+  "result": "KILLED",
+  "meaning": "unpinned trust root accepted",
+  "detail": "1 failed, 13 passed in 0.29s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M07",
+  "result": "KILLED",
+  "meaning": "expiry ignored",
+  "detail": "1 failed, 17 passed in 0.31s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M08",
+  "result": "KILLED",
+  "meaning": "fixture approvals count as real",
+  "detail": "1 failed, 19 passed in 0.34s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M09",
+  "result": "KILLED",
+  "meaning": "signer not required in trust root",
+  "detail": "1 failed, 5 passed in 0.22s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M10",
+  "result": "KILLED",
+  "meaning": "key fingerprint ignored",
+  "detail": "1 failed, 9 passed in 0.26s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M11",
+  "result": "KILLED",
+  "meaning": "role grant ignored",
+  "detail": "1 failed, 6 passed in 0.23s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M12",
+  "result": "KILLED",
+  "meaning": "gate grant ignored",
+  "detail": "1 failed, 6 passed in 0.21s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M13",
+  "result": "KILLED",
+  "meaning": "revocation ignored",
+  "detail": "1 failed, 8 passed in 0.24s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M14",
+  "result": "KILLED",
+  "meaning": "oldest decision wins",
+  "detail": "1 failed, 8 passed in 0.24s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M15",
+  "result": "KILLED",
+  "meaning": "evidence not verified",
+  "detail": "1 failed, 20 passed in 0.33s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M16",
+  "result": "KILLED",
+  "meaning": "best role wins instead of worst",
+  "detail": "1 failed, 24 passed in 0.39s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M17",
+  "result": "KILLED",
+  "meaning": "required expiry ignored",
+  "detail": "1 failed, 17 passed in 0.31s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M18",
+  "result": "KILLED",
+  "meaning": "future dating ignored",
+  "detail": "1 failed, 18 passed in 0.34s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M19",
+  "result": "KILLED",
+  "meaning": "integrity failure does not fail closed",
+  "detail": "1 failed, 26 passed in 0.44s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M20",
+  "result": "KILLED",
+  "meaning": "manifest tamper undetected",
+  "detail": "1 failed, 26 passed in 0.42s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M21",
+  "result": "KILLED",
+  "meaning": "technical evidence not bound to candidate",
+  "detail": "1 failed, 35 passed in 0.50s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M22",
+  "result": "KILLED",
+  "meaning": "evidence requirements (hosted CI) ignored",
+  "detail": "1 failed, 82 passed in 0.88s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M23",
+  "result": "KILLED",
+  "meaning": "progress row alteration undetected",
+  "detail": "1 failed, 31 passed in 0.48s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M24",
+  "result": "KILLED",
+  "meaning": "receipt content unchecked",
+  "detail": "1 failed, 33 passed in 0.51s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M25",
+  "result": "KILLED",
+  "meaning": "tier prerequisites ignored",
+  "detail": "1 failed, 2 passed in 0.30s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M26",
+  "result": "KILLED",
+  "meaning": "unaccepted phase passes",
+  "detail": "1 failed, 32 passed in 0.54s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M27",
+  "result": "KILLED",
+  "meaning": "flag-implied escalation ignored",
+  "detail": "1 failed, 39 passed in 0.65s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M28",
+  "result": "KILLED",
+  "meaning": "tier differing from manifest allowed",
+  "detail": "1 failed, 39 passed in 0.59s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M29",
+  "result": "KILLED",
+  "meaning": "ineligible tier activation allowed",
+  "detail": "1 failed, 39 passed in 0.64s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M30",
+  "result": "KILLED",
+  "meaning": "fixture mode allowed in public release",
+  "detail": "1 failed, 43 passed in 0.67s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M31",
+  "result": "KILLED",
+  "meaning": "scheduler allowed without deployment approval",
+  "detail": "1 failed, 43 passed in 0.68s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M32",
+  "result": "KILLED",
+  "meaning": "non-approved statuses pass external gates",
+  "detail": "1 failed in 0.23s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M33",
+  "result": "KILLED",
+  "meaning": "assistant principals accepted",
+  "detail": "1 failed, 10 passed in 0.32s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M35",
+  "result": "KILLED",
+  "meaning": "approval-store rollback undetected",
+  "detail": "1 failed, 48 passed in 0.70s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M36",
+  "result": "KILLED",
+  "meaning": "random-looking secrets in test zones tolerated / all secrets ignored",
+  "detail": "1 failed, 7 passed, 1 deselected in 1.65s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M37",
+  "result": "KILLED",
+  "meaning": "post-freeze records change identity",
+  "detail": "1 failed, 6 passed, 1 deselected in 1.55s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M38",
+  "result": "KILLED",
+  "meaning": "assembly into the source tree allowed",
+  "detail": "1 failed, 11 passed, 1 deselected in 2.33s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M39",
+  "result": "KILLED",
+  "meaning": "injected extra file undetected",
+  "detail": "1 failed, 10 passed, 1 deselected in 2.18s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M40",
+  "result": "KILLED",
+  "meaning": "symlink escape included",
+  "detail": "1 failed, 2 passed, 1 deselected in 0.55s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M41",
+  "result": "KILLED",
+  "meaning": "private-key bodies ignored",
+  "detail": "1 failed, 178 passed, 1 deselected in 23.58s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M42",
+  "result": "KILLED",
+  "meaning": "env files included",
+  "detail": "1 failed, 14 passed, 1 deselected in 2.70s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M43",
+  "result": "KILLED",
+  "meaning": "modified file undetected by verify_tree",
+  "detail": "1 failed, 10 passed, 1 deselected in 2.21s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "M34",
+  "result": "KILLED",
+  "meaning": "candidate id can be a git sha",
+  "detail": "1 failed, 29 passed in 1.18s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N03",
+  "result": "KILLED",
+  "meaning": "approver valid_from ignored",
+  "detail": "1 failed, 7 passed in 0.35s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N04",
+  "result": "KILLED",
+  "meaning": "approver valid_until ignored",
+  "detail": "1 failed, 7 passed in 0.30s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N05",
+  "result": "KILLED",
+  "meaning": "self-approval check case-sensitive",
+  "detail": "1 failed, 76 passed in 0.98s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N06",
+  "result": "KILLED",
+  "meaning": "mixed synthetic evidence treated as fixture-only (stricter)",
+  "detail": "1 failed, 133 passed in 2.67s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N09",
+  "result": "KILLED",
+  "meaning": "same-sequence conflict keyed on decision only",
+  "detail": "1 failed, 61 passed in 0.79s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N12",
+  "result": "KILLED",
+  "meaning": "latest expiry reported",
+  "detail": "1 failed, 134 passed in 2.84s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N14",
+  "result": "KILLED",
+  "meaning": "evidence outside the root accepted",
+  "detail": "1 failed, 79 passed in 1.04s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N16",
+  "result": "KILLED",
+  "meaning": "missing key not a named reason",
+  "detail": "1 failed, 75 passed in 0.97s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N17",
+  "result": "KILLED",
+  "meaning": "severity order EXPIRED/FIXTURE_ONLY swapped",
+  "detail": "1 failed, 77 passed in 1.09s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N18",
+  "result": "KILLED",
+  "meaning": "severity order REVOKED/INVALID swapped",
+  "detail": "1 failed, 135 passed in 2.86s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N19",
+  "result": "KILLED",
+  "meaning": "duplicate progress row not flagged",
+  "detail": "1 failed, 84 passed in 1.05s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N20",
+  "result": "KILLED",
+  "meaning": "ACCEPTED matches a prefix",
+  "detail": "1 failed, 85 passed in 1.08s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N21",
+  "result": "KILLED",
+  "meaning": "manifest FAIL ignored",
+  "detail": "1 failed, 81 passed in 1.14s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N24",
+  "result": "KILLED",
+  "meaning": "flag truthiness only '1'",
+  "detail": "1 failed, 38 passed in 0.70s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N25",
+  "result": "KILLED",
+  "meaning": "scheduler parser strips (disagrees with the app)",
+  "detail": "1 failed, 97 passed in 2.05s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N28",
+  "result": "KILLED",
+  "meaning": "LLM extraction flag unknown to preflight",
+  "detail": "1 failed, 116 passed in 2.65s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N34",
+  "result": "KILLED",
+  "meaning": "integrity override keeps the old status",
+  "detail": "1 failed, 86 passed in 1.04s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N35",
+  "result": "KILLED",
+  "meaning": "canonical JSON unsorted",
+  "detail": "1 failed in 0.31s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N36",
+  "result": "KILLED",
+  "meaning": "canonical JSON not ascii",
+  "detail": "1 failed, 87 passed in 1.16s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N37",
+  "result": "KILLED",
+  "meaning": "canonical JSON with spaces",
+  "detail": "1 failed in 0.31s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "N38",
+  "result": "KILLED",
+  "meaning": "evidence links dropped",
+  "detail": "1 failed, 79 passed in 0.91s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S01",
+  "result": "KILLED",
+  "meaning": "one person may satisfy two roles",
+  "detail": "1 failed, 63 passed in 1.02s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S02",
+  "result": "KILLED",
+  "meaning": "unbounded approval lifetime",
+  "detail": "1 failed, 62 passed in 0.86s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S03",
+  "result": "KILLED",
+  "meaning": "manifest binding ignored",
+  "detail": "1 failed, 56 passed in 0.92s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S04",
+  "result": "KILLED",
+  "meaning": "gate catalogue not checked against the compiled one",
+  "detail": "1 failed, 49 passed in 0.83s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S05",
+  "result": "KILLED",
+  "meaning": "catalogue digest not compared to the manifest",
+  "detail": "1 failed, 55 passed in 0.88s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S06",
+  "result": "KILLED",
+  "meaning": "evidence for another gate accepted",
+  "detail": "1 failed, 80 passed in 1.08s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S07",
+  "result": "KILLED",
+  "meaning": "evidence requirement type-loose",
+  "detail": "1 failed, 82 passed in 1.10s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S08",
+  "result": "KILLED",
+  "meaning": "receipt not bound to its phase by location",
+  "detail": "1 failed, 136 passed in 2.96s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S09",
+  "result": "KILLED",
+  "meaning": "gate grant matches a string prefix",
+  "detail": "1 failed, 64 passed in 0.95s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S10",
+  "result": "KILLED",
+  "meaning": "principal screening case-sensitive",
+  "detail": "1 failed, 65 passed in 0.96s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S11",
+  "result": "KILLED",
+  "meaning": "signature compare not constant-time/bytes (crashes on non-ASCII is fine, equality otherwise)",
+  "detail": "1 failed, 194 passed in 3.26s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S12",
+  "result": "KILLED",
+  "meaning": "scan/scheduler flags never refused",
+  "detail": "1 failed, 43 passed in 0.71s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S13",
+  "result": "KILLED",
+  "meaning": "unknown TR_ flags tolerated",
+  "detail": "1 failed, 127 passed in 2.78s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S14",
+  "result": "KILLED",
+  "meaning": "flags differing from the manifest tolerated",
+  "detail": "1 failed, 131 passed in 2.96s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "S15",
+  "result": "KILLED",
+  "meaning": "external delivery flag tolerated",
+  "detail": "1 failed, 112 passed in 2.59s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C01",
+  "result": "KILLED",
+  "meaning": "post-freeze AGENTS.md typo",
+  "detail": "1 failed, 54 passed, 1 deselected in 8.80s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C02",
+  "result": "KILLED",
+  "meaning": "post-freeze evaluation.json typo",
+  "detail": "1 failed, 51 passed, 1 deselected in 8.42s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C03",
+  "result": "KILLED",
+  "meaning": "post-freeze controller typo",
+  "detail": "1 failed, 55 passed, 1 deselected in 8.87s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C06",
+  "result": "KILLED",
+  "meaning": "dist directory not denied",
+  "detail": "1 failed, 69 passed, 1 deselected in 11.47s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C07",
+  "result": "KILLED",
+  "meaning": "*.key not denied",
+  "detail": "1 failed, 21 passed, 1 deselected in 3.60s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C09",
+  "result": "KILLED",
+  "meaning": "ghp_ pattern dropped",
+  "detail": "1 failed, 87 passed, 1 deselected in 13.50s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C10",
+  "result": "KILLED",
+  "meaning": "sk- pattern dropped",
+  "detail": "1 failed, 85 passed, 1 deselected in 13.54s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C11",
+  "result": "KILLED",
+  "meaning": "xox pattern dropped",
+  "detail": "1 failed, 37 passed, 1 deselected in 5.27s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C13",
+  "result": "KILLED",
+  "meaning": "no canary zones",
+  "detail": "1 failed, 7 passed, 1 deselected in 1.93s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C14",
+  "result": "KILLED",
+  "meaning": "repeated-char filler not recognised",
+  "detail": "1 failed, 89 passed, 1 deselected in 13.78s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C17",
+  "result": "KILLED",
+  "meaning": "assembly recreates symlinks",
+  "detail": "1 failed, 2 passed, 1 deselected in 0.73s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C22",
+  "result": "KILLED",
+  "meaning": "per-user/info excludes honoured",
+  "detail": "1 failed, 47 passed, 1 deselected in 6.95s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C23",
+  "result": "KILLED",
+  "meaning": "nested repository not a blocker",
+  "detail": "1 failed, 46 passed, 1 deselected in 6.95s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C24",
+  "result": "KILLED",
+  "meaning": "assembly ignores blockers",
+  "detail": "1 failed, 2 passed, 1 deselected in 0.55s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C25",
+  "result": "KILLED",
+  "meaning": "assembly accepts hostile paths",
+  "detail": "1 failed, 3 passed, 1 deselected in 0.87s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C26",
+  "result": "KILLED",
+  "meaning": "symlink to denied target included",
+  "detail": "1 failed, 45 passed, 1 deselected in 6.75s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C27",
+  "result": "KILLED",
+  "meaning": "only exact .env denied",
+  "detail": "1 failed, 14 passed, 1 deselected in 2.62s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C28",
+  "result": "KILLED",
+  "meaning": "denial case-sensitive",
+  "detail": "1 failed, 16 passed, 1 deselected in 2.86s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C29",
+  "result": "KILLED",
+  "meaning": "verify-tree ignores some extras",
+  "detail": "1 failed, 66 passed, 1 deselected in 11.00s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "C30",
+  "result": "KILLED",
+  "meaning": "no overlap between scan chunks",
+  "detail": "1 failed, 42 passed, 1 deselected in 6.21s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T01",
+  "result": "KILLED",
+  "meaning": "keyring/floors may live inside the worktree",
+  "detail": "1 failed, 5 passed in 7.00s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T03",
+  "result": "KILLED",
+  "meaning": "preflight always exits 0",
+  "detail": "1 failed, 3 passed in 5.23s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T04",
+  "result": "KILLED",
+  "meaning": "verify-tree always exits 0",
+  "detail": "1 failed, 8 passed in 8.77s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T05",
+  "result": "KILLED",
+  "meaning": "manifest builds despite blockers",
+  "detail": "1 failed, 8 passed in 10.32s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T06",
+  "result": "KILLED",
+  "meaning": "CLI ignores sequence floors",
+  "detail": "1 failed, 3 passed in 4.50s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T07",
+  "result": "KILLED",
+  "meaning": "preflight ignores the environment",
+  "detail": "1 failed, 3 passed in 6.49s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T08",
+  "result": "KILLED",
+  "meaning": "preflight ignores public mode",
+  "detail": "1 failed, 3 passed in 5.40s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T09",
+  "result": "KILLED",
+  "meaning": "CLI never observes the live tree",
+  "detail": "1 failed in 3.58s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T10",
+  "result": "KILLED",
+  "meaning": "past --now accepted",
+  "detail": "1 failed, 6 passed in 7.66s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T11",
+  "result": "KILLED",
+  "meaning": "trust-root pin hard-coded to the loaded root",
+  "detail": "1 failed in 3.66s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T12",
+  "result": "KILLED",
+  "meaning": "candidate exits 0 with blockers",
+  "detail": "1 failed, 8 passed in 8.98s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "T13",
+  "result": "KILLED",
+  "meaning": "assemble failure exits 0",
+  "detail": "1 failed, 8 passed in 8.82s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "R01",
+  "result": "KILLED",
+  "meaning": "recorder accepts external gates",
+  "detail": "1 failed, 9 passed in 9.78s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "R02",
+  "result": "KILLED",
+  "meaning": "recorder ignores drift",
+  "detail": "1 failed, 9 passed in 10.55s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "R03",
+  "result": "KILLED",
+  "meaning": "recorder may self-assert reproduction",
+  "detail": "1 failed, 11 passed in 11.71s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "R04",
+  "result": "KILLED",
+  "meaning": "reproduction passes whatever happened",
+  "detail": "1 failed, 11 passed in 11.24s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q01",
+  "result": "KILLED",
+  "meaning": "ignored directories are not judged (a self-ignoring .gitignore hides code)",
+  "detail": "1 failed, 132 passed, 1 deselected in 18.70s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q02",
+  "result": "KILLED",
+  "meaning": "credential-class files are silently omitted",
+  "detail": "1 failed, 45 passed, 1 deselected in 6.60s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q03",
+  "result": "KILLED",
+  "meaning": "pickles and pyc files are silently omitted",
+  "detail": "1 failed, 136 passed, 1 deselected in 19.17s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q04",
+  "result": "KILLED",
+  "meaning": "symlinks the digest cannot see through are not blockers",
+  "detail": "1 failed, 2 passed, 1 deselected in 0.93s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q05",
+  "result": "KILLED",
+  "meaning": "code under the real-data directory is excluded as data",
+  "detail": "1 failed, 138 passed, 1 deselected in 19.73s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q06",
+  "result": "KILLED",
+  "meaning": "ignored directories are not judged by their contents",
+  "detail": "1 failed, 139 passed, 1 deselected in 20.47s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q07",
+  "result": "KILLED",
+  "meaning": "wrapped or escaped private keys outside test zones are not found",
+  "detail": "1 failed, 177 passed, 1 deselected in 24.30s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q08",
+  "result": "KILLED",
+  "meaning": "prose after a PEM header counts as a key body",
+  "detail": "1 failed, 144 passed, 1 deselected in 21.76s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q09",
+  "result": "KILLED",
+  "meaning": "a re-hashed file list is accepted with the original digest",
+  "detail": "1 failed, 12 passed, 1 deselected in 2.84s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q10",
+  "result": "KILLED",
+  "meaning": "verify-tree ignores the exec bit",
+  "detail": "1 failed, 146 passed, 1 deselected in 21.18s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q11",
+  "result": "KILLED",
+  "meaning": "assembly ignores a changed exec bit",
+  "detail": "1 failed, 146 passed, 1 deselected in 21.12s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q12",
+  "result": "KILLED",
+  "meaning": "a repository config that can run a program is inspected anyway",
+  "detail": "1 failed, 147 passed, 1 deselected in 15.72s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q13",
+  "result": "KILLED",
+  "meaning": "GIT_* variables from the caller steer git",
+  "detail": "1 failed, 152 passed, 1 deselected in 21.28s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q14",
+  "result": "KILLED",
+  "meaning": "the global git config is read",
+  "detail": "1 failed, 152 passed, 1 deselected in 21.31s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q15",
+  "result": "KILLED",
+  "meaning": "modified files are not detected by hashing",
+  "detail": "1 failed, 1 deselected in 0.69s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q16",
+  "result": "KILLED",
+  "meaning": "a nested node_modules hides extra files from verify-tree",
+  "detail": "1 failed, 154 passed, 1 deselected in 21.69s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q17",
+  "result": "KILLED",
+  "meaning": "an unreadable directory is skipped silently",
+  "detail": "1 failed, 155 passed, 1 deselected in 21.63s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q18",
+  "result": "KILLED",
+  "meaning": "one role's floor silences the warning for the whole gate",
+  "detail": "1 failed, 153 passed in 2.87s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q19",
+  "result": "KILLED",
+  "meaning": "a boolean floor counts as protection",
+  "detail": "1 failed, 150 passed in 3.33s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q20",
+  "result": "KILLED",
+  "meaning": "role separation compares key labels, not key material",
+  "detail": "1 failed, 160 passed in 3.42s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q21",
+  "result": "KILLED",
+  "meaning": "the release tool's own variables trip the unknown-flag check",
+  "detail": "1 failed, 3 passed in 6.87s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q22",
+  "result": "KILLED",
+  "meaning": "nothing needs to be bound to an approved digest",
+  "detail": "1 failed, 18 passed in 15.33s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q23",
+  "result": "KILLED",
+  "meaning": "a candidate that differs from the approved digest is accepted",
+  "detail": "1 failed, 18 passed in 15.51s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q24",
+  "result": "KILLED",
+  "meaning": "--require-tier never fails",
+  "detail": "1 failed, 22 passed in 17.24s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q25",
+  "result": "KILLED",
+  "meaning": "invalid floors are accepted",
+  "detail": "1 failed, 21 passed in 16.43s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q26",
+  "result": "KILLED",
+  "meaning": "reproduce links may stand in for source directories",
+  "detail": "1 failed, 15 passed in 13.55s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q27",
+  "result": "KILLED",
+  "meaning": "drills pass without naming a stable candidate",
+  "detail": "1 failed, 12 passed, 2 deselected in 3.81s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U15",
+  "result": "KILLED",
+  "meaning": "the rehearsal parser only understands one-line JSON",
+  "detail": "1 failed, 14 passed, 2 deselected in 3.47s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "Q28",
+  "result": "KILLED",
+  "meaning": "drills inherit the whole environment",
+  "detail": "1 failed, 13 passed, 2 deselected in 3.43s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V01",
+  "result": "KILLED",
+  "meaning": "a completed study needs only two tasks per person",
+  "detail": "1 failed, 53 passed, 1 deselected in 0.12s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V02",
+  "result": "KILLED",
+  "meaning": "quote consent is not deny-by-default",
+  "detail": "1 failed, 55 passed, 1 deselected in 0.12s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V03",
+  "result": "KILLED",
+  "meaning": "only one comprehension grade is validated",
+  "detail": "1 failed, 66 passed, 1 deselected in 0.14s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V04",
+  "result": "KILLED",
+  "meaning": "completed time is a mean",
+  "detail": "1 failed, 69 passed, 1 deselected in 0.16s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V05",
+  "result": "KILLED",
+  "meaning": "unaided time is a mean",
+  "detail": "1 failed, 69 passed, 1 deselected in 0.16s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V06",
+  "result": "KILLED",
+  "meaning": "segments of two people are suppressed",
+  "detail": "1 failed, 69 passed, 1 deselected in 0.17s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V07",
+  "result": "KILLED",
+  "meaning": "the 'bot' marker is gone",
+  "detail": "1 failed, 79 passed, 1 deselected in 0.20s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V08",
+  "result": "KILLED",
+  "meaning": "non-ASCII digits make one person several",
+  "detail": "1 failed, 42 passed, 1 deselected in 0.11s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V09",
+  "result": "KILLED",
+  "meaning": "any task id is accepted",
+  "detail": "1 failed, 46 passed, 1 deselected in 0.12s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V10",
+  "result": "KILLED",
+  "meaning": "confidence is a mean",
+  "detail": "1 failed, 69 passed, 1 deselected in 0.17s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V11",
+  "result": "KILLED",
+  "meaning": "task ids are not case-normalised",
+  "detail": "1 failed, 86 passed, 1 deselected in 0.23s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V12",
+  "result": "KILLED",
+  "meaning": "the last duplicate register entry wins",
+  "detail": "1 failed, 35 passed, 1 deselected in 0.11s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V13",
+  "result": "KILLED",
+  "meaning": "simulation markers are never checked",
+  "detail": "1 failed, 9 passed, 1 deselected in 0.07s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V14",
+  "result": "KILLED",
+  "meaning": "the seconds upper bound is ten times too large",
+  "detail": "1 failed, 85 passed, 1 deselected in 0.23s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "V15",
+  "result": "KILLED",
+  "meaning": "quotes keep emails and phone numbers",
+  "detail": "1 failed, 41 passed, 1 deselected in 0.11s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U01",
+  "result": "KILLED",
+  "meaning": "no reconciliation walk of the real directory",
+  "detail": "1 failed, 158 passed, 1 deselected in 20.84s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U02",
+  "result": "KILLED",
+  "meaning": "a nested node_modules hides source from the ignored-directory judgement",
+  "detail": "1 failed, 160 passed, 1 deselected in 22.22s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U03",
+  "result": "KILLED",
+  "meaning": "core.worktree is not refused",
+  "detail": "1 failed, 157 passed, 1 deselected in 23.79s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U04",
+  "result": "KILLED",
+  "meaning": "the repository-identity check is removed entirely (a subdirectory is accepted as its own root)",
+  "detail": "1 failed, 159 passed, 1 deselected in 22.81s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W01",
+  "result": "KILLED",
+  "meaning": "a missing progress row verifies a phase",
+  "detail": "1 failed, 161 passed in 4.06s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W02",
+  "result": "KILLED",
+  "meaning": "a receipt that is not JSON verifies a phase",
+  "detail": "1 failed, 162 passed in 3.84s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W03",
+  "result": "KILLED",
+  "meaning": "technical evidence that is not JSON verifies a gate",
+  "detail": "1 failed, 163 passed in 3.70s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W04",
+  "result": "KILLED",
+  "meaning": "AI flags under a FULL_RESEARCH request are not escalation",
+  "detail": "1 failed, 164 passed in 3.34s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W05",
+  "result": "KILLED",
+  "meaning": "the digest does not bind paths",
+  "detail": "1 failed, 181 passed, 1 deselected in 24.86s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W06",
+  "result": "KILLED",
+  "meaning": "verify-tree ignores missing files",
+  "detail": "1 failed, 182 passed, 1 deselected in 27.21s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W07",
+  "result": "KILLED",
+  "meaning": "verify-tree ignores unsafe manifest paths",
+  "detail": "1 failed, 183 passed, 1 deselected in 25.41s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W08",
+  "result": "KILLED",
+  "meaning": "verify-tree accepts a symlink at a listed path",
+  "detail": "1 failed, 184 passed, 1 deselected in 25.55s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W09",
+  "result": "KILLED",
+  "meaning": "a failing group is reported PASS",
+  "detail": "1 failed, 16 passed, 2 deselected in 4.86s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W10",
+  "result": "KILLED",
+  "meaning": "the runner always exits 0",
+  "detail": "1 failed, 16 passed, 2 deselected in 4.43s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W11",
+  "result": "KILLED",
+  "meaning": "the rehearsal exit code is ignored",
+  "detail": "1 failed, 18 passed, 2 deselected in 4.93s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W12",
+  "result": "KILLED",
+  "meaning": "an empty P20 hash comparison reads as no change",
+  "detail": "1 failed, 22 passed, 2 deselected in 5.44s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W13",
+  "result": "KILLED",
+  "meaning": "naive timestamps are read as host-local time",
+  "detail": "1 failed, 187 passed in 2.75s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W14",
+  "result": "KILLED",
+  "meaning": "an unknown approval scope is accepted",
+  "detail": "1 failed, 188 passed in 2.87s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "W15",
+  "result": "KILLED",
+  "meaning": "the rehearsal result need not carry the verified manifest digest",
+  "detail": "1 failed, 20 passed, 2 deselected in 4.96s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U05",
+  "result": "KILLED",
+  "meaning": "real-data files are not secret-scanned",
+  "detail": "1 failed, 163 passed, 1 deselected in 21.15s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U06",
+  "result": "KILLED",
+  "meaning": "assembly copies setuid and world-writable bits",
+  "detail": "1 failed, 165 passed, 1 deselected in 21.46s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U07",
+  "result": "KILLED",
+  "meaning": "html under the real-data directory is excluded as data",
+  "detail": "1 failed, 163 passed, 1 deselected in 21.30s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U08",
+  "result": "KILLED",
+  "meaning": "bytecode in __pycache__ is ignored by verify-tree",
+  "detail": "1 failed, 154 passed, 1 deselected in 20.74s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U09",
+  "result": "KILLED",
+  "meaning": "a nested .git directory is skipped silently",
+  "detail": "1 failed, 162 passed, 1 deselected in 21.50s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U10",
+  "result": "KILLED",
+  "meaning": "a symlink at a record path is not a blocker",
+  "detail": "1 failed, 164 passed, 1 deselected in 22.47s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U11",
+  "result": "KILLED",
+  "meaning": "an unassemblable file name is not a blocker",
+  "detail": "1 failed, 166 passed, 1 deselected in 23.48s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U12",
+  "result": "KILLED",
+  "meaning": "keys behind unusual separators are not found",
+  "detail": "1 failed, 167 passed, 1 deselected in 23.54s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U13",
+  "result": "KILLED",
+  "meaning": "--require-tier ignores missing rollback protection",
+  "detail": "1 failed, 27 passed in 20.62s",
+  "note": ""
+ },
+ {
+  "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+  "id": "U14",
+  "result": "KILLED",
+  "meaning": "drills pass although the candidate changed while they ran",
+  "detail": "1 failed, 12 passed, 2 deselected in 4.21s",
+  "note": ""
+ }
+]

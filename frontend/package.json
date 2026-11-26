@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node local-server.mjs dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "snapshot-size": "du -sh public/data 2>/dev/null || echo 'no snapshot yet — run a backend scan first'"
+    "start": "NODE_ENV=production node local-server.mjs start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "snapshot-size": "du -sh public/data 2>/dev/null || echo 'no snapshot present'"
   },
   "dependencies": {
     "@tanstack/react-table": "^8.17.3",
@@ -15,21 +16,23 @@
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
     "lightweight-charts": "^4.1.3",
-    "lucide-react": "^0.378.0",
-    "next": "14.2.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "lucide-react": "1.65.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "recharts": "^2.12.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.64.1",
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "autoprefixer": "^10.4.19",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.3",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.3",
-    "typescript": "^5"
+    "typescript": "5.9.3"
   }
 }

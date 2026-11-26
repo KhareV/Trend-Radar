@@ -1,0 +1,331 @@
+{
+ "schema": "TR_STATE_RECEIPT_V1",
+ "label": "20261125T2049-post-night",
+ "written_utc": "2026-11-25T15:19:42+00:00",
+ "git": {
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "modified": 45,
+  "untracked": 336,
+  "deleted": 0,
+  "entries": 381
+ },
+ "disk": {
+  "total_gib": 460.4,
+  "used_gib": 434.2,
+  "free_gib": 26.1
+ },
+ "checkpoints": {
+  "20261125T1653": {
+   "listed": 5,
+   "verified": 5,
+   "files": [
+    "com.trendradar.weekly-refresh.plist",
+    "journals-and-ops-opaque.tar.gz",
+    "repo-all.bundle",
+    "worktree-changes.tar.gz",
+    "worktree-files.sha256"
+   ],
+   "worktree_files": 2320
+  },
+  "20261125T1925": {
+   "listed": 4,
+   "verified": 4,
+   "files": [
+    "com.trendradar.weekly-refresh.plist",
+    "research-since-1653.tar.gz",
+    "worktree-changes.tar.gz",
+    "worktree-files.txt"
+   ],
+   "worktree_files": 2340
+  },
+  "20261125T1956": {
+   "listed": 4,
+   "verified": 4,
+   "files": [
+    "com.trendradar.weekly-refresh.plist",
+    "research-evening.tar.gz",
+    "worktree-changes.tar.gz",
+    "worktree-files.txt"
+   ],
+   "worktree_files": 2347
+  },
+  "20261125T2049": {
+   "listed": 4,
+   "verified": 4,
+   "files": [
+    "com.trendradar.weekly-refresh.plist",
+    "research-night.tar.gz",
+    "worktree-changes.tar.gz",
+    "worktree-files.txt"
+   ],
+   "worktree_files": 2354
+  }
+ },
+ "journals": {
+  "shadow/predictions.ndjson": {
+   "chain_ok": true,
+   "head": "56b93d0c9e211b1fdb35135358e2030d09f1d7c523b07409e335d8404c03970a",
+   "records": 80,
+   "file_sha256": "0281d52ec54d8291b1cc7cdb1556bfd8d1be7e7d1bea8bf81f4b7729b114bb31"
+  },
+  "shadow/distribution-forecasts.ndjson": {
+   "chain_ok": true,
+   "head": "915cf815aabffd097b3a164c16ed66650a3cfc5ea5977c6e1ff70ef8fb6e6111",
+   "records": 4,
+   "file_sha256": "9c690e3ec1da088dd6d40b37e7b812fe674ef03bd9ad29e924533ced2a7a473f"
+  },
+  "shadow/risk-predictions.ndjson": {
+   "chain_ok": true,
+   "head": "6d4527ab54bcc65dd38abcf5e1bbcf07841e316ee3ca31d4052f626533631209",
+   "records": 8,
+   "file_sha256": "7bbfa6e10019ac6a634ec373d605f1c3de6945ce5e07c117de505c761b2b2d6b"
+  },
+  "range-iv-shadow/predictions.ndjson": {
+   "chain_ok": true,
+   "head": "e5b254b3e414553a6c405f06abc24399322b362cf694510a31ab8a2e65183424",
+   "records": 215,
+   "file_sha256": "24b0f8cf8c6ee05f333a30ce0a512d4ddb7c40c9d0c20737c543689537e2ccb3"
+  },
+  "range-iv-shadow/outcomes.ndjson": null,
+  "stack-fwd/predictions.ndjson": {
+   "chain_ok": true,
+   "head": "a6488d42099e8dde9fb76c6524f66b15f8a74a85bc109e5754e5de6da794628b",
+   "records": 241,
+   "file_sha256": "ab983f4cfe3df4f679004c4d2ff4353f0bd8bf34ca1c1ba473341f1243861765"
+  },
+  "stack-fwd/outcomes.ndjson": null
+ },
+ "registrations": {
+  "preregistration-amendments.json": {
+   "file_sha256": "c375e8211a783d6d6c898bb1ed2352c78be1f236ef2c866b5097ba062e1f6559",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-confirm-dist-v1.json": {
+   "file_sha256": "52674dd502da5e7ab1394a1b4f345fb2970bfd6787aea3e27aa760d69e2975fb",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-d2-calendar-at-cutoff-v1.json": {
+   "file_sha256": "f6ba8b368e00136803e9de2422279efbdf828cd8bcad2a57157dbdfd5ac9bef5",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-exec-band-v1.json": {
+   "file_sha256": "e006e132da4eb1f408badb5f63baa88daeda944bac465b11aab22b3c79f1febc",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v10-news-risk.json": {
+   "file_sha256": "fd72d089dc2ad0151f6f2cec5a7c5e07cdab7dd0c5775133751b4ffcf2142449",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v11-earnings.json": {
+   "file_sha256": "0e183103359bd4249d48e3ec69f65ec36866fede88de5ecf70c8c17724cbd7f1",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v12-topselect.json": {
+   "file_sha256": "79df8e10fef79fed40b7bb0e054edeb976a99a9d90d85595969798188c301cf6",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v13-distribution.json": {
+   "file_sha256": "b0c0b144fb0ce756d68a7803fc1b7756346931276ae78b387aa31162b3ce8ec9",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v14-fed-content.json": {
+   "file_sha256": "03913147397b8b998348deb02edd65073c69c0e52b786f8adaa32bc932bae6f8",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v15-amendment-1.json": {
+   "file_sha256": "a63d124787bcab735f14f4edb0e92e0bc8075370b30bb7f8bb9c20f4b836fee2",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v15-earnings-restored.json": {
+   "file_sha256": "750c9f90cac23325170ca6857396fe50e7a4fd73c66773fbb3645de68d42e5fd",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v16-path-quality.json": {
+   "file_sha256": "2d09f05ef966d9826c4576dff21d5100e076c09ffffb535464c39b6e7d6f9681",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v17-interval-decomposition.json": {
+   "file_sha256": "585be212659fd2603eea689702bfcdeb777922b20d0a309837bac8ba04865ea3",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v18-amendment-1.json": {
+   "file_sha256": "9222d8f3aaf5a6a3f8371d204ec1fcc02a83b0fd1902585828def8f6567baa16",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v18-replay-earnings-return.json": {
+   "file_sha256": "d4a8d67ef47a4cf89d57b550c693e4a292ba656a489d9efdbaaf451dbdf5835d",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v19-residual-momentum.json": {
+   "file_sha256": "297d1f4be77839a228b024990695d3047e1118941bd2ec9e1a0db3cba7cb2c1b",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v21-market-plus-stock.json": {
+   "file_sha256": "be2076d2de78a5111340736b57c021d6d64e547b4d7b5363cdb18608ec9185ea",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v22-rbi-policy-shocks.json": {
+   "file_sha256": "de6e736094136a91d1ba642b074a0decbe9ca5dd859d4a94e270a201e3a1b779",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v23-promoter-purchases.json": {
+   "file_sha256": "263d216363b9475bcf43ed37b745351d33a5b5e3dcd90b8baa279ac7a3f24480",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v24-india-vix-range.json": {
+   "file_sha256": "8b62afb322ce63ac88f6d376e4c110838cbab12614bcf6691fd03d0a15049203",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v3-amendments.json": {
+   "file_sha256": "b5eaa8d439d39df9a2438d619c281c9c97cf90627f82b791f60d1cd0a72c0d51",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v3.json": {
+   "file_sha256": "7544c07d51a01d06a09b22578622f2455977d05bd3c3fd3b2710b211b2731b4c",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v4-amendments.json": {
+   "file_sha256": "eaf28942f5c63095e715d5ef812b9b3d7abcbc582fa19d7c02121b32710f0b56",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v4.json": {
+   "file_sha256": "351eecfd04625d3b014f1f814b4ec84fd85e251932ff418e37b821cc7c4cdc3e",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v5-v6-amendments.json": {
+   "file_sha256": "ce90456688f0f292505532f73553bb05a341ddbddec573f903d7b40bc3b96350",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v5.json": {
+   "file_sha256": "5d3709801422ef0777f5942ced86cb868bb01f226c3aa4de666f5b869211e829",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v6.json": {
+   "file_sha256": "4a533f9a070073809bfd46b94405c2b50842af9f73fda6f970dbb2e305841094",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v7.json": {
+   "file_sha256": "b8c8f1bd32e9fa412615aa8ea87dbdb932e0abe5a862ab5da6875e0791c2f084",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v8-amendments.json": {
+   "file_sha256": "d166312a51f0a02453116aa5a05a721410c600c4d407da8daac6a74eb53babf4",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v8.json": {
+   "file_sha256": "28ef1ff34a9b07071723e07e72da6c3eabd18d127456e6d2154818400735add2",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long-v9.json": {
+   "file_sha256": "c835ec5b0729a10cdb2e7994b9298f8f425ab1d94361fee480b5da304444ff55",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-long.json": {
+   "file_sha256": "54806870fb871eefc0d5976d157a4be2fb6d2b643e59516aae2729fbe70348b1",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  },
+  "preregistration-range-iv-v1.json": {
+   "file_sha256": "dbd0e44a0e8bf7a777b424a36081f9256dbfa875b513fda144de4590434305ff",
+   "embedded_sha256": "9c5a1080bf1235a23600ae7cbfd62ca2c1b351d68b9f07b0612ccaad4b696f14",
+   "canonical_recomputed": "9c5a1080bf1235a23600ae7cbfd62ca2c1b351d68b9f07b0612ccaad4b696f14",
+   "embedded_matches_canonical": true
+  },
+  "preregistration-stack-fwd-v1-amendment-1.json": {
+   "file_sha256": "8e54b107f2534a455a52093aa5d3e61a2dab8eb9ef164ddb74b3662c58a71e9a",
+   "embedded_sha256": "09caca8ffa320ca28cc32e8c9161c23ea57bf5926d2438a407d59bdb7cdd069c",
+   "canonical_recomputed": "09caca8ffa320ca28cc32e8c9161c23ea57bf5926d2438a407d59bdb7cdd069c",
+   "embedded_matches_canonical": true
+  },
+  "preregistration-stack-fwd-v1.json": {
+   "file_sha256": "df8078d75c23ebc48a1fbd69e968a6f390da8ec7cde5f4ea63401fdb23a3c56f",
+   "embedded_sha256": "c1a82fae73c06e3cf815054fc7d0fa07949be4ac6cc74f29344fc7c674b1d64c",
+   "canonical_recomputed": "c1a82fae73c06e3cf815054fc7d0fa07949be4ac6cc74f29344fc7c674b1d64c",
+   "embedded_matches_canonical": true
+  },
+  "preregistration.json": {
+   "file_sha256": "257e36307020a8c0270fa649e7455ce7a75d3e957ca11f94d285c24f3593562f",
+   "embedded_sha256": null,
+   "canonical_recomputed": null,
+   "embedded_matches_canonical": null
+  }
+ },
+ "scheduler_plist_sha256": "c1ba374d817904cf4f2783a62c2d3e55eed7744a866a120df4e3d361825f0215",
+ "baseline_artifacts": {
+  "agg-all-signals-a1/features.npz": "36bac1460345b44df89c2e40dcaf583e4f70370d2a693e0eedecb2c7e57003e6",
+  "agg-all-signals-a1/rows.csv.gz": "7d75687c6cc31d7dc52d539bff3642c3597c0465dfedee81a113788a47d6a340",
+  "agg-all-signals-a1/predictions.csv.gz": "70dd78c4e752f19e6c85906199fccbaa69a9e98304b17877c8a79019cb1d3016",
+  "opt-a1/predictions.csv.gz": "c78c26c99abeb128329a23ac6c85af5c6f1523d373aa562a0721f107293f1fa9",
+  "liquid250-benchmark-20261125/issuance.npz": "6a8693940bc24d4d6cb08d5860c926ce58a7bbcac45ca28b1d1f3a6ac1e9ed05",
+  "liquid250-benchmark-20261125/issuance.json": "70b0f3e2028b8fb75df3916f8a44b736c93ff88dd55511de24eaf1e53a06533e",
+  "benchmark-verify-20261125/labels-v2.csv.gz": "9207d0d8a86686e5cb63984b667308551953d3f61da893b6fe86e9832e41f3ef",
+  "stack-fwd/models/index.json": "b6f0d2641a976e7d76c6e49318a7e902f2119a977eb11ef88eda6b135e76d876",
+  "stack-fwd/work/features.npz": "4c53c98432a3a64e199dcf16750839ff6c516e3f02e1d91ff178771cf12a58e1",
+  "stack-fwd/work/rows.csv.gz": "c0d8d109372f5b4d8b465367dd590c734fc43e74121df70a578150c6acd2f37f",
+  "stack-fwd/models/1ba5b2d964f147d8abd519deb66289bde7baece93b581a49e34e73d295902042.pkl": "1ba5b2d964f147d8abd519deb66289bde7baece93b581a49e34e73d295902042"
+ },
+ "self_sha256": "27e2cc49bcf7dce5f54f24f271cf5217bb65838150066a0174a474835438c298"
+}

@@ -1,0 +1,27 @@
+lint	0	10	npm run lint
+typecheck	0	6	npm run typecheck
+unit	1	259	npx playwright test -c playwright.v2-unit.config.ts
+legacy-v1-chrome	0	34	npx playwright test -c playwright.config.ts
+v2-chrome	0	139	npx playwright test -c playwright.v2-browser.config.ts
+knowledge-chrome	0	26	npx playwright test -c playwright.v2-knowledge.config.ts
+research-chrome	0	31	npx playwright test -c playwright.v2-research.config.ts
+relationships-chrome	0	19	npx playwright test -c playwright.v2-relationships.config.ts
+p13-live	0	9	npx playwright test -c playwright.v2-live.config.ts
+monitor-chrome	0	36	npx playwright test -c playwright.v2-monitor.config.ts
+monitor-live	0	10	npx playwright test -c playwright.v2-monitor-live.config.ts
+replay-chrome	0	38	npx playwright test -c playwright.v2-replay.config.ts
+replay-live	0	8	npx playwright test -c playwright.v2-replay-live.config.ts
+lab-chrome	0	84	npx playwright test -c playwright.v2-lab.config.ts
+lab-live	0	16	npx playwright test -c playwright.v2-lab-live.config.ts
+event-study-chrome	0	258	npx playwright test -c playwright.v2-event-study.config.ts
+event-study-live	0	97	npx playwright test -c playwright.v2-event-study-live.config.ts
+candidates-chrome	1	6	npx playwright test -c playwright.v2-candidates.config.ts
+candidates-live	1	323	npx playwright test -c playwright.v2-candidates-live.config.ts
+prod-flagoff	0	11	npx playwright test -c playwright.prod-flagoff.config.ts
+private-snapshot	0	6	npx playwright test -c playwright.v2-browser.config.ts --grep private snapshot
+build-default	0	9	npm run build
+build-all-12-flags	0	8	npm run build
+npm-prod-audit	0	1	npm audit --omit=dev --json
+npm-high-gate	0	12	npm audit --audit-level=high --json
+npm-full-audit	1	2	npm audit --json
+DONE

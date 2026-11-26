@@ -1,0 +1,19 @@
+{
+ "candidate_digest": "3a9fbb53788a07beba940be35d8c8129ebb74c7659325157d70d5a0f01125f9d",
+ "counts": {
+  "drill_groups": 8,
+  "drill_tests_passed": 584,
+  "mutants": 188,
+  "mutants_equivalent_declared": 0,
+  "mutants_killed": 188,
+  "mutants_not_applicable": 0,
+  "mutants_survived": 0
+ },
+ "gate_id": "CORE.TECH.RELEASE_DRILLS",
+ "note": "Disposable recovery rehearsal PASS; drills run in an allow-list environment with the candidate digest identical before and after; the P20 hash check compared 9 suites with none unexplained. Mutation harness stamped with this candidate digest.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/drills/drills.json",
+  "docs/phase-reports/P21-evidence/mutation-final.json"
+ ]
+}

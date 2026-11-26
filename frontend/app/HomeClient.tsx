@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BarChart3, Layers, ListChecks, Target, Flame, Terminal, AlertTriangle } from "lucide-react";
+import { BarChart3, Layers, ListChecks, Target, Flame, AlertTriangle } from "lucide-react";
 import { fetchLeaderboard, fetchSectors, fetchScanStatus } from "@/lib/api";
 import type { LeaderboardRow } from "@/lib/types";
 import LeaderboardTable from "@/components/LeaderboardTable";
@@ -13,10 +13,14 @@ function ScanStatusBadge({ status }: { status: Record<string, unknown> | null })
   const dt = status?.finished_at as string | undefined;
   const n  = status?.tickers_scanned as number | undefined;
 
-  if (!s || s === "no_scan_run") {
+  if (!s || s === "unavailable") {
+    return <span role="status" className="rounded-md border border-bear/30 bg-bear/5 px-2.5 py-1.5 text-sm text-[#ffaaaa]">Scan status unavailable</span>;
+  }
+
+  if (s === "no_scan_run") {
     return (
-      <span className="rounded-md border border-warn/30 bg-warn/5 px-2.5 py-1.5 text-xs text-warn">
-        No scan run yet — trigger one via POST /api/scan
+      <span role="status" className="rounded-md border border-warn/30 bg-warn/5 px-2.5 py-1.5 text-xs text-warn">
+        No completed scan available
       </span>
     );
   }
@@ -24,7 +28,7 @@ function ScanStatusBadge({ status }: { status: Record<string, unknown> | null })
   const ok = s.startsWith("completed");
 
   return (
-    <div className="flex items-center gap-3 rounded-md border border-border bg-surface px-3 py-2 text-xs text-muted">
+    <div role="status" className="flex items-center gap-3 rounded-md border border-border bg-surface px-3 py-2 text-xs text-muted">
       <span className="flex items-center gap-1.5">
         <span className={ok ? "h-1.5 w-1.5 rounded-full bg-bull" : "h-1.5 w-1.5 rounded-full bg-warn"} />
         <span className="font-medium capitalize text-text-dim">{s.replace(/_/g, " ")}</span>
@@ -35,7 +39,7 @@ function ScanStatusBadge({ status }: { status: Record<string, unknown> | null })
           <span><span className="tabular-nums text-text-dim">{n}</span> tickers</span>
         </>
       )}
-      {dt && (
+      {dt && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(dt) && !Number.isNaN(new Date(dt).getTime()) && (
         <>
           <span className="h-3 w-px bg-border" />
           <span>
@@ -85,7 +89,7 @@ function StatsStrip({ rows }: { rows: LeaderboardRow[] }) {
 
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <StatCard icon={Layers}     value={rows.length} label="Stocks ranked"       tint="bg-accent/10 text-accent" />
+      <StatCard icon={Layers}     value={rows.length} label={process.env.NEXT_PUBLIC_TR_UNIFIED === "1" ? "Stocks shown" : "Rows displayed · legacy"} tint="bg-accent/10 text-accent" />
       <StatCard icon={ListChecks} value={tt}          label="Pass Trend Template" tint="bg-bull/10 text-bull" />
       <StatCard icon={Target}     value={vcp}         label="VCP setups detected" tint="bg-accent-2/10 text-accent-2" />
       <StatCard icon={Flame}      value={hotSector}   label="Hot sector (top 50)" tint="bg-warn/10 text-warn" />
@@ -97,6 +101,8 @@ export default function HomeClient() {
   const [rows,    setRows]    = useState<LeaderboardRow[] | null>(null);
   const [sectors, setSectors] = useState<string[]>([]);
   const [status,  setStatus]  = useState<Record<string, unknown> | null>(null);
+  const [dataError, setDataError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -108,11 +114,12 @@ export default function HomeClient() {
       ]);
       if (cancelled) return;
       setRows(rowsRes.status === "fulfilled"       ? rowsRes.value    : []);
+      setDataError(rowsRes.status === "rejected");
       setSectors(sectorsRes.status === "fulfilled" ? sectorsRes.value : []);
-      setStatus(scanRes.status === "fulfilled"     ? scanRes.value    : {});
+      setStatus(scanRes.status === "fulfilled"     ? scanRes.value    : { status: "unavailable" });
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [retryKey]);
 
   const loading = rows === null;
   const leaderboard = rows ?? [];
@@ -127,8 +134,9 @@ export default function HomeClient() {
             Momentum Leaderboard
           </h1>
           <p className="mt-0.5 text-sm text-muted">
-            Rule-based composite momentum ranking of Nifty 500 stocks.
-            Updated daily after market close.
+            {process.env.NEXT_PUBLIC_TR_PERSONAL === "1"
+              ? "Saved scan of NSE stocks ranked by a rule-based momentum score. Filter or sort the table, then click a ticker for its chart and details."
+              : "Rule-based composite momentum ranking from the legacy view. Its membership, generation completeness and source rights are unverified."}
           </p>
         </div>
         {status !== null && <ScanStatusBadge status={status} />}
@@ -139,18 +147,34 @@ export default function HomeClient() {
       </div>
 
       {loading ? (
-        <LeaderboardSkeleton />
+        <div aria-busy="true" aria-label="Loading leaderboard"><LeaderboardSkeleton /><p role="status" className="sr-only">Loading leaderboard data</p></div>
+      ) : dataError ? (
+        <div role="alert" className="rounded-lg border border-bear/30 bg-bear/5 p-6 text-sm text-bear">
+          <p>{process.env.NEXT_PUBLIC_TR_UNIFIED === "1" ? "The saved scan could not be loaded. Make sure TrendRadar is running (type ./trendradar status in the terminal), then try again." : <>Leaderboard data is unavailable. Check the backend or a verified offline snapshot. In the personal workstation this is expected when legacy data is switched off; start with <code>./trendradar start --ui legacy --legacy-data private</code> (or <code>public</code>) to show the saved snapshot.</>}</p>
+          <button type="button" onClick={() => { setRows(null); setDataError(false); setRetryKey(key => key + 1); }} className="mt-3 min-h-11 rounded border border-bear px-4 font-medium">Retry data load</button>
+        </div>
       ) : isEmpty ? (
         <EmptyState />
       ) : (
         <>
-          <div className="fade-up fade-up-1">
-            <MarketBreadth rows={leaderboard} />
-          </div>
-          <div className="flex flex-col gap-5">
-            <StatsStrip rows={leaderboard} />
-            <LeaderboardTable rows={leaderboard} sectors={sectors} />
-          </div>
+          {process.env.NEXT_PUBLIC_TR_PERSONAL === "1" ? (
+            // personal workstation: the stocks come first, the summary boxes below them
+            <div className="flex flex-col gap-5">
+              <LeaderboardTable rows={leaderboard} sectors={sectors} />
+              <MarketBreadth rows={leaderboard} />
+              <StatsStrip rows={leaderboard} />
+            </div>
+          ) : (
+            <>
+              <div className="fade-up fade-up-1">
+                <MarketBreadth rows={leaderboard} />
+              </div>
+              <div className="flex flex-col gap-5">
+                <StatsStrip rows={leaderboard} />
+                <LeaderboardTable rows={leaderboard} sectors={sectors} />
+              </div>
+            </>
+          )}
         </>
       )}
     </div>
@@ -179,27 +203,14 @@ function EmptyState() {
       <div>
         <p className="text-lg font-semibold text-text">No data yet</p>
         <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">
-          This dashboard reads scan results from the backend database.  Start your
-          local backend once and it will scan automatically; the results are then
-          exported as a static snapshot this site keeps serving even after you
-          close the backend.
+          This dashboard reads completed scan results. New scans are disabled until
+          an operator authorizes a permitted data source and scan workflow.
         </p>
-      </div>
-
-      <div className="flex w-full max-w-lg flex-col gap-2 rounded-lg border border-border bg-bg p-4 text-left">
-        <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted">
-          <Terminal className="h-3.5 w-3.5" /> Run once on your laptop
-        </p>
-        <ol className="list-decimal space-y-1.5 pl-5 text-sm text-text-dim">
-          <li><code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-accent">cd backend && uvicorn app.main:app --port 8000</code></li>
-          <li>Watch <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-accent">localhost:8000/api/scan/status</code> until <em className="text-text-dim">is_running</em> flips false</li>
-          <li>Close the terminal — results are exported to <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-xs text-accent">frontend/public/data</code>. This page then works offline forever.</li>
-        </ol>
       </div>
 
       <p className="flex max-w-md items-start gap-1.5 text-left text-xs text-muted">
         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        This site is currently offline-only until a scan has completed at least once.
+        Existing snapshots may still be visible. Their age and source status should be checked before use.
       </p>
     </div>
   );

@@ -28,9 +28,8 @@ export default function WatchlistButton({ ticker, size = "sm", stopPropagation =
       aria-label={isOn ? `Remove ${ticker} from watchlist` : `Add ${ticker} to watchlist`}
       title={isOn ? "Remove from watchlist" : "Add to watchlist"}
       className={clsx(
-        "inline-flex items-center justify-center rounded p-1 transition-colors",
-        "opacity-0 group-hover:opacity-100 focus-visible:opacity-100",
-        isOn ? "text-gold opacity-100" : "text-muted hover:text-text",
+        "inline-flex min-h-11 min-w-11 items-center justify-center rounded p-2 transition-colors",
+        isOn ? "text-gold" : "text-muted hover:text-text",
       )}
     >
       <Star className={clsx(sizeCls, isOn && "fill-gold")} />

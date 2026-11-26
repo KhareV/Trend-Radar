@@ -1,0 +1,38 @@
+{
+  "reviewer": "/root/p19_ux_review",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "routing": "tr_critical_reviewer_sol",
+  "kind": "INDEPENDENT_READ_ONLY_STATIC_REVIEW",
+  "verdict": "PASS_SCOPED_STATIC_CLIENT_BOUNDARY",
+  "all_initial_findings": "REPAIRED_AND_RECHECKED",
+  "actual_test_output_read": [
+    "ux-wording-regression.log:1PASS",
+    "encoded-flagoff-regression.log:1PASS",
+    "feature-gate-unit.log:2PASS",
+    "frontend-repair-checkpoint.json:preliminary43Chrome/45unit/1live"
+  ],
+  "tests_executed_by_reviewer": false,
+  "pending": "NewP11inferencebrowsercase/finalcombined45Chrome/allregressiongates; notoverallP19PASS",
+  "source_hashes": {
+    "frontend/app/ask/page.tsx": "e26b9ce8d7bc79f0feb6815a15b84af854fbb057ace6ecba42dc5a7dd273520e",
+    "frontend/app/layout.tsx": "365472bd1871a098f9ce1253e23ef914cea4300700e33a821e487f8f644ce263",
+    "frontend/components/PrimaryNav.tsx": "58c16c5b0729153a341fba80a2a32e323160cab59079aded3a6ae39fd40aad47",
+    "frontend/components/assistant/AnswerView.tsx": "f500d800f1c233df7abb289d54d941a2100a190b3e8452351fe99f51c67a8097",
+    "frontend/components/assistant/AskForm.tsx": "baf76d0a4c1074b334acdb20b018a9daf5ce5e5ad4728fc0f03ebfdc07ea2a90",
+    "frontend/components/assistant/AssistantClient.tsx": "07a97875e66602bd0f309abbef98935750b84b6e09a22c86123383166031feaf",
+    "frontend/components/assistant/PlanView.tsx": "1c5bee322140dc6f45a7e6e0887d3e8ae367392f2837a0988573749512ecd1e8",
+    "frontend/components/assistant/StatusPanels.tsx": "07ece904ddec9c5f1ff5b8accb7346736e1f57982957cba393297ce89e86cb02",
+    "frontend/components/assistant/ui.tsx": "c797ef167b272ff2f0d4323b6895ff954046c62bcc5320244f175f4404630184",
+    "frontend/components/assistant/useAssistant.ts": "96dfc688d772be816042526aed69dad1558961cc698d089d54c7cec2beec6d0e",
+    "frontend/lib/assistant/api.ts": "5e1d66b4a145744ac581e96c59b547c576306f472ab65526bbf51b5415d83408",
+    "frontend/lib/assistant/checks.ts": "e49d7a954d174c451748e73d68246737720df900da514519874d6b67d713f382",
+    "frontend/lib/assistant/contract.ts": "35e6fe9409eccecbeb497a550098d1a0df234f58ae5f233904e3e1fe76afcede",
+    "frontend/lib/assistant/featureGate.ts": "23cef308ef5a9534d8e52646d91dae4c3acf5ba504a7f7a67d5876b8222819aa",
+    "frontend/lib/assistant/form.ts": "f0cb9159e28aed9922532d2aa2770887e014bd6ce660f3898089b9e080bf6139",
+    "frontend/lib/assistant/guard.ts": "0d35c2f14ee3e1b8b8642ef58c6403f69ee426746c5af60a8d10cad401521eb5",
+    "frontend/lib/assistant/text.ts": "f8bd9bc56871aea27e904a5952b3f298d8ed8137b94d4ee2cd110b3f8492db98",
+    "frontend/next.config.js": "2e33455f16d9b43621c840907e36002921be8c216113649a13e3b9bca71a6db4",
+    "frontend/proxy.ts": "e735e9c4ba7ce5d20a89c0d2df733b183d484ec981fd8e671afce50d2fad9d45"
+  }
+}

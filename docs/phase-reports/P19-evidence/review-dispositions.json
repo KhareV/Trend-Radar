@@ -1,0 +1,62 @@
+{
+  "status": "ALL_SOURCE_FINDINGS_REPAIRED_INDEPENDENT_REVIEW_PASS_FINAL_EXECUTABLE_GATES_PASS",
+  "original_receipts": [
+    "evidence-review-sonnet-final.json",
+    "opus-adversarial-review.json",
+    "security-review-sonnet-recheck.json"
+  ],
+  "Sonnet": {
+    "F1": "Failed/undefined stored P16/P17 tests => unavailable; no valid-held-out label.",
+    "F2": "Stored negative controls/uncertainty plus Sharpe annualization/risk-free assumptions disclosed; no unsupported4of5 narrative.",
+    "F3": "Nontechnical metadata-only P14 alert => UNVERIFIED_REPORT; actual passage required for VERIFIED_SOURCE.",
+    "F4": "Planner reserves retrieval and mandatory fresh authorization within12totalcalls before execution; distinctissuer tests.",
+    "F5": "Strict above/over/greaterthan => gte AND NOTeq; atleast remains inclusive.",
+    "F6": "Explicit financial/risk omissions, warnings, mismatch/truncation and quant staleness; honestPARTIAL.",
+    "F7": "Pre-cutoff alert retrieval ceiling reported as bounded/truncatedPARTIAL.",
+    "F8": "Exact bounded Decimal formatting without normalize rounding; unsupported extreme values withheld without wholetoolcrash.",
+    "F9": "Risk measurements retain price basis/adjustment vintage/benchmark disclosure.",
+    "F10": "Contested/contradicting events prioritized before bounded selection; counterevidence preserved.",
+    "F11": "Public document metadata without passage not typed as verified passage evidence."
+  },
+  "Opus": {
+    "F1": "Plan hash binds trusted workspace/optionalscope; answer/citation/per-tool/final guards reject rebind.",
+    "F2": "Prepared bytes serialized and reauthorized before successful generation audit/session citation commit; route sends prepared bytes only.",
+    "F3": "Oversize/unserializable returned output charges reservation, tokens max actualestimate/reported; malformedtokenmetadata additionallyfixed.",
+    "F4": "Per-document retention expiry stamped/read-time and rechecked through final release.",
+    "F5": "Claimed optout failure cleanup, lazy expiry purge and AI-off fixture-only cleanup CLI; duplicate losingrequest cannotdeleteactive.",
+    "F6": "Persist canonicalresolvedIDs and anonymous unresolvedmarkers only, no questionfragments/rawworkspacekey.",
+    "F7": "Templates bound to actualmode/currentcapability.",
+    "F8": "HTMLentity/Unicode/hex and boundedpercent/base64 decoding before financial masking; chunk/view/depth exhaustion sensitive.",
+    "F9": "Citation final release requires live unchanged session/binding; deletion duringread refuses.",
+    "F10": "Clientlongrequest120s covers server90s; lease120s, boundedcleanup."
+  },
+  "Sonnet_recheck_Low": {
+    "R1": "claimedflag protectsactiveoptoutanswer fromduplicate cleanup",
+    "R2": "fullreservationcost set immediatelyafterproviderreturns beforetokenparsing",
+    "R3": "base64chunk/viewbudget exhaustion sensitive sentinel"
+  },
+  "fallback_security": "Furtherdecodingafterdepth4 => sensitive sentinel; depth5/6/12regressions37PASSmodule",
+  "fallback_UX": [
+    "Storeintegrityrefusal terminalUNKNOWN clearspriorauthorizedanswer,citations,plan,caps,usage,universe andprivatecontext/consent",
+    "Planstage terminalrefusal focusesvisibleheading instead ofemptyhiddenalert"
+  ],
+  "source_recheck_receipts": [
+    "security-review-sol-final.json",
+    "evidence-review-sol-final.json",
+    "ux-review-sol-final.json"
+  ],
+  "residuals": [
+    "No production authentication/tenantisolation; single-user disposablefixture only, public/hostile-network exposure prohibited",
+    "External processing/provider/credential/jurisdiction/privacy/spend approval absent and adapteralwaysclosed",
+    "Fixtureworkspace key entropy/hash and local unauthenticated host boundary not production security; no authentication claim",
+    "Source-wide operational coverage has no historical snapshot and remains unavailableasof",
+    "Complex source data may be withheld under bounded privacy/rights/precision/retrieval limits; no completecoverage or predictiveclaim"
+  ],
+  "not_PASS": [
+    "Two originalClaude coding429terminations",
+    "FinalClaude Sonnet evidence/security rechecks weeklyusage limit",
+    "Interrupted broad runs",
+    "Superseded failing/pre-repair test aggregates"
+  ],
+  "final_evidence": "verification-summary.json"
+}

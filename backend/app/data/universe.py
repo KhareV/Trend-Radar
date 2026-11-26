@@ -21,6 +21,7 @@ class StockInfo(NamedTuple):
     name: str
     sector: str
     industry: str
+    isin: str = ""
 
 
 def load_universe() -> list[StockInfo]:
@@ -69,6 +70,7 @@ def _load_nifty500(csv_path: str) -> list[StockInfo]:
             name     = str(row.get("name", ticker)).strip(),
             sector   = str(row.get("sector", "Unknown")).strip(),
             industry = str(row.get("industry", row.get("sector", "Unknown"))).strip(),
+            isin     = str(row.get("isin", "") or "").strip(),
         ))
     log.info("Loaded %d tickers from Nifty 500 CSV", len(results))
     return results

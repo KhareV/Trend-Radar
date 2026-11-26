@@ -6,10 +6,11 @@ import { ArrowLeftRight, Search, TrendingUp, TrendingDown, Minus } from "lucide-
 import clsx from "clsx";
 import { fetchStock, fetchChartData, fetchLeaderboard } from "@/lib/api";
 import type { StockDetail, ChartData, LeaderboardRow } from "@/lib/types";
-import { fmtINR, fmtPct, fmtNum, fmtMarketCap } from "@/lib/format";
+import { fmtPrice, fmtPct, fmtNum, fmtMarketCap } from "@/lib/format";
 import { useOfflineStatus } from "@/lib/offline";
 import ScoreBar from "@/components/ScoreBar";
 import WatchlistButton from "@/components/WatchlistButton";
+import V2CompareClient from "./V2CompareClient";
 
 interface PickerOpt { ticker: string; name: string | null; }
 
@@ -42,14 +43,18 @@ function StockPicker({
 
   return (
     <div className="relative w-full">
+      <label htmlFor={listId + "-input"} className="mb-1 block text-sm font-medium text-muted">{label === "a" ? "First stock" : "Second stock"}</label>
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
         <input
+          id={listId + "-input"}
           list={listId}
+          autoComplete="off"
+          spellCheck={false}
           value={value}
           onChange={(e) => onChange(e.target.value.toUpperCase())}
           placeholder={`Type a ticker (e.g. RELIANCE.NS)`}
-          className="h-10 w-full rounded-md border border-border bg-surface-2 pl-9 pr-3 font-mono text-sm text-text placeholder-muted transition-colors focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30"
+          className="h-11 w-full rounded-md border border-border bg-surface-2 pl-9 pr-3 font-mono text-sm text-text placeholder-muted transition-colors focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30"
         />
       </div>
       <datalist id={listId}>
@@ -73,11 +78,11 @@ interface MetricRowProps {
 function MetricRow({ label, a, b, winner }: MetricRowProps) {
   return (
     <tr className="border-b border-border/40 last:border-0">
-      <td className="px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-muted">{label}</td>
+      <th scope="row" className="px-4 py-2.5 text-left text-sm font-medium text-muted">{label}</th>
       <td className={clsx("px-4 py-2.5 text-right tabular-nums text-sm",
-        winner === "a" && "bg-bull/5 font-semibold text-bull")}>{a}</td>
+        winner === "a" && "bg-bull/5 font-semibold text-bull")}>{a}{winner === "a" && <span className="sr-only"> (favorable direction for this metric)</span>}</td>
       <td className={clsx("px-4 py-2.5 text-right tabular-nums text-sm",
-        winner === "b" && "bg-bull/5 font-semibold text-bull")}>{b}</td>
+        winner === "b" && "bg-bull/5 font-semibold text-bull")}>{b}{winner === "b" && <span className="sr-only"> (favorable direction for this metric)</span>}</td>
     </tr>
   );
 }
@@ -93,21 +98,21 @@ function compareNum(a: number | null | undefined, b: number | null | undefined, 
 /** Normalize each candle close array to 100 at the slice start. */
 function normalizeArr(values: number[], n: number): number[] {
   const slice = values.slice(-n);
-  if (slice.length === 0 || slice[0] === 0) return [];
+  if (slice.length === 0 || slice[0] <= 0 || slice.some(value => !Number.isFinite(value))) return [];
   return slice.map(v => (v / slice[0]) * 100);
 }
 
-export default function ComparePage() {
+function LegacyComparePage() {
   const searchParams = useSearchParams();
   const { offline } = useOfflineStatus();
   const [aTicker, setATicker] = useState(searchParams.get("a") ?? "RELIANCE.NS");
   const [bTicker, setBTicker] = useState(searchParams.get("b") ?? "TCS.NS");
-  const [aStock, setAStock] = useState<StockDetail | null>(null);
-  const [bStock, setBStock] = useState<StockDetail | null>(null);
-  const [aChart, setAChart] = useState<ChartData | null>(null);
-  const [bChart, setBChart] = useState<ChartData | null>(null);
-  const [loadingA, setLoadingA] = useState(false);
-  const [loadingB, setLoadingB] = useState(false);
+  const [storedAStock, setAStock] = useState<StockDetail | null>(null);
+  const [storedBStock, setBStock] = useState<StockDetail | null>(null);
+  const [storedAChart, setAChart] = useState<ChartData | null>(null);
+  const [storedBChart, setBChart] = useState<ChartData | null>(null);
+  const [loadedATicker, setLoadedATicker] = useState<string | null>(null);
+  const [loadedBTicker, setLoadedBTicker] = useState<string | null>(null);
 
   useEffect(() => {
     const p = new URLSearchParams();
@@ -117,25 +122,35 @@ export default function ComparePage() {
   }, [aTicker, bTicker]);
 
   useEffect(() => {
-    if (!aTicker) { setAStock(null); setAChart(null); return; }
-    setLoadingA(true);
+    if (!aTicker) return;
+    let cancelled = false;
     Promise.allSettled([fetchStock(aTicker), fetchChartData(aTicker, 365)]).then(([s, c]) => {
+      if (cancelled) return;
       setAStock(s.status === "fulfilled" ? s.value : null);
       setAChart(c.status === "fulfilled" ? c.value : null);
-      setLoadingA(false);
+      setLoadedATicker(aTicker);
     });
+    return () => { cancelled = true; };
   }, [aTicker]);
 
   useEffect(() => {
-    if (!bTicker) { setBStock(null); setBChart(null); return; }
-    setLoadingB(true);
+    if (!bTicker) return;
+    let cancelled = false;
     Promise.allSettled([fetchStock(bTicker), fetchChartData(bTicker, 365)]).then(([s, c]) => {
+      if (cancelled) return;
       setBStock(s.status === "fulfilled" ? s.value : null);
       setBChart(c.status === "fulfilled" ? c.value : null);
-      setLoadingB(false);
+      setLoadedBTicker(bTicker);
     });
+    return () => { cancelled = true; };
   }, [bTicker]);
 
+  const loadingA = Boolean(aTicker) && loadedATicker !== aTicker;
+  const loadingB = Boolean(bTicker) && loadedBTicker !== bTicker;
+  const aStock = aTicker && !loadingA ? storedAStock : null;
+  const bStock = bTicker && !loadingB ? storedBStock : null;
+  const aChart = aTicker && !loadingA ? storedAChart : null;
+  const bChart = bTicker && !loadingB ? storedBChart : null;
   const normalizeWindow = 120;
   const aNorm = useMemo(
     () => (aChart ? normalizeArr(aChart.candles.map(c => c.close), normalizeWindow) : []),
@@ -150,14 +165,14 @@ export default function ComparePage() {
     const a = aStock, b = bStock;
     const W = (w: "a" | "b" | "tie" | null) => (aStock && bStock ? w : null);
     return [
-      { label: "Last price",     a: a ? `₹${fmtINR(a.last_price)}` : "—",                       b: b ? `₹${fmtINR(b.last_price)}` : "—",                        winner: null },
+      { label: "Last price",     a: a ? fmtPrice(a.last_price) : "—",                       b: b ? fmtPrice(b.last_price) : "—",                        winner: null },
       { label: "1-day change",   a: a ? fmtPct(a.pct_change_1d) : "—",                           b: b ? fmtPct(b.pct_change_1d) : "—",
         winner: W(compareNum(a?.pct_change_1d, b?.pct_change_1d)) },
       { label: "Composite",      a: a ? <ScoreBar score={a.composite_score} size="sm" /> : "—", b: b ? <ScoreBar score={b.composite_score} size="sm" /> : "—",
         winner: W(compareNum(a?.composite_score, b?.composite_score)) },
-      { label: "RS Rank",        a: a?.rs_rank?.toFixed(0) ?? "—",                              b: b?.rs_rank?.toFixed(0) ?? "—",
+      { label: "RS Rank",        a: fmtNum(a?.rs_rank ?? null, 0),                              b: fmtNum(b?.rs_rank ?? null, 0),
         winner: W(compareNum(a?.rs_rank, b?.rs_rank)) },
-      { label: "Trend Template", a: a?.trend_template_score?.toFixed(0) ?? "—",                  b: b?.trend_template_score?.toFixed(0) ?? "—",
+      { label: "Trend Template", a: fmtNum(a?.trend_template_score ?? null, 0),                  b: fmtNum(b?.trend_template_score ?? null, 0),
         winner: W(compareNum(a?.trend_template_score, b?.trend_template_score)) },
       { label: "ADX",            a: fmtNum(a?.adx ?? null, 1),                                   b: fmtNum(b?.adx ?? null, 1),
         winner: W(compareNum(a?.adx, b?.adx)) },
@@ -197,7 +212,8 @@ export default function ComparePage() {
         <button
           type="button"
           onClick={() => { const t = aTicker; setATicker(bTicker); setBTicker(t); }}
-          className="hidden h-10 w-10 items-center justify-center justify-self-center rounded-md border border-border bg-surface-2 text-muted transition-colors hover:border-accent/50 hover:text-accent sm:inline-flex"
+          aria-label="Swap stocks"
+          className="inline-flex h-11 w-11 items-center justify-center justify-self-center rounded-md border border-border bg-surface-2 text-muted transition-colors hover:border-accent/50 hover:text-accent"
           title="Swap stocks"
         >
           <ArrowLeftRight className="h-4 w-4" />
@@ -223,11 +239,11 @@ export default function ComparePage() {
                     <span className="h-2 w-2 rounded-full bg-accent pulse-glow" />
                   )}
                 </div>
-                <p className="mt-0.5 max-w-[220px] truncate text-xs text-muted">
-                  {s?.name ?? "No data"}
+                <p className="mt-0.5 break-words text-sm text-muted">
+                  {s?.name ?? ((side === "a" ? loadingA : loadingB) ? "Loading stock…" : "Stock unavailable")}
                 </p>
               </div>
-              {s?.pct_change_1d != null && (
+              {s?.pct_change_1d != null && Number.isFinite(s.pct_change_1d) && (
                 <span className={clsx("badge", s.pct_change_1d >= 0 ? "badge-bull" : "badge-bear")}>
                   {s.pct_change_1d >= 0
                     ? <TrendingUp className="h-3 w-3" />
@@ -240,18 +256,19 @@ export default function ComparePage() {
             {s && (
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-muted">Price</p>
-                  <p className="mt-1 text-xl font-semibold tabular-nums text-text">
-                    ₹{fmtINR(s.last_price)}
+                  <p className="text-sm font-medium text-muted">Price</p>
+                  <p className="mt-1 break-words text-xl font-semibold tabular-nums text-text">
+                    {fmtPrice(s.last_price)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-wider text-muted">Composite</p>
+                  <p className="text-sm font-medium text-muted">Composite</p>
                   <p className={clsx(
                     "mt-1 text-xl font-semibold tabular-nums",
-                    (s.composite_score ?? 0) >= 75 ? "text-bull"
-                    : (s.composite_score ?? 0) >= 50 ? "text-accent"
-                    : (s.composite_score ?? 0) >= 25 ? "text-warn" : "text-bear"
+                    s.composite_score == null || !Number.isFinite(s.composite_score) ? "text-muted"
+                    : s.composite_score >= 75 ? "text-bull"
+                    : s.composite_score >= 50 ? "text-accent"
+                    : s.composite_score >= 25 ? "text-warn" : "text-bear"
                   )}>
                     {fmtNum(s.composite_score, 1)}
                   </p>
@@ -274,15 +291,16 @@ export default function ComparePage() {
 
       {/* Metrics table */}
       {hasBoth ? (
-        <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-card">
-          <table className="w-full">
+        <div role="region" aria-label="Stock comparison metrics" tabIndex={0} className="relative w-full min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-surface shadow-card">
+          <table className="w-full min-w-[480px]">
+            <caption className="p-3 text-left text-sm text-muted">Comparison metrics. Scroll horizontally for both stocks. — means unavailable. Highlighted values show the favorable direction for each metric; they are not investment recommendations.</caption>
             <thead>
               <tr className="border-b border-border/60 bg-surface-2/50 text-left text-xs uppercase tracking-wider text-muted">
-                <th className="px-4 py-3">Metric</th>
-                <th className="px-4 py-3 text-right font-mono text-accent">
+                <th scope="col" className="px-4 py-3">Metric</th>
+                <th scope="col" className="px-4 py-3 text-right font-mono text-accent">
                   {aStock?.ticker?.replace(/\.NS$/, "")}
                 </th>
-                <th className="px-4 py-3 text-right font-mono text-accent-2">
+                <th scope="col" className="px-4 py-3 text-right font-mono text-accent-2">
                   {bStock?.ticker?.replace(/\.NS$/, "")}
                 </th>
               </tr>
@@ -294,12 +312,12 @@ export default function ComparePage() {
         </div>
       ) : (
         <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-border bg-surface/50 px-4 text-center">
-          <p className="flex items-center gap-2 text-sm text-muted">
+          <p role="status" className="flex items-center gap-2 text-sm text-muted">
             {anyLoading
               ? <>Loading comparison…</>
               : offline && !aStock && !bStock
                 ? <><Minus className="h-4 w-4" /> Backend is offline and these tickers aren&apos;t in the cached snapshot.</>
-                : <><Minus className="h-4 w-4" /> Pick two tickers above to compare them side-by-side.</>}
+                : <><Minus className="h-4 w-4" /> Stock data unavailable. Check both tickers above or choose another stock to compare.</>}
           </p>
         </div>
       )}
@@ -330,7 +348,7 @@ function OverlayChart({
 
   return (
     <div className="rounded-xl border border-border bg-surface p-4 shadow-card">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
           Indexed price (rebased to 100)
         </h2>
@@ -343,18 +361,33 @@ function OverlayChart({
           </span>
         </div>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 h-56 w-full" preserveAspectRatio="none">
+      <svg role="img" aria-label={`Indexed close chart for ${aTicker} and ${bTicker}; numeric values follow below`} viewBox={`0 0 ${W} ${H}`} className="mt-3 h-56 w-full" preserveAspectRatio="none">
         {/* Zero-line at 100 (the rebase point) */}
         {(() => {
           const zeroY = H - ((100 - min) / range) * H;
           return <line x1={0} y1={zeroY} x2={W} y2={zeroY} stroke="rgba(126,138,163,0.25)" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />;
         })()}
         <path d={`M ${path(a)}`} fill="none" stroke="#4f8eff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <path d={`M ${path(b)}`} fill="none" stroke="#7c6cff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path d={`M ${path(b)}`} fill="none" stroke="#7c6cff" strokeDasharray="6 3" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
-      <p className="mt-2 text-[10px] text-muted">
-        Both series rebased to 100 at the start of the window so relative momentum is visible.
+      <p className="mt-2 text-sm text-muted">
+        Each series uses its last 120 available observations and starts at 100. Observation positions are aligned, not market dates; windows may differ. The second series is dashed.
       </p>
+      <details className="mt-2">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-accent">View indexed values as a table</summary>
+        <div role="region" aria-label="Indexed price observations" tabIndex={0} className="relative w-full min-w-0 max-w-full max-h-80 overflow-auto">
+          <table className="w-full min-w-[400px] text-right text-sm tabular-nums">
+            <caption className="p-2 text-left">Observations counted separately from each series start; values are indices, not INR.</caption>
+            <thead><tr><th scope="col">Observation</th><th scope="col">{aTicker}</th><th scope="col">{bTicker}</th></tr></thead>
+            <tbody>{Array.from({ length: Math.max(a.length, b.length) }, (_, index) => <tr key={index} className="border-t border-border"><th scope="row" className="p-2 font-normal">{index + 1}</th><td className="p-2">{fmtNum(a[index] ?? null)}</td><td className="p-2">{fmtNum(b[index] ?? null)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
     </div>
   );
+}
+
+/** The upgraded 2–5 listing comparison is feature-flagged; the v1 page below it is unchanged. */
+export default function ComparePage() {
+  return process.env.NEXT_PUBLIC_TR_V2_ENABLED === "1" && process.env.NEXT_PUBLIC_TR_V2_EVIDENCE === "1" && process.env.NEXT_PUBLIC_TR_UNIFIED !== "1" ? <V2CompareClient /> : <LegacyComparePage />;
 }

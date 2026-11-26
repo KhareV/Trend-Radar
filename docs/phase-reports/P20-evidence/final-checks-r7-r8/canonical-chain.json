@@ -1,0 +1,18 @@
+{
+  "schema": "P20_CANONICAL_CHAIN_V1",
+  "status": "PASS",
+  "scope": "SYNTHETIC_ONLY",
+  "listing_id": "NSE:AAA",
+  "issuer_id": "iss_a",
+  "instrument_id": "ins_iss_a",
+  "p02_bars": 292,
+  "scan_run_id": "a16e62b42610447ab63da0c49ddf9df4",
+  "manifest_sha256": "bd6f555717db95a216acbf739f3d1fe11f672c22e6e1c0c6b98931346dfa4c08",
+  "identity_display_state": "FIXTURE_LINK",
+  "context_facts": 6,
+  "monitor_alerts": 2,
+  "snapshot_pin_match": true,
+  "legacy_math_match": true,
+  "external_requests": 0,
+  "real_notifications": 0
+}

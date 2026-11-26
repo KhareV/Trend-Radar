@@ -1,8 +1,9 @@
 "use client";
 
+import { V2_DATA_SOURCE } from "@/lib/v2legacy";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { RefreshCw } from "lucide-react";
-import { triggerScan, fetchScanStatus } from "@/lib/api";
+import { fetchScanStatus } from "@/lib/api";
 import { useOfflineStatus } from "@/lib/offline";
 
 type Status = {
@@ -13,6 +14,7 @@ type Status = {
   data_age_hours?: number | null;
   finished_at?: string | null;
   server_time?: string;
+  session_date?: string;        // v2 data source: the latest trading session the data contains
 };
 
 /** Humanise an age in hours → "12m", "3h", "2d 4h" ago. */
@@ -26,10 +28,9 @@ function fmtAge(hours: number | null | undefined): string {
 }
 
 /**
- * Refresh control — the piece that makes the laptop-run model usable:
+ * Read-only scan status while legacy mutation is operator-gated:
  *   - Shows at a glance whether the numbers on screen are fresh, stale, or
  *     missing entirely.
- *   - One click POSTs /api/scan to trigger a background scan.
  *   - Polls /api/scan/status while running so you see `Running…` live.
  *
  * Implementation note: this uses a single self-arming `setTimeout` chain so the
@@ -76,17 +77,6 @@ export default function RefreshControl() {
     };
   }, [refresh]);
 
-  async function handleRefresh() {
-    if (status?.is_running || offline) return;
-    try {
-      await triggerScan();
-      // Immediately show as running, then let the poll loop pick up completion.
-      setStatus((s) => ({ ...s, is_running: true, status: "running" }));
-    } catch {
-      setError(true);
-    }
-  }
-
   const isRunning = Boolean(status?.is_running) || Boolean(status?.status === "running");
   const hasData   = Boolean(status?.has_data);
   const isStale   = Boolean(status?.is_stale);
@@ -101,13 +91,15 @@ export default function RefreshControl() {
     // hard failure and a healthy live connection.
     dotClass  = "bg-warn";
     textClass = "text-warn";
-    label     = ageHours != null
+    label     = process.env.NEXT_PUBLIC_TR_PERSONAL === "1"
+      ? (ageHours != null ? `Saved scan · ${fmtAge(ageHours)} old` : "Saved scan")
+      : ageHours != null
       ? `Offline — cached data (${fmtAge(ageHours)} old)`
       : "Offline — cached data";
   } else if (error) {
     dotClass  = "bg-bear";
     textClass = "text-bear";
-    label     = "Backend unreachable";
+    label     = process.env.NEXT_PUBLIC_TR_PERSONAL === "1" ? "Saved scan · no live backend" : "Backend unreachable";
   } else if (loading) {
     label = "Checking…";
   } else if (isRunning) {
@@ -125,26 +117,26 @@ export default function RefreshControl() {
   } else {
     dotClass  = "bg-bull";
     textClass = "text-bull";
-    label     = `Fresh · ${fmtAge(ageHours)} ago`;
+    label     = ageHours == null ? "Legacy data · age unknown" : `Legacy scan · ${fmtAge(ageHours)} ago`;
+  }
+
+  let shortLabel = "";
+  // v2 data source: say what the data IS (the latest trading session it contains) and, separately, how old the scan is. The two differ over weekends and exchange holidays.
+  if (V2_DATA_SOURCE && !loading && !error && hasData && typeof status?.session_date === "string") {
+    const session = new Date(`${status.session_date}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    label = isStale ? `Data as of ${session} close · scan ${fmtAge(ageHours)} old` : `Data as of ${session} close`;
+    const short = new Date(`${status.session_date}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+    shortLabel = isStale ? `${short} close · ${fmtAge(ageHours)} old` : `${short} close`;
   }
 
   return (
-    <button
-      type="button"
-      onClick={handleRefresh}
-      disabled={isRunning || loading || offline}
-      title={
-        isRunning
-          ? "A scan is already running on the backend"
-          : offline
-            ? "Backend is offline — start it to run a fresh scan"
-            : "Trigger a fresh scan on the backend"
-      }
+    <div
+      role="status"
+      aria-live="polite"
+      title="Read only. New data is fetched from the terminal: ./trendradar refresh"
       className={[
         "group inline-flex items-center gap-1.5 rounded-md border border-border",
         "bg-surface px-2.5 py-1 text-xs font-medium transition-all",
-        "hover:border-border-strong hover:bg-surface-2/60",
-        "disabled:cursor-wait disabled:opacity-70",
         textClass,
       ].join(" ")}
     >
@@ -153,8 +145,7 @@ export default function RefreshControl() {
         aria-hidden="true"
       />
       <span className={`h-1.5 w-1.5 rounded-full ${dotClass}`} aria-hidden="true" />
-      <span className="hidden sm:inline">{label}</span>
-      <span className="sm:hidden">{isRunning ? "…" : isStale ? "Stale" : "Fresh"}</span>
-    </button>
+      {shortLabel ? <><span className="sm:hidden">{shortLabel}</span><span className="hidden sm:inline">{label}</span></> : <span>{label}</span>}
+    </div>
   );
 }

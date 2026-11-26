@@ -1,0 +1,17 @@
+{
+ "candidate_digest": "1bc6b7a6ffe4f60822639d1085bac44325b99af2d8d24fddc5fb1ad424fb2454",
+ "counts": {
+  "errors": 0,
+  "executed": 2977,
+  "expected": 2977,
+  "failures": 0,
+  "skipped": 0
+ },
+ "gate_id": "CORE.TECH.BACKEND_SUITE",
+ "note": "Full backend suite, 4 isolated groups, source unchanged during the run; includes the run that crossed midnight into 10 Nov 2026 with no date-dependent failure.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/backend-final/backend-completeness.json",
+  "docs/phase-reports/P21-evidence/backend-final/backend-final-junit.xml"
+ ]
+}

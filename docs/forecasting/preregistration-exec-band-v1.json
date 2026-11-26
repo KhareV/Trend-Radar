@@ -1,0 +1,47 @@
+{
+ "schema": "TR_EXEC_PREREG_BAND_V1",
+ "registered_utc": "2026-11-22T10:22:23+00:00",
+ "registered_before": "any price return, cost, NAV or turnover of the band or of the roll-all comparator had been computed. Known before registration: only the SCORES-ONLY inventory (tools/personal/band_inventory.py; no price or outcome read): share of a cohort's top-20 still inside rank 20/30/40/60 at the next roll of the same sleeve chain = V1/ALL 0.36/0.49/0.59/0.73, V1/PIT250 0.54/0.70/0.80/0.89, MOM12_1/ALL 0.69/0.82/0.88/0.92, MOM12_1/PIT250 0.69/0.82/0.87/0.90 (so a rank-40 band is not inert); and the earlier measurement in RESIDUAL_MOMENTUM_AND_QUEUE.md section 3 that plain momentum turns over about 34 times the book a year in the executable simulator with a fresh top-20 every weekly cohort.",
+ "grade": "EXPLORATORY_HISTORICAL for an EXECUTION POLICY (survivor-conditioned 499-name store; the whole 2012-2026 history is exposed development data). It is not forecast evidence: a saving from trading less says nothing about the accuracy of the scores.",
+ "hypothesis": "holding a name that is still highly ranked (rank <= 40) at its sleeve's next roll, instead of selling it and buying it back (or an equivalent name), lowers the trading cost of the frozen ranking by more than the gross return it forgoes, so that the NET return of the combined book is higher by at least the margin, with the same scores, dates, fills, sizing and costs.",
+ "policy_EXEC_BAND_v1": {
+  "origins": "the weekly origins of the v19/pit_rescore development grid (first 2012-01-03, last 2026-10-19; 773 origins; a v1 composite and i+21 < number of sessions); origin j (0-based, in date order) belongs to sleeve chain j mod 4; the consecutive origins of one chain are four weeks (about 20 sessions) apart",
+  "roll": "at origin t_j the chain rolls at the OPEN of session t_j+1 (the same executable entry as the target y_exec). The first four origins start the four chains.",
+  "held_names": "defined PER CHAIN: the positions bought at that chain's previous roll or retained by it. The same stock may be held by several chains at once (as in the existing overlapping-sleeve baseline).",
+  "retain": "a held name is RETAINED when its score at t_j is finite, its rank among the valid names of that origin (descending score, ties by array index) is <= K = 40, and it has a valid raw open at t_j+1; its shares are kept (no trade, no top-up, no trim). Any other held name is SOLD at the open of t_j+1.",
+  "replace": "the chain then has m = 20 - (number retained) free slots; they are filled with the highest-scoring valid names (eligible, finite score, valid positive raw open, finite positive trailing 20-session median traded value) that the chain does not already hold; per-name budget per = min(min(NAV_prev/4, cash)/20, 10% of NAV_prev), shares = floor(min(per, 1% of trailing median traded value)/raw open); an order with fewer than one share, or that cash cannot pay with its costs, is a MISSED FILL (counted, not retried, money stays in cash).",
+  "capital_and_cash": "one pooled cash account, 2,500,000 starting capital, four chains each sized by a quarter of NAV at its roll, no leverage, no shorting, idle cash earns zero; the combined book is marked daily as one book.",
+  "exits": "a name is sold only at a roll (or at the stop of trading, or at the end of the window); there is no cap on how long a name is retained (the maximum is reported). A name that stops trading before its roll is liquidated at its last traded close times (1 + haircut), haircut 0 for the primary and -30% / -55% as sensitivities.",
+  "end_of_window": "on the last session of the window BOTH policies sell everything at that close and pay the sell-side costs, so unsold positions do not flatter either.",
+  "costs": "the effective-dated statutory delivery line items of backend/app/forecast/costs.py at the historical current-era rates (STT both sides, stamp on buys, exchange/SEBI/GST, a flat depository charge per scrip sold) plus an ASSUMED 10 bps per side slippage (no bid/ask data), applied to every executed trade including each sale and each purchase.",
+  "implementation": "backend/app/forecast/execsim.py::simulate_roll (new function; EX.simulate is unchanged so every earlier executable result stays reproducible)"
+ },
+ "comparator": {
+  "ROLL_ALL": "the same function with K = 0 (retain nothing): every chain sells everything and buys the top 20 at each roll. Identical origins, scores, universes, fills, sizing, costs, cash and end-of-window rule: the only difference is the retention rule.",
+  "reference_only": "the existing EX.simulate four-sleeve baseline (exact 20-session hold) is reported beside ROLL_ALL to show the effect of the roll-timing convention; it is not the comparator."
+ },
+ "scores_and_universes": "two FROZEN scores, no tuning: V1 = the as-of frozen legacy_v1 composite stored in the point-in-time store (v1_composite.npz), MOM12_1 = close[t-21]/close[t-252]-1; two universes: ALL (the 499 store) and PIT250 (the point-in-time liquid 250); four families in total.",
+ "primary_metric": "the annualised mean of the paired DAILY net-return difference of the combined book (band minus ROLL_ALL; one observation per session), on the common session range, with a moving-block bootstrap (block 63 sessions, 2000 draws, seed 0).",
+ "reported_for_every_family": [
+  "turnover per year of each policy and its change",
+  "total and annualised costs paid and the costs saved (percent of average NAV and rupees)",
+  "gross return forgone = annualised paired difference of the same two policies run with ZERO statutory costs and zero slippage",
+  "net benefit = gross difference + costs saved (decomposition checked to rounding)",
+  "share of names retained, mean and maximum holding sessions, missed fills, terminal exits, mean cash share, maximum single-name weight, maximum drawdown",
+  "the two halves 2012-2018 and 2019-2026",
+  "sensitivity (descriptive only, never decisive): K in {20, 30, 60}; slippage 0, 20, 40 bps per side; terminal haircut -30% and -55%"
+ ],
+ "margin": "+0.50 percentage points a year of NET return (stated before any result): about the size of the cost uncertainty of the 10 bps slippage assumption over the measured turnover, so a smaller saving is not distinguishable from the assumption.",
+ "decision_rule": {
+  "SUPPORTED_AS_EXECUTION_POLICY (per family)": "ALL of: (1) annualised net difference >= +0.50 pp; (2) the lower bound of the 98.75% block interval (95% two-sided adjusted for the four families, Bonferroni) is > 0; (3) the net difference is positive in BOTH halves; (4) the band's mean cash share is not more than 5 percentage points of NAV above ROLL_ALL's (a saving obtained by idling cash is not a saving); (5) the hand-verified ledger example reproduces the simulator's ledger exactly (process gate).",
+  "FUTILE (per family)": "the upper bound of the 95% block interval of the annualised net difference is < +0.50 pp.",
+  "otherwise": "INCONCLUSIVE.",
+  "reading": "a family that is SUPPORTED supports only the statement 'under these assumed costs and this survivor-conditioned history, EXEC_BAND_v1 would have lowered the cost drag of this frozen ranking by at least the margin'; it never supports a claim about forecast accuracy, about future profit, or about any score's skill."
+ },
+ "multiplicity": "four families, each judged separately at the Bonferroni-adjusted level; the sensitivities are descriptive.",
+ "failure_condition": "a rule the data do not meet is not relaxed: no change of K, margin, definition of held names or costs after the first run; a different policy is a new version registered before it is run.",
+ "ledger_check": "before the run, one chain roll with hand-computed shares, costs, cash and retained positions is encoded as a test (backend/tests/test_execsim_roll.py) and must reproduce exactly; the same test shows that K = 0 reproduces a plain sell-all-buy-all roll.",
+ "integration": "only for a SUPPORTED family: record EXEC_BAND_v1 in docs/forecasting/model-and-forecast-registry.md as an execution-policy option for that frozen score, with its assumptions; the website has no portfolio and shows no trading rule, so nothing is shown there. Confirmation path: replay the policy on the weekly journaled V1 rankings against realised prices as they mature (not before 26 matured origins); no prospective claim now.",
+ "not_run": "a band defined on the aggregate book rather than per chain; adaptive K; rank-gap hysteresis on scores rather than ranks; a trade-size or tax-lot aware version (the cost model has no tax); any learner's scores; the confirmed weekly DIST_RISK_v1 contract and all journals are untouched.",
+ "sha256_of_body_without_hash": "fcf752e70af27fe65bff7770268f8cf7ee71c67101ac0b9b7ffc717e8d1e85d9"
+}

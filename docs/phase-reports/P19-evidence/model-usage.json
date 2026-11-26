@@ -1,0 +1,233 @@
+{
+  "coding_review_agents_not_application_runtime": true,
+  "external_runtime_providers": "DISABLED_NO_CALLS_AUTHORIZED",
+  "claude_sessions": [
+    {
+      "task": "backend implementation",
+      "routing": "Claude project tr-implementer / Sonnet high",
+      "session_id": "83acaa24-3250-4458-8179-986c48de9a0d",
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 188,
+          "outputTokens": 274036,
+          "cacheReadInputTokens": 28882578,
+          "cacheCreationInputTokens": 500621,
+          "webSearchRequests": 0,
+          "costUSD": 7.631477799999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 106305,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "api_error",
+      "api_error_status": 429,
+      "status": "INCOMPLETE_USAGE_LIMITED",
+      "completed_verdict": null
+    },
+    {
+      "task": "frontend implementation",
+      "routing": "Claude project tr-implementer / Sonnet high",
+      "session_id": "dc6ff167-e994-4549-a14c-4b6e10b38cc8",
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 194,
+          "outputTokens": 218759,
+          "cacheReadInputTokens": 23003729,
+          "cacheCreationInputTokens": 382553,
+          "webSearchRequests": 0,
+          "costUSD": 6.0185629,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 65570,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "api_error",
+      "api_error_status": 429,
+      "status": "INCOMPLETE_USAGE_LIMITED",
+      "completed_verdict": null
+    }
+  ],
+  "fallback": "After completed Sonnet/Opus FAIL repairs and Sonnet conditionalPASS/3Low repairs, final Claude rechecks hit weeklyquota without verdict. Independent native SolHigh security/evidence/UX completed scopedstaticPASS against corrected source; primary full tests pending. Original usage-limited coding helpers notPASS.",
+  "optional_p19_opus": "One completedFAIL; all findings repaired; final independent SolHigh fallback recheck pending. No second Opus.",
+  "claude_review_sessions": [
+    {
+      "task": "Independent evidence/provenance/quant review",
+      "receipt": "evidence-review-sonnet-final.json",
+      "session_id": "0c2d6352-25bc-4fed-919c-7d7c218e6f8d",
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 78,
+          "outputTokens": 44685,
+          "cacheReadInputTokens": 5503557,
+          "cacheCreationInputTokens": 202018,
+          "webSearchRequests": 0,
+          "costUSD": 1.8054337,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 32226,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "completed",
+      "is_error": false,
+      "verdict": "COMPLETED_FAIL_REPAIRS_IN_PROGRESS",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "task": "One authorized optional focused adversarial review",
+      "receipt": "opus-adversarial-review.json",
+      "session_id": "72b91dd1-aa83-42b2-880f-560e6eb6a13b",
+      "modelUsage": {
+        "claude-opus-5-5": {
+          "inputTokens": 78,
+          "outputTokens": 42273,
+          "cacheReadInputTokens": 5160128,
+          "cacheCreationInputTokens": 196568,
+          "webSearchRequests": 0,
+          "costUSD": 3.4503416000000007,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 31758,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "completed",
+      "is_error": false,
+      "verdict": "COMPLETED_FAIL_REPAIRS_IN_PROGRESS",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "task": "Security final repair recheck",
+      "receipt": "security-review-sonnet-recheck.json",
+      "session_id": "7a523d94-39bf-4aee-9774-3634b1ef579a",
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 84,
+          "outputTokens": 67122,
+          "cacheReadInputTokens": 7434936,
+          "cacheCreationInputTokens": 257141,
+          "webSearchRequests": 0,
+          "costUSD": 2.4434456000000004,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 49883,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "success",
+      "is_error": false,
+      "verdict": "COMPLETED_CONDITIONAL_STATIC_PASS_3LOW_REPAIRED_PENDING_RECHECK",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "task": "Evidence recheck after315PASS",
+      "receipt": "evidence-review-sonnet-recheck.json",
+      "session_id": "3a82561a-b3a8-4599-b91f-6776ae0b194c",
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 16,
+          "outputTokens": 10604,
+          "cacheReadInputTokens": 298952,
+          "cacheCreationInputTokens": 120847,
+          "webSearchRequests": 0,
+          "costUSD": 0.6193552,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 8178,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "success",
+      "is_error": true,
+      "verdict": "INCOMPLETE_WEEKLY_USAGE_LIMIT",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "task": "Security recheck after3Low repairs",
+      "receipt": "security-review-sonnet-final-r3.json",
+      "session_id": "5e0c36d6-74f1-4323-87bd-9b881588d2d9",
+      "modelUsage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 3320,
+          "cacheReadInputTokens": 52645,
+          "cacheCreationInputTokens": 46119,
+          "webSearchRequests": 0,
+          "costUSD": 0.2229565,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2264,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "terminal_reason": "success",
+      "is_error": true,
+      "verdict": "INCOMPLETE_WEEKLY_USAGE_LIMIT",
+      "tests_executed_by_reviewer": false
+    }
+  ],
+  "native_models": {
+    "implementation": "tr_implementer: gpt-6.1-sol medium",
+    "security": "tr_security_reviewer: gpt-6.1-sol high",
+    "UX_and_evidence": "tr_critical_reviewer_sol: gpt-6.1-sol high",
+    "token_usage": "Not exposed by collaboration tool; not invented."
+  },
+  "cost_note": "CLI costUSD is provider list-price metadata, not observed subscription billing or application runtime spend. No runtime external provider is active; synthetic mock is free.",
+  "prerequisite_explorer": {
+    "routing": "Claude project bounded explorer / Haiku",
+    "receipt": "../P18-evidence/acceptance-20261104/p19-prerequisite-map.json",
+    "session_id": "be5d48ea-a8ee-4726-a5f8-a19dd8725eee",
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 22,
+        "outputTokens": 10114,
+        "cacheReadInputTokens": 267820,
+        "cacheCreationInputTokens": 42914,
+        "webSearchRequests": 0,
+        "costUSD": 0.0163202,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2105,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "status": "COMPLETED_READ_ONLY_PREREQUISITE_MAP"
+  },
+  "native_final_reviews": [
+    {
+      "receipt": "security-review-sol-final.json",
+      "verdict": "COMPLETED_SCOPED_STATIC_PASS",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "receipt": "evidence-review-sol-final.json",
+      "verdict": "COMPLETED_SCOPED_STATIC_PASS",
+      "tests_executed_by_reviewer": false
+    },
+    {
+      "receipt": "ux-review-sol-final.json",
+      "verdict": "COMPLETED_SCOPED_STATIC_PASS",
+      "tests_executed_by_reviewer": false
+    }
+  ],
+  "phase_status": "IMPLEMENTED_INDEPENDENTLY_VERIFIED_AWAITING_OWNER_ACCEPTANCE",
+  "final_executable_evidence": "verification-summary.json"
+}

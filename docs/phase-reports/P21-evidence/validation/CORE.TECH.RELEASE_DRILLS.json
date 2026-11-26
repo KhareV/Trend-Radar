@@ -1,0 +1,19 @@
+{
+ "candidate_digest": "b85c6b0868ed78af8d62090e856fc8957d3dc552aa1311ca16016507f536d3b0",
+ "counts": {
+  "drill_groups": 8,
+  "drill_tests_passed": 586,
+  "mutants": 194,
+  "mutants_equivalent_declared": 0,
+  "mutants_killed": 193,
+  "mutants_not_applicable": 1,
+  "mutants_survived": 0
+ },
+ "gate_id": "CORE.TECH.RELEASE_DRILLS",
+ "note": "Disposable recovery rehearsal PASS; drills run in an allow-list environment with the candidate digest identical before and after; the P20 hash check compared 9 suites with none unexplained. Mutation harness stamped with this candidate digest: 193 KILLED, 1 NOT_APPLICABLE (V09, a stale pattern after the task-K change; the retargeted mutant was run separately from a scratch copy of the harness and is KILLED). Not recorded as a clean zero because it was not.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/drills/drills.json",
+  "docs/phase-reports/P21-evidence/mutation-final.json"
+ ]
+}

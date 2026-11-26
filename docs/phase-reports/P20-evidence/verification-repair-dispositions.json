@@ -1,0 +1,47 @@
+{
+  "recorded_at_utc": "2026-11-06T14:11:10.878243+00:00",
+  "final_runs": "backend-final-r6 and frontend-final-r6 pending; no aggregate PASS yet",
+  "prior_runs": [
+    {
+      "run": "backend-final-r5",
+      "executed": 2372,
+      "passed": 2370,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "aggregate": "NOT_PASS_SOURCE_CHANGED",
+      "disposition": "Two obsolete assertions repaired: public schema intentionally404/internal schema asserted; native recovery OpsStore-only import allowed by exact AST+single-occurrence assertion. Both modules39PASS; complete r6 repeats them."
+    },
+    {
+      "run": "frontend-final-r5",
+      "aggregate": "NOT_PASS_SOURCE_CHANGED_AND_FAILURES",
+      "failed_gates": [
+        "assistant-flagoff",
+        "assistant",
+        "v2-browser",
+        "monitor-live",
+        "monitor",
+        "relationships",
+        "replay-live",
+        "replay"
+      ],
+      "disposition": "Corrected direct-backend private test authority, literal percent listing classification and private proxy URL logging. Host sleep produced ERR_NETWORK_IO_SUSPENDED/offline transitions and remaining timeouts. Actual focused proxy2/unit5/Opslive1/P19flagoff1/citationawake1 passed; complete awake r6 repeats all gates."
+    },
+    {
+      "run": "earlier r1-r4 runs",
+      "aggregate": "INCOMPLETE_OR_SUPERSEDED",
+      "disposition": "Retained raw logs; mandatory repairs/source changes and original private-snapshot population mismatch invalidate aggregate claims. No historical count is used as final evidence."
+    },
+    {
+      "run": "dependencies-final-r3",
+      "aggregate": "INCOMPLETE",
+      "disposition": "Old temporary pip-audit venv unavailable; fresh isolated pip-audit2.10.1 environment created. r4 all policy gates PASS, source unchanged."
+    },
+    {
+      "run": "openapi-final.log",
+      "aggregate": "FAIL_ENVIRONMENT_INVOCATION",
+      "disposition": "Resolving the venv executable symlink selected base Python without application packages. Correct absolute venv executable used in openapi-final-r2.log;3.1.0/92paths/frozen source hash PASS."
+    }
+  ],
+  "rule": "No interrupted review or run is represented as PASS; final source guards and complete inventories govern acceptance"
+}

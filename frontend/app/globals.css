@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --bg:          #080a0f;
   --surface:     #0f131c;
   --border:      #232b3d;
@@ -16,6 +17,7 @@
 html {
   /* Prevent pull-to-refresh overscroll whitespace at top/bottom of app */
   overscroll-behavior: none;
+  font-size: 16px;
 }
 
 html, body {
@@ -25,6 +27,12 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+
+body { font-size: 14px; }
+
+/* The user can switch table density without reducing readable type sizes. */
+html[data-density="compact"] table td,
+html[data-density="compact"] table th { padding-top: 0.375rem; padding-bottom: 0.375rem; }
 
 /* Subtle background texture: a barely-visible top glow, like a trading terminal */
 body::before {
@@ -55,8 +63,8 @@ body::before {
 
 /* Focus ring — visible for keyboard nav, invisible for mouse clicks */
 :focus-visible {
-  outline: 2px solid rgba(79, 142, 255, 0.55);
-  outline-offset: 2px;
+  outline: 3px solid #8fb8ff;
+  outline-offset: 3px;
   border-radius: 4px;
 }
 
@@ -94,16 +102,13 @@ body::before {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
 }
-.fade-up   { animation: fade-up 0.4s ease-out both; }
-.fade-up-1 { animation-delay: 0.06s; }
-.fade-up-2 { animation-delay: 0.12s; }
-.fade-up-3 { animation-delay: 0.18s; }
+.fade-up, .fade-up-1, .fade-up-2, .fade-up-3 { animation: none; }
 
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.98) translateY(-2px); }
   to   { opacity: 1; transform: none; }
 }
-.pop-in { animation: pop-in 0.12s ease-out both; }
+.pop-in { animation: none; }
 
 @keyframes pulse-glow {
   0%, 100% { opacity: 1; }
@@ -115,8 +120,8 @@ body::before {
   from { opacity: 0; transform: translateX(8px); }
   to   { opacity: 1; transform: none; }
 }
-.slide-in-right { animation: slide-in-right 0.3s ease-out both; }
+.slide-in-right { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-up, .pop-in, .pulse-glow, .slide-in-right { animation: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

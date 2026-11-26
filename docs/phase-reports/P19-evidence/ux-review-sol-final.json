@@ -1,0 +1,32 @@
+{
+  "reviewer": "/root/p19_ux_review",
+  "routing": "tr_critical_reviewer_sol / gpt-6.1-sol high",
+  "status": "COMPLETED_SCOPED_STATIC_PASS",
+  "timestamp_utc": "2026-11-05T09:33:20.157704+00:00",
+  "tests_executed_by_reviewer": false,
+  "logs_read": {
+    "frontend-chrome-r5.log": "46PASS1FAIL olderrorlocationassert nowcorrected",
+    "frontend-integrity-regression.log": "2newcitation/usageintegritycasesPASS; oldruntimeassertFAILcorrected"
+  },
+  "findings": "Two mandatory client defects found and repaired: STORE_TAMPERED now withdraws priorauthorizedanswer/plan/citations/usage/caps and resetsprivatecontext/consent toUNKNOWN; planstage terminalrefusal nowfocusesvisiblepageheading instead ofemptyhiddenalert. New2citation/usageand3planstagecases. Other provenance/scope/offline/race/encodedpath/telemetry protections rechecked intact.",
+  "scope": "Final static UX/client-boundary PASS; actual52-case Chrome and broader final gates pending, no overallcompletion/owneracceptance.",
+  "source_hashes": {
+    "frontend/app/layout.tsx": "365472bd1871a098f9ce1253e23ef914cea4300700e33a821e487f8f644ce263",
+    "frontend/components/assistant/AnswerView.tsx": "c12a1b6937553f27caea1d4806c2c542b697de4c4ea9ae09d5c935f3ff8cd9c7",
+    "frontend/components/assistant/AskForm.tsx": "baf76d0a4c1074b334acdb20b018a9daf5ce5e5ad4728fc0f03ebfdc07ea2a90",
+    "frontend/components/assistant/AssistantClient.tsx": "6141ac270a0fe3e9fd2e1e5f8111c28709cadd1c3138c7fbcca5f7e0c2c5bd34",
+    "frontend/components/assistant/PlanView.tsx": "1c5bee322140dc6f45a7e6e0887d3e8ae367392f2837a0988573749512ecd1e8",
+    "frontend/components/assistant/StatusPanels.tsx": "07ece904ddec9c5f1ff5b8accb7346736e1f57982957cba393297ce89e86cb02",
+    "frontend/components/assistant/ui.tsx": "c797ef167b272ff2f0d4323b6895ff954046c62bcc5320244f175f4404630184",
+    "frontend/components/assistant/useAssistant.ts": "2fbf35dc39f2e2cf641fe27ff80d6d5a9f7a4703868005e8193f3028e8244465",
+    "frontend/lib/assistant/api.ts": "646d32f79421b2a714cf1c48b446b5b330e4c37cbf8243efc9d34281b5c5a35e",
+    "frontend/lib/assistant/checks.ts": "e49d7a954d174c451748e73d68246737720df900da514519874d6b67d713f382",
+    "frontend/lib/assistant/contract.ts": "67c36741d0712a322a86417e3aaab2ec5189dd07defb26467bc23d75b9984edf",
+    "frontend/lib/assistant/featureGate.ts": "23cef308ef5a9534d8e52646d91dae4c3acf5ba504a7f7a67d5876b8222819aa",
+    "frontend/lib/assistant/form.ts": "f0cb9159e28aed9922532d2aa2770887e014bd6ce660f3898089b9e080bf6139",
+    "frontend/lib/assistant/guard.ts": "0d35c2f14ee3e1b8b8642ef58c6403f69ee426746c5af60a8d10cad401521eb5",
+    "frontend/lib/assistant/text.ts": "f6373ba6ee74d134f23f82d3d161ca32659208c1e1d61ffe2f479546409cd24f",
+    "frontend/proxy.ts": "e735e9c4ba7ce5d20a89c0d2df733b183d484ec981fd8e671afce50d2fad9d45"
+  },
+  "token_usage": "Not exposed by collaboration tool; not invented."
+}

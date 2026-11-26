@@ -1,0 +1,16 @@
+{
+ "amendments": [
+  {
+   "applies_to": {
+    "v5": "4abac6371d6d15c311dbdf2f6952b9a049623585b65956d062d6c55964a1ef6e",
+    "v6": "bfb019d6944825d0e7463142d6d7a089f715d128e6ae7e7abce04b91dc207df0"
+   },
+   "consequence": "the first v5 run (finished) and the interrupted first v6 run are VOID and superseded; both studies are re-run unchanged after the repair (code repaired once, regression test added). Nothing else in either pre-registration changed; the first v5 numbers (ensemble 0.0602 vs 0.0584 ALL, 0.0497 vs 0.0501 PIT250) are listed here only for transparency.",
+   "defect": "panelfeat.rank_norm_cols used scipy.stats.rankdata, which returns NaN for the WHOLE column when one entry is NaN; any new feature with a single missing value among the eligible names at an origin was therefore replaced by the neutral value 0 for every name at that origin. The 18 original features are never NaN among eligible names (eligibility requires finite values), so every earlier result is unaffected (checked: unchanged code path). The new sector and delivery features were affected.",
+   "how_found": "the first delivery run gave BIT-IDENTICAL mean RankIC to the 18-feature model for ElasticNet and the boosted tree, which a real feature set cannot do; a diagnostic showed all four delivery columns exactly 0 on eligible rows.",
+   "id": "V56-D1",
+   "registered_utc": "2026-11-19T08:15:03+00:00"
+  }
+ ],
+ "schema": "TR_LONG_PREREG_V5_V6_AMENDMENTS"
+}

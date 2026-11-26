@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="45" skipped="0" tests="267" time="16.201" timestamp="2026-11-06T01:09:13.954552+05:30" hostname="MacBook-Air.local"><testcase classname="tests.test_ops_runtime_p20" name="test_actual_verification_job_is_idempotent_read_only_and_reports_durable_outcome" time="1.262" /><testcase classname="tests.test_ops_runtime_p20" name="test_maintenance_fences_actual_api_and_jobs" time="0.544" /><testcase classname="tests.test_ops_runtime_p20" name="test_worker_expiry_during_callback_never_reports_success" time="0.005" /><testcase classname="tests.test_ops_runtime_p20" name="test_optional_invalid_store_does_not_block_core_but_is_unavailable_in_health" time="0.829" /><testcase classname="tests.test_ops_runtime_p20" name="test_bounded_metrics_have_no_arbitrary_labels_and_expire" time="0.001" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_cli_backup_health_and_inactive_restore" time="1.224" /><testcase classname="tests.test_ops_jobs_p20" name="test_idempotency_queue_bounds_and_no_payload_or_key_storage" time="0.005" /><testcase classname="tests.test_ops_jobs_p20" name="test_claim_is_atomic_across_two_instances_and_fenced_after_expiry" time="0.008" /><testcase classname="tests.test_ops_jobs_p20" name="test_bounded_retries_exhaustion_and_drain" time="0.007" /><testcase classname="tests.test_ops_jobs_p20" name="test_runner_uses_injected_handler_only_and_sanitizes_failure" time="0.009" /><testcase classname="tests.test_ops_jobs_p20" name="test_idempotency_survives_process_restart" time="0.492" /><testcase classname="tests.test_ops_jobs_p20" name="test_sqlite_busy_is_typed_and_does_not_accept_job" time="0.170" /><testcase classname="tests.test_ops_jobs_p20" name="test_expired_recovery_preserves_pending_limit" time="0.008" /><testcase classname="tests.test_ops_jobs_p20" name="test_heartbeat_retains_lease_and_wrong_fence_cannot_extend" time="0.010" /><testcase classname="tests.test_ops_providers_p20" name="test_circuit_opens_after_bounded_retry_exhaustion_then_half_open_recovers" time="0.002" /><testcase classname="tests.test_ops_providers_p20" name="test_rate_limit_and_late_answer_never_escape_retry_budget" time="0.001" /><testcase classname="tests.test_ops_providers_p20" name="test_bulkhead_rejects_concurrent_excess_without_queuing" time="0.001" /><testcase classname="tests.test_ops_providers_p20" name="test_noncooperative_adapter_returns_typed_deadline_and_retains_worker_slot" time="0.061" /><testcase classname="tests.test_ops_providers_p20" name="test_scheduler_requires_explicit_fixture_executor" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_guard_default_deadline_is_backwards_compatible_and_finite" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_process_worker_ceiling_applies_across_distinct_guard_instances" time="0.049" /><testcase classname="tests.test_ops_providers_p20" name="test_failed_worker_start_releases_both_admission_slots" time="0.001" /><testcase classname="tests.test_ops_providers_p20" name="test_worker_scheduled_only_after_deadline_does_not_begin_callback" time="0.026" /><testcase classname="tests.test_context_p10" name="test_document_identity_is_deterministic_and_changes_per_revision" time="0.001" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over0]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over1]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over2]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over3]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over4]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over5]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over6]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over7]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over8]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over9]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over10]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over11]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over12]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over13]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over14]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over15]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over16]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over17]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_document_invariants_reject_inconsistent_records[over18]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_an_incomplete_statement_context_must_be_flagged_and_unknowns_are_kept_unknown" time="0.000" /><testcase classname="tests.test_context_p10" name="test_timestamps_are_parsed_without_assumptions" time="0.002" /><testcase classname="tests.test_context_p10" name="test_identifier_safety" time="0.000" /><testcase classname="tests.test_context_p10" name="test_catalogue_is_complete_unique_and_every_real_candidate_is_unverified" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unknown_rights_are_denied_for_every_real_source_and_every_operation" time="0.002" /><testcase classname="tests.test_context_p10" name="test_fixture_rights_are_explicit_per_operation_and_unknown_means_denied" time="0.001" /><testcase classname="tests.test_context_p10" name="test_synthetic_sources_are_disabled_unless_fixture_mode_and_news_needs_its_key" time="0.001" /><testcase classname="tests.test_context_p10" name="test_the_synthetic_adapter_refuses_real_sources" time="0.000" /><testcase classname="tests.test_context_p10" name="test_a_real_source_stays_blocked_even_when_handed_an_adapter" time="0.015" /><testcase classname="tests.test_context_p10" name="test_paginated_ingestion_stores_each_item_once_with_distinct_clocks" time="0.036" /><testcase classname="tests.test_context_p10" name="test_rerun_is_idempotent_and_uses_the_conditional_header" time="0.109" /><testcase classname="tests.test_context_p10" name="test_replaying_every_item_without_a_conditional_match_changes_nothing_but_last_seen" time="0.162" /><testcase classname="tests.test_context_p10" name="test_changed_feed_defeats_the_conditional_header_and_new_items_arrive" time="0.047" /><testcase classname="tests.test_context_p10" name="test_failure_on_a_later_page_keeps_earlier_pages_and_resumes_from_the_checkpoint" time="0.049" /><testcase classname="tests.test_context_p10" name="test_a_killed_process_leaves_a_recoverable_attempt_and_no_partial_page" time="0.038" /><testcase classname="tests.test_context_p10" name="test_a_stale_running_attempt_is_recovered_automatically" time="0.028" /><testcase classname="tests.test_context_p10" name="test_the_page_budget_yields_a_partial_run_that_resumes" time="0.045" /><testcase classname="tests.test_context_p10" name="test_pagination_loops_and_oversized_pages_are_failures_that_store_nothing" time="0.041" /><testcase classname="tests.test_context_p10" name="test_rate_limits_honour_retry_after_with_a_cap_and_stop_after_bounded_attempts" time="0.040" /><testcase classname="tests.test_context_p10" name="test_timeouts_use_bounded_exponential_backoff_and_5xx_retries_but_4xx_does_not" time="0.034" /><testcase classname="tests.test_context_p10" name="test_minimum_request_interval_paces_requests" time="0.001" /><testcase classname="tests.test_context_p10" name="test_missing_credentials_block_without_any_request" time="0.014" /><testcase classname="tests.test_context_p10" name="test_credentials_are_never_logged_printed_stored_or_echoed" time="0.038" /><testcase classname="tests.test_context_p10" name="test_ingestion_blocked_by_a_revoked_licence_makes_no_request" time="0.013" /><testcase classname="tests.test_context_p10" name="test_a_licence_revoked_between_pages_stops_the_run_and_keeps_the_checkpoint" time="0.038" /><testcase classname="tests.test_context_p10" name="test_no_retain_grant_means_nothing_is_stored_at_all" time="0.018" /><testcase classname="tests.test_context_p10" name="test_no_text_grant_keeps_authorised_metadata_only" time="0.022" /><testcase classname="tests.test_context_p10" name="test_no_excerpt_grant_stores_no_excerpt" time="0.025" /><testcase classname="tests.test_context_p10" name="test_revocation_propagates_to_stored_documents_text_and_links" time="0.041" /><testcase classname="tests.test_context_p10" name="test_a_text_only_revocation_purges_text_but_keeps_metadata" time="0.036" /><testcase classname="tests.test_context_p10" name="test_an_unknown_source_in_storage_fails_closed_on_reconcile" time="0.031" /><testcase classname="tests.test_context_p10" name="test_storage_expiry_purges_text_after_the_retention_window" time="0.063" /><testcase classname="tests.test_context_p10" name="test_a_shorter_agreement_retention_wins_over_the_default_and_ends_everything_it_covers" time="0.034" /><testcase classname="tests.test_context_p10" name="test_blob_garbage_collection_removes_orphans_even_with_a_dead_attempt_row" time="0.031" /><testcase classname="tests.test_context_p10" name="test_blob_store_paths_come_only_from_hashes" time="0.003" /><testcase classname="tests.test_context_p10" name="test_a_well_formed_item_passes_and_keeps_its_declared_facts" time="0.000" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[2026-13-45T00:00:00Z-MALFORMED_DATE]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[not a date-MALFORMED_DATE]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[-MALFORMED_DATE]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[2026-10-31T09:00:00-NAIVE_TIMESTAMP]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[2026-11-01T12:06:00Z-FUTURE_PUBLICATION]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[2027-01-01T00:00:00Z-FUTURE_PUBLICATION]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[1989-12-31T23:59:59Z-IMPLAUSIBLE_PAST_DATE]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_malformed_naive_future_and_implausible_publication_times_are_quarantined[0001-01-01T00:00:00Z-IMPLAUSIBLE_PAST_DATE]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_time_edges_and_unknown_publication_are_not_invented" time="0.001" /><testcase classname="tests.test_context_p10" name="test_html_is_reduced_to_text_and_active_content_is_flagged_never_executed" time="0.002" /><testcase classname="tests.test_context_p10" name="test_markup_bombs_and_instruction_text_are_handled_as_data" time="0.054" /><testcase classname="tests.test_context_p10" name="test_content_type_signature_encoding_and_size_checks" time="0.001" /><testcase classname="tests.test_context_p10" name="test_oversized_payloads_are_rejected_at_the_documented_limits" time="0.122" /><testcase classname="tests.test_context_p10" name="test_pdf_structure_is_inspected_never_parsed" time="0.001" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[http://fixtures.trendradar.test/a-URL_SCHEME_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[file:///etc/passwd-URL_SCHEME_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[javascript:alert(1)-URL_SCHEME_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[ftp://fixtures.trendradar.test/a-URL_SCHEME_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[data:text/html,&lt;script&gt;-URL_SCHEME_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://127.0.0.1/a-URL_IP_LITERAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://169.254.169.254/latest/meta-data-URL_IP_LITERAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://[::1]/a-URL_IP_LITERAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://10.0.0.5/a-URL_IP_LITERAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://8.8.8.8/a-URL_IP_LITERAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://2130706433/a-URL_IP_LITERAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://localhost/a-URL_HOST_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://evil.example/a-URL_HOST_NOT_ALLOWED]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test.evil.example/a-URL_HOST_NOT_ALLOWED]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://evil.example/fixtures.trendradar.test-URL_HOST_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test@evil.example/a-URL_USERINFO]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://user:pw@fixtures.trendradar.test/a-URL_USERINFO]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test:8443/a-URL_PORT_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test/../../etc/passwd-PATH_TRAVERSAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test/a/%2e%2e/%2e%2e/etc-PATH_TRAVERSAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test/a/%252e%252e/x-PATH_TRAVERSAL]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test/a\\..\\b-URL_INVALID]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test/a b-URL_INVALID]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[https://fixtures.trendradar.test/a\nb-URL_INVALID]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[url24-URL_INVALID]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[-URL_INVALID]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_unsafe_urls_are_rejected_before_any_fetch_could_happen[//fixtures.trendradar.test/a-URL_SCHEME_NOT_ALLOWED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_dns_answers_are_checked_and_the_default_resolver_does_no_lookup" time="0.000" /><testcase classname="tests.test_context_p10" name="test_redirect_chains_are_validated_hop_by_hop" time="0.001" /><testcase classname="tests.test_context_p10" name="test_identifiers_titles_languages_and_types_are_validated" time="0.001" /><testcase classname="tests.test_context_p10" name="test_quarantine_isolates_bad_items_and_stores_reasons_not_content" time="0.036" /><testcase classname="tests.test_context_p10" name="test_an_unexpected_failure_in_one_item_quarantines_it_and_the_page_still_commits" time="0.024" /><testcase classname="tests.test_context_p10" name="test_a_failing_source_neither_blocks_nor_corrupts_another" time="0.024" /><testcase classname="tests.test_context_p10" name="test_identical_content_under_a_different_url_and_item_id_is_a_duplicate_sharing_one_blob" time="0.082" /><testcase classname="tests.test_context_p10" name="test_the_same_bytes_from_two_different_sources_are_not_merged" time="0.027" /><testcase classname="tests.test_context_p10" name="test_a_corrected_filing_becomes_a_new_revision_and_the_original_stays_auditable" time="0.034" /><testcase classname="tests.test_context_p10" name="test_a_correction_published_as_a_new_item_supersedes_the_item_it_names" time="0.036" /><testcase classname="tests.test_context_p10" name="test_a_restated_statement_keeps_both_vintages_with_their_declared_context" time="0.029" /><testcase classname="tests.test_context_p10" name="test_revoked_then_re_granted_rights_create_a_fresh_revision_not_a_resurrection" time="0.030" /><testcase classname="tests.test_context_p10" name="test_each_category_keeps_its_own_declared_context_and_no_facts_are_derived" time="0.045" /><testcase classname="tests.test_context_p10" name="test_licensed_news_requires_a_licence_reference_and_a_key" time="0.024" /><testcase classname="tests.test_context_p10" name="test_incomplete_statement_context_is_kept_unknown_and_flagged" time="0.029" /><testcase classname="tests.test_context_p10" name="test_identity_links_use_only_explicit_identifiers_and_never_guess" time="0.000" /><testcase classname="tests.test_context_p10" name="test_ambiguous_provisional_and_conflicted_identities" time="0.000" /><testcase classname="tests.test_context_p10" name="test_a_renamed_issuer_keeps_the_identity_valid_when_the_document_was_written" time="0.000" /><testcase classname="tests.test_context_p10" name="test_a_document_naming_several_companies_links_each_one_and_is_listed_for_each" time="0.035" /><testcase classname="tests.test_context_p10" name="test_migration_is_additive_idempotent_and_reversible_without_touching_v1_or_legacy_tables" time="0.043" /><testcase classname="tests.test_context_p10" name="test_provider_failures_cannot_corrupt_or_block_market_scan_generations" time="0.092" /><testcase classname="tests.test_context_p10" name="test_the_context_package_has_no_network_scan_or_legacy_dependencies" time="0.011" /><testcase classname="tests.test_context_p10" name="test_api_is_default_deny_before_validation_and_fails_closed_when_misconfigured" time="0.015"><failure message="AssertionError: assert 'FIXTURE_STOR...IDE_WORKSPACE' == 'CONTEXT_STORE_UNCONFIGURED'&#10;  &#10;  - CONTEXT_STORE_UNCONFIGURED&#10;  + FIXTURE_STORE_OUTSIDE_WORKSPACE">tmp_path = PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_api_is_default_deny_befor0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10dc343b0&gt;
+
+    def test_api_is_default_deny_before_validation_and_fails_closed_when_misconfigured(tmp_path, monkeypatch):
+        from fastapi.testclient import TestClient
+        from app.main import app
+        client = ops_client(app, tmp_path, monkeypatch)
+        monkeypatch.delenv("TR_CONTEXT_FIXTURE_MODE", raising=False)
+        for url in ("/api/v2/context/sources", "/api/v2/context/documents", "/api/v2/context/documents?limit=abc&amp;as_of=zzz&amp;source_type=%00"):
+            response = client.get(url)
+            assert response.status_code == 403 and response.json() == {"detail": {"schema_version": "P10_V1", "code": "CONTEXT_DISABLED"}}, url
+        monkeypatch.setenv("TR_CONTEXT_FIXTURE_MODE", "1")
+        monkeypatch.delenv("TR_CONTEXT_DB_PATH", raising=False)
+&gt;       assert client.get("/api/v2/context/sources").json()["detail"]["code"] == "CONTEXT_STORE_UNCONFIGURED"
+E       AssertionError: assert 'FIXTURE_STOR...IDE_WORKSPACE' == 'CONTEXT_STORE_UNCONFIGURED'
+E         
+E         - CONTEXT_STORE_UNCONFIGURED
+E         + FIXTURE_STORE_OUTSIDE_WORKSPACE
+
+tests/test_context_p10.py:995: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_sources_endpoint_reports_truthful_state_for_every_source" time="0.031"><failure message="assert 503 == 200&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_so...htsRegistry object at 0x10dd09ee0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dcc7ec0&gt;, sleeps=[0.1, 0.2])
+
+    def test_sources_endpoint_reports_truthful_state_for_every_source(api):
+        from app.context.contracts import SourcesEnvelope
+        api.ingest(FILINGS, [raw("a", body=b"1"), raw("bad", body=b"2", published="2999-01-01T00:00:00Z")])
+        api.ingest(MACRO, [raw("m")], faults={0: ConnectionError(), 1: ConnectionError(), 2: ConnectionError()})
+        response = api.client.get("/api/v2/context/sources")
+&gt;       assert response.status_code == 200
+E       assert 503 == 200
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1011: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_sources_endpoint_reflects_credentials_without_exposing_them" time="0.013"><failure message="KeyError: 'sources'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_so...ghts.RightsRegistry object at 0x10ddc3a40&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ddc14c0&gt;, sleeps=[])
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10dcc7860&gt;
+
+    def test_sources_endpoint_reflects_credentials_without_exposing_them(api, monkeypatch):
+        monkeypatch.setenv("TR_CONTEXT_SYNTHETIC_NEWS_KEY", "super-secret-value")
+        response = api.client.get("/api/v2/context/sources")
+&gt;       news = next(s for s in response.json()["sources"] if s["source_id"] == NEWS)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sources'
+
+tests/test_context_p10.py:1034: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_sources_endpoint_reports_store_lifecycle_and_downgrade_disables_documents" time="0.028"><failure message="KeyError: 'store_state'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_so...ghts.RightsRegistry object at 0x10de3f410&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10de3fdd0&gt;, sleeps=[])
+
+    def test_sources_endpoint_reports_store_lifecycle_and_downgrade_disables_documents(api):
+        api.ingest(FILINGS, [raw("a")])
+        api.store.downgrade()
+&gt;       assert api.client.get("/api/v2/context/sources").json()["store_state"] == "DISABLED"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'store_state'
+
+tests/test_context_p10.py:1041: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_documents_paginate_stably_without_gaps_or_repeats" time="0.055"><failure message="pydantic_core._pydantic_core.ValidationError: 9 validation errors for DocumentsEnvelope&#10;schema_version&#10;  Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/missing&#10;rights_mode&#10;  Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/missing&#10;[+21 more lines; full report in element text]">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_do...ghts.RightsRegistry object at 0x10ddc0290&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10df00950&gt;, sleeps=[])
+
+    def test_documents_paginate_stably_without_gaps_or_repeats(api):
+        from app.context.contracts import DocumentsEnvelope
+        seed(api)
+        seen, cursor, pages = [], None, 0
+        while True:
+            url = "/api/v2/context/documents?limit=2" + (f"&amp;cursor={cursor}" if cursor else "")
+            body = api.client.get(url).json()
+&gt;           DocumentsEnvelope.model_validate(body)
+E           pydantic_core._pydantic_core.ValidationError: 9 validation errors for DocumentsEnvelope
+E           schema_version
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           rights_mode
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           as_of
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           generated_at
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           total
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           withheld
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           withheld_on_page
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           documents
+E             Field required [type=missing, input_value={'detail': {'schema_versi...ORE_OUTSIDE_WORKSPACE'}}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           detail
+E             Extra inputs are not permitted [type=extra_forbidden, input_value={'schema_version': 'P20_V...TORE_OUTSIDE_WORKSPACE'}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+tests/test_context_p10.py:1060: ValidationError</failure></testcase><testcase classname="tests.test_context_p10" name="test_documents_never_return_a_body_and_expose_every_clock_and_the_rights_basis" time="0.025"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_do...ghts.RightsRegistry object at 0x10e18a5a0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e6d5850&gt;, sleeps=[])
+
+    def test_documents_never_return_a_body_and_expose_every_clock_and_the_rights_basis(api):
+        api.ingest(FILINGS, [raw("a", body=b"&lt;p&gt;Hello &lt;script&gt;x()&lt;/script&gt;world&lt;/p&gt;")])
+        body = api.client.get("/api/v2/context/documents").json()
+&gt;       document = body["documents"][0]
+                   ^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1077: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_as_of_gives_a_point_in_time_view_including_corrections" time="0.029"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_as...ghts.RightsRegistry object at 0x10df02690&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ddc2ea0&gt;, sleeps=[])
+
+    def test_as_of_gives_a_point_in_time_view_including_corrections(api):
+        api.ingest(FILINGS, [raw("f", body=b"first version")])
+        t_first = api.clock.now
+        api.clock.advance(days=2)
+        api.ingest(FILINGS, [raw("f", body=b"second version")])
+        api.clock.advance(days=1)
+        now_view = api.client.get("/api/v2/context/documents").json()
+&gt;       assert [(d["revision_no"], d["state"]) for d in now_view["documents"]] == [(2, "RETAINED"), (1, "SUPERSEDED")]
+                                                        ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1093: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_display_rights_are_checked_at_read_time_so_a_late_revocation_hides_documents" time="0.052"><failure message="KeyError: 'total'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_di...ghts.RightsRegistry object at 0x10df2d130&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10df2ce90&gt;, sleeps=[])
+
+    def test_display_rights_are_checked_at_read_time_so_a_late_revocation_hides_documents(api):
+        seed(api)
+&gt;       assert api.client.get("/api/v2/context/documents").json()["total"] == 5
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'total'
+
+tests/test_context_p10.py:1101: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_revoked_tombstones_are_counted_as_withheld_and_never_listed" time="0.112"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_re...ghts.RightsRegistry object at 0x10df02b40&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ddc03e0&gt;, sleeps=[])
+
+    def test_revoked_tombstones_are_counted_as_withheld_and_never_listed(api):
+        seed(api)
+        api.set_rights(rights(revoke=((Operation.RETAIN, META),)))
+        api.runner.reconcile()
+        body = api.client.get("/api/v2/context/documents").json()
+&gt;       assert body["documents"] == [] and body["total"] == 0 and body["withheld"] == 5 and body["withheld_on_page"] == 0
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1117: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[limit=0-422-INVALID_LIMIT]" time="0.098"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10ddc1220&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e3a41d0&gt;, sleeps=[])
+query = 'limit=0', status = 422, code = 'INVALID_LIMIT'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[limit=101-422-INVALID_LIMIT]" time="0.199"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10e777140&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e53fe30&gt;, sleeps=[])
+query = 'limit=101', status = 422, code = 'INVALID_LIMIT'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[limit=abc-422-INVALID_QUERY]" time="0.062"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10e203500&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e432bd0&gt;, sleeps=[])
+query = 'limit=abc', status = 422, code = 'INVALID_QUERY'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[source_id=ghost-404-UNKNOWN_SOURCE]" time="0.065"><failure message="assert (503 == 404)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10df2cfe0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e115490&gt;, sleeps=[])
+query = 'source_id=ghost', status = 404, code = 'UNKNOWN_SOURCE'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 404)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[source_type=NOPE-422-INVALID_SOURCE_TYPE]" time="0.062"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10e430560&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10df2d1f0&gt;, sleeps=[])
+query = 'source_type=NOPE', status = 422, code = 'INVALID_SOURCE_TYPE'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[issuer_id=a%27%3Bdrop-422-INVALID_ISSUER_ID]" time="0.071"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10de3e540&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10de3cc50&gt;, sleeps=[])
+query = 'issuer_id=a%27%3Bdrop', status = 422, code = 'INVALID_ISSUER_ID'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[issuer_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-422-INVALID_QUERY]" time="0.083"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10e431e50&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e201d60&gt;, sleeps=[])
+query = 'issuer_id=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+status = 422, code = 'INVALID_QUERY'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[cursor=%25%25%25-422-INVALID_CURSOR]" time="0.079"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10dd0bda0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dcf0950&gt;, sleeps=[])
+query = 'cursor=%25%25%25', status = 422, code = 'INVALID_CURSOR'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[query8-422-INVALID_QUERY]" time="0.062"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x108c00a40&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dd6c710&gt;, sleeps=[])
+query = 'cursor=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA...AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+status = 422, code = 'INVALID_QUERY'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[as_of=2026-11-01T10:00:00-422-INVALID_AS_OF]" time="0.063"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x108c72870&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10deaaab0&gt;, sleeps=[])
+query = 'as_of=2026-11-01T10:00:00', status = 422, code = 'INVALID_AS_OF'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[as_of=2999-01-01T00:00:00Z-422-AS_OF_IN_FUTURE]" time="0.082"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10e5ca810&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e5aa660&gt;, sleeps=[])
+query = 'as_of=2999-01-01T00:00:00Z', status = 422, code = 'AS_OF_IN_FUTURE'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[as_of=2026-11-01T10:00:00%2B05:30-422-INVALID_AS_OF]" time="0.069"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10dd6f230&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10deaa750&gt;, sleeps=[])
+query = 'as_of=2026-11-01T10:00:00%2B05:30', status = 422
+code = 'INVALID_AS_OF'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_invalid_queries_return_typed_errors[as_of=notadate-422-INVALID_QUERY]" time="0.082"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_in...ghts.RightsRegistry object at 0x10e33ca10&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e4e9e50&gt;, sleeps=[])
+query = 'as_of=notadate', status = 422, code = 'INVALID_QUERY'
+
+    @pytest.mark.parametrize("query,status,code", [
+        ("limit=0", 422, "INVALID_LIMIT"), ("limit=101", 422, "INVALID_LIMIT"), ("limit=abc", 422, "INVALID_QUERY"), ("source_id=ghost", 404, "UNKNOWN_SOURCE"),
+        ("source_type=NOPE", 422, "INVALID_SOURCE_TYPE"), ("issuer_id=a%27%3Bdrop", 422, "INVALID_ISSUER_ID"), ("issuer_id=" + "a" * 65, 422, "INVALID_QUERY"),
+        ("cursor=%25%25%25", 422, "INVALID_CURSOR"), ("cursor=" + "A" * 600, 422, "INVALID_QUERY"), ("as_of=2026-11-01T10:00:00", 422, "INVALID_AS_OF"),
+        ("as_of=2999-01-01T00:00:00Z", 422, "AS_OF_IN_FUTURE"), ("as_of=2026-11-01T10:00:00%2B05:30", 422, "INVALID_AS_OF"), ("as_of=notadate", 422, "INVALID_QUERY"),
+    ])
+    def test_invalid_queries_return_typed_errors(api, query, status, code):
+        seed(api)
+        response = api.client.get(f"/api/v2/context/documents?{query}")
+&gt;       assert response.status_code == status and response.json() == {"detail": {"schema_version": "P10_V1", "code": code}}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1130: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_sql_metacharacters_in_filters_cannot_change_the_query" time="0.077"><failure message="assert 503 == 422&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_sq...ghts.RightsRegistry object at 0x10e0de6f0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10deaa0c0&gt;, sleeps=[])
+
+    def test_sql_metacharacters_in_filters_cannot_change_the_query(api):
+        seed(api)
+        for value in ("iss_a' OR '1'='1", "%", "iss_a%"):
+            response = api.client.get("/api/v2/context/documents", params={"issuer_id": value})
+&gt;           assert response.status_code == 422
+E           assert 503 == 422
+E            +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1137: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_openapi_documents_both_endpoints_with_typed_errors" time="0.000" /><testcase classname="tests.test_context_p10" name="test_the_api_stops_serving_expired_or_retain_revoked_content_without_waiting_for_a_reconcile_job" time="0.030"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_th...ghts.RightsRegistry object at 0x10e6d5ee0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e4d9ee0&gt;, sleeps=[])
+
+    def test_the_api_stops_serving_expired_or_retain_revoked_content_without_waiting_for_a_reconcile_job(api):
+        api.ingest(FILINGS, [raw("a", body=b"alpha words")])
+&gt;       shown = api.client.get("/api/v2/context/documents").json()["documents"][0]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1154: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_revoking_only_retention_of_text_or_metadata_hides_content_at_read_time" time="0.027"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_re...ghts.RightsRegistry object at 0x108ca46e0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10deabc20&gt;, sleeps=[])
+
+    def test_revoking_only_retention_of_text_or_metadata_hides_content_at_read_time(api):
+        api.ingest(FILINGS, [raw("a", body=b"alpha words")])
+        api.set_rights(rights(revoke=((Operation.RETAIN, TEXT),)))                         # display stays granted
+&gt;       doc = api.client.get("/api/v2/context/documents").json()["documents"][0]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1169: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/O#70enAction &lt;&lt; /S /Java#53cript /J#53 (app.alert(1)) &gt;&gt;-PDF_ACTIVE_CONTENT]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/L#61unch-PDF_ACTIVE_CONTENT]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/A#41 &lt;&lt; &gt;&gt;-PDF_ACTIVE_CONTENT]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/Embedded#46ile-PDF_EMBEDDED_FILE]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/SubmitForm-PDF_ACTIVE_CONTENT]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/GoToR-PDF_ACTIVE_CONTENT]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/#4aavaScript-PDF_ACTIVE_CONTENT]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/Encr#79pt-PDF_ENCRYPTED]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_pdf_name_escapes_do_not_hide_active_content[/Len#67th 99999999-PDF_LENGTH_EXCEEDS_FILE]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_pdf_links_and_compressed_objects_are_noted_but_do_not_quarantine" time="0.000" /><testcase classname="tests.test_context_p10" name="test_a_concurrent_ingest_during_reconcile_cannot_be_left_holding_a_deleted_blob" time="0.041" /><testcase classname="tests.test_context_p10" name="test_a_second_writer_gets_a_clean_busy_answer_not_a_raw_database_error" time="0.689" /><testcase classname="tests.test_context_p10" name="test_a_failure_after_the_blob_was_written_leaves_no_orphan" time="0.041" /><testcase classname="tests.test_context_p10" name="test_a_crash_between_blob_write_and_commit_is_cleaned_by_collection" time="0.035" /><testcase classname="tests.test_context_p10" name="test_items_left_out_for_rights_or_quarantine_are_retried_not_hidden_by_not_modified" time="0.048" /><testcase classname="tests.test_context_p10" name="test_a_stale_takeover_stops_the_old_runner_from_writing" time="0.046" /><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload0]" time="0.144"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e7d7dd0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e7cd820&gt;, sleeps=[])
+payload = [[1], 'x']
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload1]" time="0.083"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10ddc21b0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e7857c0&gt;, sleeps=[])
+payload = [{'a': 1}, 'x']
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload2]" time="0.102"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e553050&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ddab140&gt;, sleeps=[])
+payload = [None, 'x']
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload3]" time="0.070"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e787a70&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e5507d0&gt;, sleeps=[])
+payload = ['2026-01-01T00:00:00', 5]
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload4]" time="0.081"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e33df40&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e33c0b0&gt;, sleeps=[])
+payload = ['not-a-date', 'x']
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[plain]" time="0.071"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e784bc0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ddc0890&gt;, sleeps=[])
+payload = 'plain'
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload6]" time="0.072"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e5c9880&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x108c72780&gt;, sleeps=[])
+payload = []
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload7]" time="0.065"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10dc89670&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ddc0d40&gt;, sleeps=[])
+payload = ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'x']
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_tampered_cursor_is_a_typed_error_never_a_server_error[payload8]" time="0.065"><failure message="assert (503 == 422)&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10ddc0ce0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10de79490&gt;, sleeps=[])
+payload = ['2026-01-01T00:00:00', 'iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii']
+
+    @pytest.mark.parametrize("payload", [[[1], "x"], [{"a": 1}, "x"], [None, "x"], ["2026-01-01T00:00:00", 5], ["not-a-date", "x"], "plain", [], ["a" * 80, "x"], ["2026-01-01T00:00:00", "i" * 80]])
+    def test_a_tampered_cursor_is_a_typed_error_never_a_server_error(api, payload):
+        from base64 import urlsafe_b64encode
+        seed(api)
+        cursor = urlsafe_b64encode(json.dumps(payload).encode()).decode().rstrip("=")
+        response = api.client.get("/api/v2/context/documents", params={"cursor": cursor})
+&gt;       assert response.status_code == 422 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "INVALID_CURSOR"}
+E       assert (503 == 422)
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+
+tests/test_context_p10.py:1292: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_urls_carrying_queries_or_fragments_are_refused[https://fixtures.trendradar.test/d?apikey=SECRET123&amp;sig=abc]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_urls_carrying_queries_or_fragments_are_refused[https://fixtures.trendradar.test/d#token=abc]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_urls_carrying_queries_or_fragments_are_refused[https://fixtures.trendradar.test/d?]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_urls_carrying_queries_or_fragments_are_refused[https://fixtures.trendradar.test/d#]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_traversal_in_deeply_encoded_or_parameterised_segments_is_caught[/a/%2525252e%2525252e/b]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_traversal_in_deeply_encoded_or_parameterised_segments_is_caught[/a/..;/b]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_traversal_in_deeply_encoded_or_parameterised_segments_is_caught[/a/.;x=1/b]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_traversal_in_deeply_encoded_or_parameterised_segments_is_caught[/a/%252e%252e%252f/b]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_translated_ipv6_answers_that_embed_internal_addresses_are_refused[64:ff9b::7f00:1]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_translated_ipv6_answers_that_embed_internal_addresses_are_refused[64:ff9b::a9fe:a9fe]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_translated_ipv6_answers_that_embed_internal_addresses_are_refused[2002:7f00:1::]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_translated_ipv6_answers_that_embed_internal_addresses_are_refused[2001:0:4136:e378:8000:63bf:3fff:fdd2]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_translated_ipv6_answers_that_embed_internal_addresses_are_refused[::ffff:127.0.0.1]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_overflowing_timestamps_are_malformed_dates_not_processing_errors[9999-12-31T23:59:59-14:00]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_overflowing_timestamps_are_malformed_dates_not_processing_errors[0001-01-01T00:00:00+05:00]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_repeated_processing_errors_and_revocation_do_not_grow_or_retain_quarantine" time="0.060" /><testcase classname="tests.test_context_p10" name="test_titles_with_directional_or_invisible_controls_are_refused_and_csv_formulas_flagged" time="0.001" /><testcase classname="tests.test_context_p10" name="test_the_api_refuses_a_database_shared_with_the_legacy_application" time="0.013"><failure message="AssertionError: assert 503 == 200&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code&#10; +    where &lt;Response [503 Service Unavailable]&gt; = get('/api/v2/context/sources')&#10; +      where get = &lt;starlette.testclient.TestClient object at 0x10dddd700&gt;.get&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_the_api_refuses_a_databas0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10ddc2f00&gt;
+
+    def test_the_api_refuses_a_database_shared_with_the_legacy_application(tmp_path, monkeypatch):
+        from fastapi.testclient import TestClient
+        from sqlalchemy import create_engine, text
+        from sqlalchemy.pool import NullPool
+        from app.main import app
+        db = tmp_path / "legacy.db"
+        engine = create_engine(f"sqlite:///{db}", poolclass=NullPool)
+        S.ContextStore(engine).upgrade()
+        monkeypatch.setenv("TR_CONTEXT_FIXTURE_MODE", "1")
+        monkeypatch.setenv("TR_CONTEXT_DB_PATH", str(db))
+&gt;       assert ops_client(app, tmp_path, monkeypatch).get("/api/v2/context/sources").status_code == 200
+E       AssertionError: assert 503 == 200
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+E        +    where &lt;Response [503 Service Unavailable]&gt; = get('/api/v2/context/sources')
+E        +      where get = &lt;starlette.testclient.TestClient object at 0x10dddd700&gt;.get
+E        +        where &lt;starlette.testclient.TestClient object at 0x10dddd700&gt; = ops_client(&lt;fastapi.applications.FastAPI object at 0x10d8208c0&gt;, PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_the_api_refuses_a_databas0'), &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10ddc2f00&gt;)
+
+tests/test_context_p10.py:1351: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_conditional_fetch_headers_work_both_ways_and_a_late_response_is_a_timeout" time="0.011" /><testcase classname="tests.test_context_p10" name="test_a_renamed_issuer_is_linked_correctly_through_ingestion" time="0.025" /><testcase classname="tests.test_context_p10" name="test_rows_of_unreadable_sources_never_occupy_a_page_or_a_count" time="0.054"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_ro...ghts.RightsRegistry object at 0x10dd082f0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dd093d0&gt;, sleeps=[])
+
+    def test_rows_of_unreadable_sources_never_occupy_a_page_or_a_count(api):
+        seed(api)
+        with api.engine.begin() as conn:                                                   # the newest two rows belong to a source that no longer exists in the catalogue
+            newest = [d["document_id"] for d in sorted(api.docs(), key=lambda d: d["first_seen_at"], reverse=True)[:2]]
+            conn.execute(S.document.update().where(S.document.c.document_id.in_(newest)).values(source_id="retired_source"))
+        first = api.client.get("/api/v2/context/documents", params={"limit": 2}).json()
+&gt;       assert [d["source_item_id"] for d in first["documents"]] == ["f2", "f1"] and first["total"] == 3 and first["withheld_on_page"] == 0   # filtered in the query, so pages stay full
+                                             ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1399: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_counts_and_coverage_follow_display_rights" time="0.048"><failure message="KeyError: 'sources'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_co...ghts.RightsRegistry object at 0x10de8d190&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dcf0890&gt;, sleeps=[])
+
+    def test_counts_and_coverage_follow_display_rights(api):
+        seed(api)
+        api.set_rights(rights(revoke=((Operation.DISPLAY, META),)))
+&gt;       sources = {s["source_id"]: s for s in api.client.get("/api/v2/context/sources").json()["sources"]}
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sources'
+
+tests/test_context_p10.py:1405: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_quarantine_observations_are_purged_when_rights_are_withdrawn_even_if_nothing_was_stored" time="0.023" /><testcase classname="tests.test_context_p10" name="test_same_bytes_with_a_corrected_statement_context_is_a_new_revision[scope-CONSOLIDATED-STANDALONE]" time="0.024" /><testcase classname="tests.test_context_p10" name="test_same_bytes_with_a_corrected_statement_context_is_a_new_revision[currency-INR-USD]" time="0.027" /><testcase classname="tests.test_context_p10" name="test_same_bytes_with_a_corrected_statement_context_is_a_new_revision[unit_scale-CRORES-LAKHS]" time="0.026" /><testcase classname="tests.test_context_p10" name="test_same_bytes_with_a_corrected_statement_context_is_a_new_revision[audited-False-True]" time="0.024" /><testcase classname="tests.test_context_p10" name="test_same_bytes_with_a_corrected_statement_context_is_a_new_revision[period_type-QUARTERLY-HALF_YEAR]" time="0.028" /><testcase classname="tests.test_context_p10" name="test_a_corrected_publication_time_title_references_or_macro_vintage_is_not_dropped" time="0.068" /><testcase classname="tests.test_context_p10" name="test_a_point_in_time_view_shows_the_context_that_was_current_then" time="0.034"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e388530&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e775ee0&gt;, sleeps=[])
+
+    def test_a_point_in_time_view_shows_the_context_that_was_current_then(api):
+        api.ingest(REPORTS, [statement("s", body=b"same", scope="CONSOLIDATED")])
+        t0 = api.clock.now; api.clock.advance(days=3)
+        api.ingest(REPORTS, [statement("s", body=b"same", scope="STANDALONE")])
+&gt;       past = api.client.get("/api/v2/context/documents", params={"as_of": (t0 + timedelta(hours=1)).isoformat()}).json()["documents"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1467: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_identity_validity_uses_the_exchange_local_date_not_the_utc_date" time="0.025" /><testcase classname="tests.test_context_p10" name="test_every_p01_validity_interval_and_knowledge_time_is_honoured" time="0.000" /><testcase classname="tests.test_context_p10" name="test_identical_bytes_with_a_different_context_or_company_are_separate_observations_not_duplicates" time="0.028" /><testcase classname="tests.test_context_p10" name="test_macro_vintages_with_identical_bytes_are_both_live_observations" time="0.020" /><testcase classname="tests.test_context_p10" name="test_a_correction_with_identical_bytes_still_leaves_a_live_head" time="0.032" /><testcase classname="tests.test_context_p10" name="test_competing_and_out_of_order_corrections_have_a_deterministic_head" time="0.071" /><testcase classname="tests.test_context_p10" name="test_impossible_periods_are_quarantined" time="0.010" /><testcase classname="tests.test_context_p10" name="test_availability_is_never_earlier_than_publication" time="0.000" /><testcase classname="tests.test_context_p10" name="test_availability_covers_a_slightly_future_publication" time="0.120" /><testcase classname="tests.test_context_p10" name="test_the_withheld_count_does_not_leak_later_knowledge" time="0.056"><failure message="KeyError: 'withheld'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_th...ghts.RightsRegistry object at 0x108ca4350&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e6d7260&gt;, sleeps=[])
+
+    def test_the_withheld_count_does_not_leak_later_knowledge(api):
+        api.ingest(FILINGS, [raw("a", body=b"1")])
+        t0 = api.clock.now; api.clock.advance(days=1)
+        api.ingest(FILINGS, [raw("b", body=b"2")])
+        api.set_rights(rights(revoke=((Operation.RETAIN, META),), at=api.clock.now))
+        api.runner.reconcile()
+        now_view = api.client.get("/api/v2/context/documents").json()
+        past = api.client.get("/api/v2/context/documents", params={"as_of": (t0 + timedelta(hours=1)).isoformat()}).json()
+&gt;       assert now_view["withheld"] == 2 and past["withheld"] == 1                                                     # only the tombstone that already existed then
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'withheld'
+
+tests/test_context_p10.py:1589: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_relink_resolves_references_that_became_known_later_and_records_when" time="0.032" /><testcase classname="tests.test_context_p10" name="test_a_tombstone_records_when_rights_were_actually_withdrawn" time="0.030" /><testcase classname="tests.test_context_p10" name="test_ambiguous_or_skipped_local_times_are_quarantined_not_assumed[2026-10-25T01:30:00]" time="0.001" /><testcase classname="tests.test_context_p10" name="test_ambiguous_or_skipped_local_times_are_quarantined_not_assumed[2026-03-29T01:30:00]" time="0.000" /><testcase classname="tests.test_context_p10" name="test_operator_commands_drive_the_whole_lifecycle_and_refuse_everything_unsafe" time="0.072" /><testcase classname="tests.test_context_p10" name="test_the_operator_command_refuses_a_database_shared_with_the_legacy_application" time="0.003" /><testcase classname="tests.test_context_p10" name="test_the_operator_command_without_fixture_mode_does_not_run_a_source" time="0.015" /><testcase classname="tests.test_context_p10" name="test_the_api_shows_exactly_one_head_for_competing_corrections_and_for_a_named_target" time="0.044"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_th...ghts.RightsRegistry object at 0x10dd09dc0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dddecc0&gt;, sleeps=[])
+
+    def test_the_api_shows_exactly_one_head_for_competing_corrections_and_for_a_named_target(api):
+        api.ingest(FILINGS, [raw("t", body=b"target")])
+        api.clock.advance(hours=1); t1 = api.clock.now
+        api.ingest(FILINGS, [replace(raw("c1", body=b"fix one"), revision_of_item_id="t")])
+        api.clock.advance(hours=1); t2 = api.clock.now
+        api.ingest(FILINGS, [replace(raw("c2", body=b"fix two"), revision_of_item_id="t")])
+        api.clock.advance(hours=1)
+&gt;       assert heads(api) == ["c2"]                                                                                     # c1 and t are both superseded
+               ^^^^^^^^^^
+
+tests/test_context_p10.py:1694: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_th...ghts.RightsRegistry object at 0x10dd09dc0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10dddecc0&gt;, sleeps=[])
+params = {}
+
+    def heads(api, **params):
+&gt;       docs = api.client.get("/api/v2/context/documents", params={"limit": 100, **params}).json()["documents"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1683: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_late_arriving_competing_corrections_get_one_head_and_tombstones_are_never_relinked" time="0.043" /><testcase classname="tests.test_context_p10" name="test_a_withdrawn_document_is_never_attached_to_or_superseded_by_a_later_arrival" time="0.049" /><testcase classname="tests.test_context_p10" name="test_a_self_referential_correction_is_flagged_and_ignored" time="0.018" /><testcase classname="tests.test_context_p10" name="test_identity_links_and_the_issuer_filter_do_not_leak_later_knowledge_into_earlier_views" time="0.031"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_id...ghts.RightsRegistry object at 0x10e57dc70&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e017110&gt;, sleeps=[])
+
+    def test_identity_links_and_the_issuer_filter_do_not_leak_later_knowledge_into_earlier_views(api):
+        api.ingest(FILINGS, [raw("late-id", body=b"x", refs=(("ISIN", "INE001A01036"), ("ISIN", ISIN_A)))])
+        t0 = api.clock.now
+        ident = api.runner.identity
+        known = t0 + timedelta(minutes=1)
+        ident.add_issuer(Issuer("iss_c", "Gamma Co", ("CIN:U00000MH2000PLC000003",), IdentityState.VERIFIED, known_at=known))
+        ident.add_instrument(Instrument("ins_c", "iss_c", "INE001A01036", "EQ", "INR", date(2000, 1, 1), identity_state=IdentityState.VERIFIED, source_refs=("fixture",), known_at=known))
+        api.clock.advance(days=1)
+        assert api.runner.relink() == 1
+        api.clock.advance(hours=1)
+&gt;       now_doc = api.client.get("/api/v2/context/documents").json()["documents"][0]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1750: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_relink_never_destroys_an_established_identity_and_refuses_to_run_without_a_registry" time="0.033" /><testcase classname="tests.test_context_p10" name="test_upgrade_adds_columns_a_previous_build_lacked_without_touching_rows" time="0.052" /><testcase classname="tests.test_context_p10" name="test_any_foreign_table_makes_the_api_and_command_line_refuse_the_file" time="0.013"><failure message="AssertionError: assert 'FIXTURE_STOR...IDE_WORKSPACE' == 'CONTEXT_STORE_UNAVAILABLE'&#10;  &#10;  - CONTEXT_STORE_UNAVAILABLE&#10;  + FIXTURE_STORE_OUTSIDE_WORKSPACE">tmp_path = PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_any_foreign_table_makes_t0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10e22d580&gt;
+
+    def test_any_foreign_table_makes_the_api_and_command_line_refuse_the_file(tmp_path, monkeypatch):
+        from fastapi.testclient import TestClient
+        from sqlalchemy import create_engine, text
+        from app.context import cli
+        from app.main import app
+        db = tmp_path / "mixed.db"
+        engine = create_engine(f"sqlite:///{db}")
+        S.ContextStore(engine).upgrade()
+        with engine.begin() as conn:
+            conn.execute(text("CREATE TABLE scan_generations (id INTEGER)"))
+        monkeypatch.setenv("TR_CONTEXT_FIXTURE_MODE", "1")
+        monkeypatch.setenv("TR_CONTEXT_DB_PATH", str(db))
+&gt;       assert ops_client(app, tmp_path, monkeypatch).get("/api/v2/context/sources").json()["detail"]["code"] == "CONTEXT_STORE_UNAVAILABLE"
+E       AssertionError: assert 'FIXTURE_STOR...IDE_WORKSPACE' == 'CONTEXT_STORE_UNAVAILABLE'
+E         
+E         - CONTEXT_STORE_UNAVAILABLE
+E         + FIXTURE_STORE_OUTSIDE_WORKSPACE
+
+tests/test_context_p10.py:1804: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_a_link_table_from_the_first_build_is_rebuilt_so_versioned_relinks_work" time="0.020" /><testcase classname="tests.test_context_p10" name="test_tombstones_keep_no_chain_pointers" time="0.042" /><testcase classname="tests.test_context_p10" name="test_a_store_upgraded_from_an_earlier_build_does_not_invent_revisions" time="0.048" /><testcase classname="tests.test_context_p10" name="test_a_duplicate_row_is_superseded_when_its_item_changes" time="0.042"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_...ghts.RightsRegistry object at 0x10e2015b0&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10e5cbbf0&gt;, sleeps=[])
+
+    def test_a_duplicate_row_is_superseded_when_its_item_changes(api):
+        api.ingest(FILINGS, [raw("a", body=b"shared"), raw("b", body=b"shared")])
+        api.clock.advance(hours=1); t1 = api.clock.now
+        api.ingest(FILINGS, [raw("a", body=b"shared"), raw("b", body=b"changed")])
+        api.clock.advance(hours=1)
+&gt;       states = sorted((d["source_item_id"], d["revision_no"], d["state"]) for d in api.client.get("/api/v2/context/documents").json()["documents"])
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1864: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_relink_at_the_same_instant_as_ingestion_does_not_collide" time="0.023" /><testcase classname="tests.test_context_p10" name="test_L3_current_rights_and_retention_govern_access_to_historical_evidence" time="0.025"><failure message="KeyError: 'documents'">api = Env(engine=Engine(sqlite:////private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_L3...ghts.RightsRegistry object at 0x10ea24a10&gt;}, runner=&lt;app.context.ingest.IngestRunner object at 0x10ea242f0&gt;, sleeps=[])
+
+    def test_L3_current_rights_and_retention_govern_access_to_historical_evidence(api):
+        """A point-in-time (as-known) view reconstructs what was available then, but today's revocation and retention decide whether it can be seen."""
+        api.ingest(FILINGS, [raw("a", body=b"alpha words")])
+        then = (api.clock.now + timedelta(hours=1)).isoformat()
+        api.clock.advance(days=2)
+&gt;       visible = api.client.get("/api/v2/context/documents", params={"as_of": then}).json()["documents"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'documents'
+
+tests/test_context_p10.py:1888: KeyError</failure></testcase><testcase classname="tests.test_context_p10" name="test_L4_a_new_sighting_cannot_silently_restore_purged_text" time="0.077" /><testcase classname="tests.test_context_p10" name="test_a_failed_upgrade_leaves_the_previous_schema_and_every_link_intact" time="0.045" /><testcase classname="tests.test_context_p10" name="test_upgrade_refills_links_and_supersession_for_a_store_from_an_earlier_build" time="0.035" /><testcase classname="tests.test_context_p10" name="test_concurrent_upgraders_serialise_and_lose_nothing" time="0.130" /><testcase classname="tests.test_context_p10" name="test_a_crash_between_writing_and_renaming_a_blob_leaves_a_temporary_that_collection_removes" time="0.118" /><testcase classname="tests.test_context_p10" name="test_blob_files_and_directories_are_private_to_the_owner" time="0.022" /><testcase classname="tests.test_context_p10" name="test_a_correction_naming_a_duplicate_supersedes_it" time="0.032" /><testcase classname="tests.test_context_p10" name="test_a_late_target_is_superseded_by_the_head_revision_of_the_correcting_item" time="0.037" /><testcase classname="tests.test_context_p10" name="test_without_retain_metadata_nothing_is_inspected_quarantined_or_requested" time="0.016" /><testcase classname="tests.test_context_p10" name="test_a_revocation_during_a_page_stops_the_rest_of_that_page" time="0.026" /><testcase classname="tests.test_context_p10" name="test_tombstones_keep_no_content_derived_flags_or_duplicate_links" time="0.027" /><testcase classname="tests.test_context_p10" name="test_a_corrupt_database_file_is_a_typed_503" time="0.005"><failure message="AssertionError: assert (503 == 503 and {'schema_vers...DE_WORKSPACE'} == {'schema_vers..._UNAVAILABLE'}&#10; +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code&#10;  &#10;  Differing items:&#10;  {'code': 'FIXTURE_STORE_OUTSIDE_WORKSPACE'} != {'code': 'CONTEXT_STORE_UNAVAILABLE'}&#10;  {'schema_version': 'P20_V1'} != {'schema_version': 'P10_V1'}&#10;  Use -v to get more diff)">tmp_path = PosixPath('/private/var/folders/jn/5rd8jh716_5dzryg15sbx7340000gn/T/pytest-of-Home/pytest-892/test_a_corrupt_database_file_i0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10e785ee0&gt;
+
+    def test_a_corrupt_database_file_is_a_typed_503(tmp_path, monkeypatch):
+        from fastapi.testclient import TestClient
+        from app.main import app
+        bad = tmp_path / "corrupt.db"
+        bad.write_bytes(b"this is not a sqlite database" * 50)
+        monkeypatch.setenv("TR_CONTEXT_FIXTURE_MODE", "1")
+        monkeypatch.setenv("TR_CONTEXT_DB_PATH", str(bad))
+        response = ops_client(app, tmp_path, monkeypatch).get("/api/v2/context/sources")
+&gt;       assert response.status_code == 503 and response.json()["detail"] == {"schema_version": "P10_V1", "code": "CONTEXT_STORE_UNAVAILABLE"}
+E       AssertionError: assert (503 == 503 and {'schema_vers...DE_WORKSPACE'} == {'schema_vers..._UNAVAILABLE'}
+E        +  where 503 = &lt;Response [503 Service Unavailable]&gt;.status_code
+E         
+E         Differing items:
+E         {'code': 'FIXTURE_STORE_OUTSIDE_WORKSPACE'} != {'code': 'CONTEXT_STORE_UNAVAILABLE'}
+E         {'schema_version': 'P20_V1'} != {'schema_version': 'P10_V1'}
+E         Use -v to get more diff)
+
+tests/test_context_p10.py:2096: AssertionError</failure></testcase><testcase classname="tests.test_context_p10" name="test_relink_needs_an_active_store" time="0.026" /></testsuite></testsuites>

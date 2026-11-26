@@ -1,0 +1,12 @@
+{
+  "expected": 2881,
+  "executed": 2881,
+  "missing": [],
+  "unexpected": [],
+  "duplicates": 0,
+  "all_exit_zero": false,
+  "source_unchanged": true,
+  "failure": 1,
+  "error": 0,
+  "skipped": 0
+}

@@ -1,0 +1,237 @@
+{
+ "phase": "P18",
+ "scope": "technical/synthetic-fixture",
+ "status": "IMPLEMENTED, INDEPENDENTLY VERIFIED, AWAITING_OWNER_ACCEPTANCE",
+ "owner_accepted": false,
+ "stop_before": "P19",
+ "recorded_at_utc": "2026-11-04T07:36:22.773370+00:00",
+ "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+ "application_code_hash": "d13d86879609fb4cee0c7d37108650132fcc4a7eb31389c091dfbe21b856d8cf",
+ "gates": [
+  {
+   "gate": "complete backend",
+   "command": "AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1 backend/.venv312/bin/python -m pytest backend/tests -q --disable-warnings",
+   "result": "1893 passed, 0 failed, 0 skipped",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 1893
+  },
+  {
+   "gate": "P18 cases within the full run",
+   "command": "(same junit)",
+   "result": "177 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 177
+  },
+  {
+   "gate": "P17 cases (incl. 16 acceptance regressions)",
+   "command": "(same junit)",
+   "result": "129 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 129
+  },
+  {
+   "gate": "P16 focused",
+   "command": "(same junit)",
+   "result": "274 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 274
+  },
+  {
+   "gate": "P15 archive/replay/publication",
+   "command": "(same junit)",
+   "result": "153 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 153
+  },
+  {
+   "gate": "P04 quantitative goldens",
+   "command": "(same junit)",
+   "result": "10 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 10
+  },
+  {
+   "gate": "frontend unit",
+   "command": "npx playwright test -c playwright.v2-unit.config.ts",
+   "result": "165 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 165
+  },
+  {
+   "gate": "lint / typescript",
+   "command": "npm run lint; npm run typecheck",
+   "result": "PASS / PASS",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "default production build",
+   "command": "npm run build",
+   "result": "PASS",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "all-12-flags production build",
+   "command": "NEXT_PUBLIC_TR_V2_* =1 incl. CANDIDATES; npm run build",
+   "result": "PASS",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "P18 candidates Chrome (backend-built JSON)",
+   "command": "npx playwright test -c playwright.v2-candidates.config.ts",
+   "result": "46 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 46
+  },
+  {
+   "gate": "P18 real FastAPI/browser",
+   "command": "npx playwright test -c playwright.v2-candidates-live.config.ts",
+   "result": "1 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 1
+  },
+  {
+   "gate": "production flag-off",
+   "command": "npx playwright test -c playwright.prod-flagoff.config.ts",
+   "result": "12 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 12
+  },
+  {
+   "gate": "P17 Chrome (regression)",
+   "command": "npx playwright test -c playwright.v2-event-study.config.ts",
+   "result": "25 passed (final rerun)",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 25
+  },
+  {
+   "gate": "legacy v1 Chrome",
+   "command": "npx playwright test -c playwright.config.ts",
+   "result": "21 passed (matrix run, backend 1885 tree)",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 21
+  },
+  {
+   "gate": "v2 Chrome",
+   "command": "npx playwright test -c playwright.v2-browser.config.ts",
+   "result": "102 passed, 2 expected default-mode snapshot skips",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 102
+  },
+  {
+   "gate": "private snapshot",
+   "command": "TR_P05_BROWSER_SNAPSHOT_ROOT=... --grep \"private snapshot\"",
+   "result": "2 passed",
+   "status": "PASS",
+   "mandatory": true,
+   "passed": 2
+  },
+  {
+   "gate": "knowledge / research / relationships Chrome",
+   "command": "playwright.v2-{knowledge,research,relationships}.config.ts",
+   "result": "17 / 16 / 21 passed",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "P13 live / monitor / monitor live",
+   "command": "playwright.v2-live, v2-monitor, v2-monitor-live",
+   "result": "3 / 26 / 1 passed",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "replay / replay live",
+   "command": "playwright.v2-replay, v2-replay-live",
+   "result": "25 / 1 passed",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "lab / lab live",
+   "command": "playwright.v2-lab, v2-lab-live",
+   "result": "54 / 1 passed",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "P17 live",
+   "command": "playwright.v2-event-study-live.config.ts",
+   "result": "1 passed",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "FastAPI import / OpenAPI",
+   "command": "app.openapi()",
+   "result": "3.1.0, 84 paths (14 P18 paths, 15 operations)",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "frozen legacy_v1",
+   "command": "verify_legacy_source()",
+   "result": "source/config hash verified",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "pip check / pip-audit",
+   "command": "pip check; pip-audit --path site-packages",
+   "result": "no broken requirements; 56 dependencies, 0 known vulnerabilities",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "npm production / high gate",
+   "command": "npm audit --omit=dev; --audit-level=high",
+   "result": "0 production vulnerabilities; 0 high/critical",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "npm full diagnostic",
+   "command": "npm audit --json",
+   "result": "16 preexisting moderate development-tool findings (exit 1); retained baseline, not a clean claim",
+   "status": "FINDINGS_BASELINE",
+   "mandatory": false
+  },
+  {
+   "gate": "git diff --check",
+   "command": "git diff --check",
+   "result": "PASS",
+   "status": "PASS",
+   "mandatory": true
+  },
+  {
+   "gate": "calibration",
+   "command": "tools/p18_calibration.py --worlds 300",
+   "result": "see calibration.json: 14 null cells x 300 worlds, 1 false adoption(s) in 4200 null worlds (every cell's Wilson 95% upper bound <= 0.019); persistent/long-window cells end BLOCKED or REJECTED; alternatives are descriptive power only",
+   "status": "PASS",
+   "mandatory": true
+  }
+ ],
+ "not_run": [
+  "licensed historical data",
+  "real providers/scans/schedulers/notifications/orders",
+  "human, screen-reader and real-zoom validation",
+  "predictive/causal/profit validation",
+  "authentication and tenant isolation",
+  "public/production release"
+ ]
+}

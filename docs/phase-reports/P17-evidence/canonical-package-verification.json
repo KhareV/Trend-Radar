@@ -1,0 +1,183 @@
+{
+  "version": "2.1",
+  "phase_count": 22,
+  "manifest_sha256": "e80bf43dcc2e67df7a7dd6258a8a0e0284e6331f2d33caf7794291ed60ad9d5f",
+  "prompts": [
+    {
+      "phase": "P00",
+      "prompt": "CODEX_PHASE_PROMPTS/P00_EVIDENCE_BASELINE_AND_GOVERNANCE.md",
+      "bytes": 30171,
+      "declared_words": 3693,
+      "observed_words": 3693,
+      "sha256": "be1d3bba26385f5b8f042331306f9e187dfbcaa3c7fd9e3ae8060d4dd98ef6c8"
+    },
+    {
+      "phase": "P01",
+      "prompt": "CODEX_PHASE_PROMPTS/P01_RIGHTS_ISSUER_INSTRUMENT_LISTING_MASTER.md",
+      "bytes": 24505,
+      "declared_words": 2929,
+      "observed_words": 2929,
+      "sha256": "cf477fa257c892195ff625511a97fb6bf8c5c1b47a016f9ce488bedd01f78808"
+    },
+    {
+      "phase": "P02",
+      "prompt": "CODEX_PHASE_PROMPTS/P02_MARKET_DATA_PIT_ACTION_ADJUSTMENTS_AND_TEMPORAL_PROVENANCE.md",
+      "bytes": 24195,
+      "declared_words": 2875,
+      "observed_words": 2875,
+      "sha256": "499e6a9327c6ac983cc8ce020031208c6e4a5c9cf69d9064a22e6e6819e18453"
+    },
+    {
+      "phase": "P03",
+      "prompt": "CODEX_PHASE_PROMPTS/P03_ATOMIC_SCAN_AND_FULL_MEMBER_PUBLICATION_ACCOUNTING.md",
+      "bytes": 24058,
+      "declared_words": 2878,
+      "observed_words": 2878,
+      "sha256": "7028921fb712ef8d324c0f900c3a6d7c69d30be287e8ae2bd6fddc512a74de24"
+    },
+    {
+      "phase": "P04",
+      "prompt": "CODEX_PHASE_PROMPTS/P04_QUANTITATIVE_INTEGRITY_AND_METHOD_VERSIONING.md",
+      "bytes": 23911,
+      "declared_words": 2885,
+      "observed_words": 2885,
+      "sha256": "64b29b80bd23d86525ed3dce05529bcc13f50f26cf1f6a84e6183f8b8ddddcbb"
+    },
+    {
+      "phase": "P05",
+      "prompt": "CODEX_PHASE_PROMPTS/P05_V2_SERVING_SNAPSHOT_AND_OFFLINE.md",
+      "bytes": 23722,
+      "declared_words": 2869,
+      "observed_words": 2869,
+      "sha256": "25ce9db3e3f7521790a4ced8d96ce2ece1e17a92e96b935b946c9d97b47c0124"
+    },
+    {
+      "phase": "P06",
+      "prompt": "CODEX_PHASE_PROMPTS/P06_DESIGN_A11Y_AND_USER_OUTCOME_VALIDATION.md",
+      "bytes": 23598,
+      "declared_words": 2873,
+      "observed_words": 2873,
+      "sha256": "b512c890009b93e360dc1e82a6f30cb2be58ee38f894587204c642fe907973e1"
+    },
+    {
+      "phase": "P07",
+      "prompt": "CODEX_PHASE_PROMPTS/P07_MARKET_SECTOR_INTELLIGENCE.md",
+      "bytes": 22793,
+      "declared_words": 2771,
+      "observed_words": 2771,
+      "sha256": "1363051bf2302320f24240ea9b8364a0eb5d3bcbbacee63ea062c15260d5a6a4"
+    },
+    {
+      "phase": "P08",
+      "prompt": "CODEX_PHASE_PROMPTS/P08_ADVANCED_SCREENER_AND_SAVED_SCREENS.md",
+      "bytes": 23087,
+      "declared_words": 2812,
+      "observed_words": 2812,
+      "sha256": "3335383934e89e8e7f6d4dd13bb6e232ce4c49a7472f17012df968aa4c24a895"
+    },
+    {
+      "phase": "P09",
+      "prompt": "CODEX_PHASE_PROMPTS/P09_STOCK_EVIDENCE_QUANT_RISK_AND_COMPARISONS.md",
+      "bytes": 23130,
+      "declared_words": 2800,
+      "observed_words": 2800,
+      "sha256": "353c42e5eb18eddaccbf1ba66377768ee0e02a49c62235af2d36104165b236db"
+    },
+    {
+      "phase": "P10",
+      "prompt": "CODEX_PHASE_PROMPTS/P10_RIGHTS_AWARE_FINANCIAL_CONTEXT_SOURCE_INGESTION.md",
+      "bytes": 23759,
+      "declared_words": 2847,
+      "observed_words": 2847,
+      "sha256": "2ad8bd29a28d9da1c2b6837651a85456cdd0155a12251975db5df07aa134e899"
+    },
+    {
+      "phase": "P11",
+      "prompt": "CODEX_PHASE_PROMPTS/P11_EVENTS_REVISIONS_AND_NORMALIZED_FINANCIAL_FACTS.md",
+      "bytes": 24197,
+      "declared_words": 2879,
+      "observed_words": 2879,
+      "sha256": "6d6bf87bd67a3b4395fe3d17864382517af2ecabde2366cd2d75c0935d5084b1"
+    },
+    {
+      "phase": "P12",
+      "prompt": "CODEX_PHASE_PROMPTS/P12_FINANCIAL_AND_CONTEXTUAL_COMPANY_INTELLIGENCE.md",
+      "bytes": 23587,
+      "declared_words": 2858,
+      "observed_words": 2858,
+      "sha256": "0888f14008c1410c180b30d1f4c19a0c4050f0cc1ba58654e2fde8d7caf01a96"
+    },
+    {
+      "phase": "P13",
+      "prompt": "CODEX_PHASE_PROMPTS/P13_MACRO_SECTOR_RELATIONSHIP_INTELLIGENCE.md",
+      "bytes": 23293,
+      "declared_words": 2830,
+      "observed_words": 2830,
+      "sha256": "6c6f9429156fe7f707d33f8859e8f1cece298a9ba0888420adc95d8d6a27c88e"
+    },
+    {
+      "phase": "P14",
+      "prompt": "CODEX_PHASE_PROMPTS/P14_WATCHLISTS_CATALYSTS_AND_ALERTS.md",
+      "bytes": 23244,
+      "declared_words": 2798,
+      "observed_words": 2798,
+      "sha256": "30793d620688b92d22f12c1709121cb942d2d7734d23d7eccce0577c14ba2293"
+    },
+    {
+      "phase": "P15",
+      "prompt": "CODEX_PHASE_PROMPTS/P15_POINT_IN_TIME_ARCHIVE_AND_REPLAY.md",
+      "bytes": 23287,
+      "declared_words": 2836,
+      "observed_words": 2836,
+      "sha256": "328e868c4e6736118d91c187f010344f13bff647fad6962f3a2fd2dd24729572"
+    },
+    {
+      "phase": "P16",
+      "prompt": "CODEX_PHASE_PROMPTS/P16_RESEARCH_LABORATORY_AND_PAPER_BACKTEST.md",
+      "bytes": 23549,
+      "declared_words": 2826,
+      "observed_words": 2826,
+      "sha256": "3e5ebf2517dd75fa4d0a6caab9e29d7717f58a90f959e73f204c8e6d5165c449"
+    },
+    {
+      "phase": "P17",
+      "prompt": "CODEX_PHASE_PROMPTS/P17_EVENT_STUDIES_AND_CONTEXTUAL_QUANT_EVALUATION.md",
+      "bytes": 23332,
+      "declared_words": 2822,
+      "observed_words": 2822,
+      "sha256": "532fd804e016680f9374759aa9f2c1ed7287ba7b5b4ab768ba91cb5d189cf074"
+    },
+    {
+      "phase": "P18",
+      "prompt": "CODEX_PHASE_PROMPTS/P18_ADVANCED_CANDIDATE_MODELS_REGIMES.md",
+      "bytes": 23491,
+      "declared_words": 2836,
+      "observed_words": 2836,
+      "sha256": "75a7b32062e8a42341f9de6db4f19c72ef18579c398973b387560a15d74bb220"
+    },
+    {
+      "phase": "P19",
+      "prompt": "CODEX_PHASE_PROMPTS/P19_OPTIONAL_GOVERNED_AI_RESEARCH_COPILOT.md",
+      "bytes": 24168,
+      "declared_words": 2920,
+      "observed_words": 2920,
+      "sha256": "143e5cd41142205f701a5aa342de6983d5ea0c1574bb3021c15778c167e55fb9"
+    },
+    {
+      "phase": "P20",
+      "prompt": "CODEX_PHASE_PROMPTS/P20_OPERATIONAL_HARDENING_AND_CROSS_SYSTEM_VERIFICATION.md",
+      "bytes": 23441,
+      "declared_words": 2870,
+      "observed_words": 2870,
+      "sha256": "30aa387cd1110733610190c10c1b1e97f9d7ab1410333d95f7f7f527bab4b394"
+    },
+    {
+      "phase": "P21",
+      "prompt": "CODEX_PHASE_PROMPTS/P21_TIERED_RELEASE_PRIVACY_REGULATORY_AND_USER_VALIDATION.md",
+      "bytes": 24009,
+      "declared_words": 2895,
+      "observed_words": 2895,
+      "sha256": "46d7f4b7cda95f1f4f40039edc42c83916da44c9389f4357b0c98e60823651b3"
+    }
+  ]
+}

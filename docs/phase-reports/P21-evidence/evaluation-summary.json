@@ -1,0 +1,34 @@
+{
+ "integrity": [],
+ "warnings": [],
+ "quarantined": [],
+ "anchors": {
+  "trust_root_sha256": "6ac0c322bf5297b85415158eb466af57586596e7aecc9c8a40a49af78ee9101b",
+  "trust_root_pin_supplied": false,
+  "keyring_key_ids": [],
+  "sequence_floor_entries": 0,
+  "manifest_digest": "3f42d96023f7058efcad1dc94e6d3df5904ffb848e87c98ae7d138d6d95676f8",
+  "gates_sha256": "00951e0a4a0165c6a774db65ef8f00ab1a2a7c55648e00d788a312f6556f4182",
+  "now_supplied_by_caller": false,
+  "observed": true,
+  "tree_root": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar",
+  "code_root": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar",
+  "trust_root_in_worktree": false,
+  "pin_source": null,
+  "note": "CALLER_SUPPLIED_ANCHORS: this result is evidence only when produced by the owner on owner-held anchors from a trusted copy of this code"
+ },
+ "tiers": {
+  "CORE": {
+   "eligible": false,
+   "passing": "25/35"
+  },
+  "FULL_RESEARCH": {
+   "eligible": false,
+   "passing": "5/8"
+  },
+  "AI_ENABLED": {
+   "eligible": false,
+   "passing": "2/6"
+  }
+ }
+}

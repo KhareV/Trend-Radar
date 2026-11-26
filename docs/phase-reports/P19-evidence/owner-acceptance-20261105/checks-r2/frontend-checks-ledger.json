@@ -1,0 +1,84 @@
+[
+  {
+    "gate": "unit",
+    "command": [
+      "npx",
+      "playwright",
+      "test",
+      "-c",
+      "playwright.v2-unit.config.ts",
+      "--workers=4"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 225.86,
+    "log": "unit.log"
+  },
+  {
+    "gate": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 10.23,
+    "log": "lint.log"
+  },
+  {
+    "gate": "typecheck",
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 2.34,
+    "log": "typecheck.log"
+  },
+  {
+    "gate": "build-default",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {},
+    "exit_code": 0,
+    "seconds": 10.04,
+    "log": "build-default.log"
+  },
+  {
+    "gate": "build-all-flags",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+    "environment": {
+      "NEXT_PUBLIC_TR_V2_ENABLED": "1",
+      "NEXT_PUBLIC_TR_V2_FIXTURE_MODE": "1",
+      "NEXT_PUBLIC_TR_V2_EVIDENCE": "1",
+      "NEXT_PUBLIC_TR_V2_CONTEXT": "1",
+      "NEXT_PUBLIC_TR_V2_KNOWLEDGE": "1",
+      "NEXT_PUBLIC_TR_V2_RESEARCH": "1",
+      "NEXT_PUBLIC_TR_V2_RELATIONSHIPS": "1",
+      "NEXT_PUBLIC_TR_V2_MONITOR": "1",
+      "NEXT_PUBLIC_TR_V2_REPLAY": "1",
+      "NEXT_PUBLIC_TR_V2_LAB": "1",
+      "NEXT_PUBLIC_TR_V2_EVENT_STUDIES": "1",
+      "NEXT_PUBLIC_TR_V2_CANDIDATES": "1",
+      "NEXT_PUBLIC_TR_V2_ASSISTANT": "1"
+    },
+    "exit_code": 0,
+    "seconds": 8.53,
+    "log": "build-all-flags.log"
+  }
+]

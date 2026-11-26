@@ -1,0 +1,31 @@
+{
+ "context": "company-event pilot (news amendment of 20 Nov 2026): signed, as-filed quarterly financial disclosures (NSE per-filing XBRL 2018+ and HTML detail pages 2012-2018, preferred basis consolidated) turned into eight point-in-time features and tested for INCREMENTAL value over the same price/sector/delivery feature set (F30) on matched eligible observations. Registered separately from every other candidate; a historical result is EXPLORATORY_HISTORICAL and cannot grant a validated label.",
+ "data": "private-data/research/nse-results-docs (raw documents, sha256 manifest), parsed by backend/app/forecast/earnings.py (parser e1-2026-11-20): quarter column only, units stated or missing, ambiguous values missing, publication time = later of broadcast and dissemination stamps assigned to the first session whose close is at or after it, same-basis same-definition year-on-year, as-filed comparatives preferred as the year-ago base, resubmissions from their own session. Coverage report (earnings/coverage.json) was produced BEFORE this registration and decides nothing here.",
+ "decision_rule": "PROMISING_UNCONFIRMED (never a validated label) only if ALL hold in BOTH universes: (1) mean paired IC difference >= +0.010; (2) the conservative stack p (inference.conservative_stack) < 0.025 AND the size gate (inference.gate_p, empirical size <= 0.075 at nominal 0.05) passes for that series; (3) the share of matched origins with a positive difference > 0.55; (4) the difference averaged by calendar year is positive in at least 60% of calendar years with matched origins. FUTILE if in either universe the one-sided 95% UPPER block-bootstrap bound of the mean difference is below +0.010. Otherwise NOT_SUPPORTED. Block length 26 origins capped at n/4. Even PROMISING requires a registered prospective test under its own candidate version before any label.",
+ "features": {
+  "e_loss": "1 if net profit < 0 (0 if >= 0)",
+  "e_margin": "net profit / top line, clipped [-1, 1]",
+  "e_margin_chg": "e_margin minus the year-ago margin, clipped [-1, 1]",
+  "e_np_accel": "change of e_np_yoy against the previous quarter's, clipped [-4, 4]",
+  "e_np_yoy": "(net profit - year-ago net profit)/|year-ago net profit|, clipped [-3, 3]; missing when the base is zero or missing",
+  "e_rev_accel": "change of e_rev_yoy against the previous quarter's, clipped [-3, 3]",
+  "e_rev_yoy": "revenue (top line) year-on-year growth, clipped [-1, 5]",
+  "e_sue_proxy": "seasonal-random-walk-with-drift PROXY: (this quarter's year-on-year net-profit change - mean of the previous four year-on-year changes) / max(their standard deviation, 2% of mean top line, 1 rupee), clipped [-6, 6]. NOT an earnings surprise against any analyst or market expectation (none is available before the release); only the company's own history is the benchmark."
+ },
+ "limits": "survivor-conditioned panel; XBRL begins in late 2018 (HTML detail pages before) and extraction coverage differs by year and format; GST (July 2017) and Ind-AS transitions distort year-on-year comparisons around those dates; consolidated/standalone switches make some comparisons missing rather than mixed.",
+ "matching": "an observation (origin, stock) is MATCHED when at least one earnings feature is finite for the stock at the origin; an origin counts only when at least 40 matched stocks are eligible in the evaluated universe. BOTH variants are scored and their per-origin rank IC against y_stat (H20) computed on exactly the same matched stocks. Coverage (matched share of eligible stocks) is reported per origin and per calendar year separately from every effect. Full-universe IC (unmatched stocks neutral) is a secondary report.",
+ "not_run": "analyst-consensus surprise (no pre-release expectation source); filings of delisted securities; restated prior-period data beyond the filer's own comparative columns; cash-flow, balance-sheet and segment items; guidance text; banks' asset-quality ratios.",
+ "primary_tests": "two: the paired per-origin IC difference ENSEMBLE(F38E) minus ENSEMBLE(F30) on matched observations, one per universe; Holm family 395 + 2 = 397 for the global ledger; a separate Bonferroni threshold 0.025 within this pilot.",
+ "principle": "nothing is tuned: features, clips, thresholds, matching, statistics and the decision rule are fixed by this file's hash.",
+ "registered_before": "any score, IC, return or loss involving an earnings feature had been computed (only the document collector, the parser with synthetic-document tests and the coverage report had been run)",
+ "registered_utc": "2026-11-20T06:57:54+00:00",
+ "robustness": "the verdict is recomputed with the publication delay of single-stamped filings +2 sessions (sensitivity only) and with consolidated results only; results reported next to the primary.",
+ "schema": "TR_LONG_PREREG_V11_EARNINGS",
+ "secondary_reports": "per-family paired differences; each earnings feature's own matched rank IC and decile spread of the 20-session executable return (open t+1 to close t+20, exchange-adjusted); paired differences against frozen v1 on matched observations; executable top-20 long-only net comparison of ENSEMBLE(F38E) vs ENSEMBLE(F30) vs V1 on matched eligible names at the registered capital (execsim, 25 lakh, 10 bp slippage, haircut 0) with the paired block interval; none of these can change the verdict.",
+ "sha256_of_body_without_hash": "d9e143084a3bfcda85fe2307a6108419ce51a8449a73f835e4164dfe9f9f475c",
+ "universes": "ALL and PIT250 as-of (survivor panel of 499 current securities: filings for delisted names were not collected; EXPLORATORY_HISTORICAL)",
+ "variants": {
+  "F30": "the frozen price + sector + delivery feature set of the v8 study (30 columns) with the frozen learner settings and ensemble members of long-*/frozen-choices.json",
+  "F38E": "F30 + the eight earnings features; earnings columns rank-normalised within the as-of universe and NaN filled with the neutral rank 0 (like the other event features); everything else identical (same origins, training maturity rule, refits, learners, ensemble)"
+ }
+}

@@ -1,0 +1,359 @@
+{
+  "schema": "P20_CORE_BROWSER_PERF_V1",
+  "fixture": "actual_backend_601_synthetic",
+  "browser": "156.0.8078.81",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "samples": [
+    {
+      "mode": "cold",
+      "iteration": 1,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 1482,
+      "fcp_ms": 1604,
+      "lcp_ms": 6128,
+      "cls": 0.060974777380625414,
+      "shift_events": [
+        {
+          "at_ms": 5985,
+          "value": 0.024468098958333333,
+          "sources": [
+            "div.space-y-5"
+          ]
+        },
+        {
+          "at_ms": 6036.800000011921,
+          "value": 0.03650667842229208,
+          "sources": [
+            "div.space-y-5",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 88,
+      "interaction_ready_ms": 6002,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "cold",
+      "iteration": 2,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 52,
+      "fcp_ms": 140,
+      "lcp_ms": 4760,
+      "cls": 0.060974777380625414,
+      "shift_events": [
+        {
+          "at_ms": 4577.799999952316,
+          "value": 0.024468098958333333,
+          "sources": [
+            "div.space-y-5"
+          ]
+        },
+        {
+          "at_ms": 4657.299999952316,
+          "value": 0.03650667842229208,
+          "sources": [
+            "div.space-y-5",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 4586,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "cold",
+      "iteration": 3,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 49.89999997615814,
+      "fcp_ms": 148,
+      "lcp_ms": 3920,
+      "cls": 0.060974777380625414,
+      "shift_events": [
+        {
+          "at_ms": 3774.199999988079,
+          "value": 0.024468098958333333,
+          "sources": [
+            "div.space-y-5"
+          ]
+        },
+        {
+          "at_ms": 3835.300000011921,
+          "value": 0.03650667842229208,
+          "sources": [
+            "div.space-y-5",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 3777,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "warm",
+      "iteration": 1,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 48.60000002384186,
+      "fcp_ms": 112,
+      "lcp_ms": 3780,
+      "cls": 0.060974777380625414,
+      "shift_events": [
+        {
+          "at_ms": 3631.100000023842,
+          "value": 0.024468098958333333,
+          "sources": [
+            "div.space-y-5"
+          ]
+        },
+        {
+          "at_ms": 3705.5,
+          "value": 0.03650667842229208,
+          "sources": [
+            "div.space-y-5",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 3640,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "warm",
+      "iteration": 2,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 51.59999996423721,
+      "fcp_ms": 128,
+      "lcp_ms": 3940,
+      "cls": 0.060974777380625414,
+      "shift_events": [
+        {
+          "at_ms": 3791,
+          "value": 0.024468098958333333,
+          "sources": [
+            "div.space-y-5"
+          ]
+        },
+        {
+          "at_ms": 3844.5,
+          "value": 0.03650667842229208,
+          "sources": [
+            "div.space-y-5",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 3793,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "warm",
+      "iteration": 3,
+      "population": 601,
+      "response_bytes": 183341,
+      "ttfb_ms": 43,
+      "fcp_ms": 88,
+      "lcp_ms": 3896,
+      "cls": 0.060974777380625414,
+      "shift_events": [
+        {
+          "at_ms": 3744.599999964237,
+          "value": 0.024468098958333333,
+          "sources": [
+            "div.space-y-5"
+          ]
+        },
+        {
+          "at_ms": 3802.899999976158,
+          "value": 0.03650667842229208,
+          "sources": [
+            "div.space-y-5",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 3753,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Live API · synthetic fixturesSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eligible"
+    },
+    {
+      "mode": "outage_cached",
+      "iteration": 1,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 43.5,
+      "fcp_ms": 112,
+      "lcp_ms": 3656,
+      "cls": 0.0011016669273376466,
+      "shift_events": [
+        {
+          "at_ms": 3753.600000023842,
+          "value": 0.0011016669273376466,
+          "sources": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 64,
+      "interaction_ready_ms": 3748,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Offline · verified cached generationSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 e"
+    },
+    {
+      "mode": "outage_cached",
+      "iteration": 2,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 44.09999996423721,
+      "fcp_ms": 112,
+      "lcp_ms": 3492,
+      "cls": 0.0011016669273376466,
+      "shift_events": [
+        {
+          "at_ms": 3607.099999964237,
+          "value": 0.0011016669273376466,
+          "sources": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 64,
+      "interaction_ready_ms": 3587,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Offline · verified cached generationSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 e"
+    },
+    {
+      "mode": "outage_cached",
+      "iteration": 3,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 45.40000003576279,
+      "fcp_ms": 112,
+      "lcp_ms": 3512,
+      "cls": 0.0011016669273376466,
+      "shift_events": [
+        {
+          "at_ms": 3612.699999988079,
+          "value": 0.0011016669273376466,
+          "sources": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 64,
+      "interaction_ready_ms": 3609,
+      "storage_keys": 1,
+      "storage_utf8_bytes": 205678,
+      "ui_state": "Offline · verified cached generationSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 e"
+    },
+    {
+      "mode": "outage_snapshot",
+      "iteration": 1,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 50.30000001192093,
+      "fcp_ms": 112,
+      "lcp_ms": 3608,
+      "cls": 0.0011016669273376466,
+      "shift_events": [
+        {
+          "at_ms": 3791.400000035763,
+          "value": 0.0011016669273376466,
+          "sources": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 80,
+      "interaction_ready_ms": 3777,
+      "storage_keys": 0,
+      "storage_utf8_bytes": 0,
+      "ui_state": "Offline · verified static snapshotSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eli"
+    },
+    {
+      "mode": "outage_snapshot",
+      "iteration": 2,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 50.19999998807907,
+      "fcp_ms": 128,
+      "lcp_ms": 3824,
+      "cls": 0.0011016669273376466,
+      "shift_events": [
+        {
+          "at_ms": 3976.100000023842,
+          "value": 0.0011016669273376466,
+          "sources": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 3965,
+      "storage_keys": 0,
+      "storage_utf8_bytes": 0,
+      "ui_state": "Offline · verified static snapshotSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eli"
+    },
+    {
+      "mode": "outage_snapshot",
+      "iteration": 3,
+      "population": null,
+      "response_bytes": null,
+      "ttfb_ms": 42.90000003576279,
+      "fcp_ms": 108,
+      "lcp_ms": 3556,
+      "cls": 0.0011016669273376466,
+      "shift_events": [
+        {
+          "at_ms": 3721.7999999523163,
+          "value": 0.0011016669273376466,
+          "sources": [
+            "unknown",
+            "unknown"
+          ]
+        }
+      ],
+      "inp_ms": 72,
+      "interaction_ready_ms": 3711,
+      "storage_keys": 0,
+      "storage_utf8_bytes": 0,
+      "ui_state": "Offline · verified static snapshotSession 2026-01-02 · published 2026-11-06T09:13:45.501909Z (UTC)Generation 6848a38de30a4dd29384b8e09d77e0ab · method legacy_v1601/601 listings accounted for · 601 eli"
+    }
+  ]
+}

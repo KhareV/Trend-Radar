@@ -1,0 +1,258 @@
+{
+  "schema": "P16_STRESS_V1",
+  "seed_tail": 2026110317,
+  "seed_levels": 2026110318,
+  "worlds_per_cell": 1000,
+  "tail_cells": [
+    {
+      "n": 256,
+      "process": "exponential",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.046,
+      "raw_unqualified_coverage": 0.94,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 256,
+      "process": "negative_exponential",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.062,
+      "raw_unqualified_coverage": 0.94,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 256,
+      "process": "lognormal",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.016,
+      "raw_unqualified_coverage": 0.94,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 256,
+      "process": "negative_lognormal",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.088,
+      "raw_unqualified_coverage": 0.94,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 256,
+      "process": "rare_loss_01",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.263,
+      "raw_unqualified_coverage": 0.735,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 256,
+      "process": "rare_loss_02",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.078,
+      "raw_unqualified_coverage": 0.915,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 512,
+      "process": "exponential",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.044,
+      "raw_unqualified_coverage": 0.945,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 512,
+      "process": "negative_exponential",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.066,
+      "raw_unqualified_coverage": 0.945,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 512,
+      "process": "lognormal",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.033,
+      "raw_unqualified_coverage": 0.928,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 512,
+      "process": "negative_lognormal",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.084,
+      "raw_unqualified_coverage": 0.928,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 512,
+      "process": "rare_loss_01",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.067,
+      "raw_unqualified_coverage": 0.931,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 512,
+      "process": "rare_loss_02",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.106,
+      "raw_unqualified_coverage": 0.887,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 2048,
+      "process": "exponential",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.044,
+      "raw_unqualified_coverage": 0.947,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 2048,
+      "process": "negative_exponential",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.058,
+      "raw_unqualified_coverage": 0.947,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 2048,
+      "process": "lognormal",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.026,
+      "raw_unqualified_coverage": 0.958,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 2048,
+      "process": "negative_lognormal",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.066,
+      "raw_unqualified_coverage": 0.958,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 2048,
+      "process": "rare_loss_01",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.081,
+      "raw_unqualified_coverage": 0.949,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    },
+    {
+      "n": 2048,
+      "process": "rare_loss_02",
+      "worlds": 1000,
+      "raw_unqualified_size": 0.065,
+      "raw_unqualified_coverage": 0.948,
+      "default_domain_withheld": 1000,
+      "supported_domain": false
+    }
+  ],
+  "normal_level_cells": [
+    {
+      "n": 256,
+      "level": 0.8,
+      "worlds": 1000,
+      "coverage": 0.816,
+      "tolerance_violation_p": 0.9977381402003838
+    },
+    {
+      "n": 256,
+      "level": 0.9,
+      "worlds": 1000,
+      "coverage": 0.908,
+      "tolerance_violation_p": 0.9979251685044273
+    },
+    {
+      "n": 256,
+      "level": 0.95,
+      "worlds": 1000,
+      "coverage": 0.956,
+      "tolerance_violation_p": 0.9997639912661296
+    },
+    {
+      "n": 256,
+      "level": 0.99,
+      "worlds": 1000,
+      "coverage": 0.99,
+      "tolerance_violation_p": 0.9999943399300731
+    },
+    {
+      "n": 512,
+      "level": 0.8,
+      "worlds": 1000,
+      "coverage": 0.807,
+      "tolerance_violation_p": 0.9832216317579958
+    },
+    {
+      "n": 512,
+      "level": 0.9,
+      "worlds": 1000,
+      "coverage": 0.894,
+      "tolerance_violation_p": 0.9228164817151879
+    },
+    {
+      "n": 512,
+      "level": 0.95,
+      "worlds": 1000,
+      "coverage": 0.942,
+      "tolerance_violation_p": 0.9426035241791909
+    },
+    {
+      "n": 512,
+      "level": 0.99,
+      "worlds": 1000,
+      "coverage": 0.987,
+      "tolerance_violation_p": 0.9998586858180084
+    },
+    {
+      "n": 2048,
+      "level": 0.8,
+      "worlds": 1000,
+      "coverage": 0.83,
+      "tolerance_violation_p": 0.9999636155824153
+    },
+    {
+      "n": 2048,
+      "level": 0.9,
+      "worlds": 1000,
+      "coverage": 0.906,
+      "tolerance_violation_p": 0.9960557811297213
+    },
+    {
+      "n": 2048,
+      "level": 0.95,
+      "worlds": 1000,
+      "coverage": 0.958,
+      "tolerance_violation_p": 0.9999230396165297
+    },
+    {
+      "n": 2048,
+      "level": 0.99,
+      "worlds": 1000,
+      "coverage": 0.992,
+      "tolerance_violation_p": 0.9999996019539417
+    }
+  ],
+  "failures": [],
+  "verdict": "UNSUPPORTED rare-loss/skew raw estimator failures require the default UNVERIFIED gate. Conditional examples require an explicit synthetic-domain assumption, not inferred symmetry."
+}

@@ -1,0 +1,42 @@
+{
+  "status": "SCOPED_PASS_AFTER_CRITICAL_REPAIR",
+  "recorded_at": "2026-11-06T07:23:20.607779+00:00",
+  "model_spawn": {
+    "model_requested": "gpt-6-sol",
+    "effort": "high",
+    "role": "default",
+    "runtime_backend_identity": "NOT_EXPOSED"
+  },
+  "prior_native_gpt_6_1_review": "INCOMPLETE_USAGE_LIMIT_NOT_PASS",
+  "critical_finding": "P03 mutable artifact rights were not independently retained; post-backup denial could be lost and old grant revived",
+  "repair": "V2 signed rights projections in current authority and backup; lost DB old-projection restore rejection; stage/live final recheck; missing DB cannot be re-attested",
+  "independent_execution": {
+    "critical_and_preservation_tests": 3,
+    "seconds": 2.87,
+    "exit_code": 0,
+    "rebuilt_upstream_chain_exit_code": 0,
+    "p02_bars": 292,
+    "facts": 6,
+    "alerts": 2
+  },
+  "earlier_executed_repairs": {
+    "focused": 8,
+    "literal_sqlite_path": "PASS"
+  },
+  "residuals": [
+    "Manual attestation must retain rights mutation/current head before resuming; lost un-attested mutations cannot be reconstructed",
+    "Provider circuit state per retained runner only",
+    "Measured recovery covers active P03/P05 serving API, not all-store process activation or production RTO/RPO"
+  ],
+  "source_hashes": {
+    "backend/app/ops/recovery.py": "48ce5840db56d28f57df1cb671e97c3aaed0e4854fee956e12df6b62cc122abe",
+    "backend/app/ops/recovery_contracts.py": "e82c48dcc1c16c0d55e8d10063811e996ef7c955ef42a8eea1f093c86f727eea",
+    "backend/app/ops/jobs.py": "48770b2e6b27d3c09152e39ce018224c8efc53cd0b9e20df6277bf181862c94f",
+    "backend/app/ops/service.py": "981eca2ce9686e3d41711f60749e909570ff75d8180003f0502d9af954724bc6",
+    "backend/app/context/adapters.py": "54fd2e8a320a630d7bf72d3600ad10118291748d4a8a10b82018114c1b153ed5",
+    "backend/app/context/ingest.py": "5f712f0acf9261b0f023c7465ca5ca6952ef4969a70ef3b1b6d392c642541217",
+    "backend/tests/test_ops_recovery_p20.py": "7d44fc45c3331792b9f1b43cfa59679ef60084fb65f3cb0d8f455a000b1c802e",
+    "tools/verify_p20_chain.py": "0a1651b8e97f0c96203453b697eca4117faaebcc4f0dee5640692c23d9b2a0ef",
+    "tools/rehearse_p20_recovery.py": "c4094e38355d7aa7acc708ee931b870a32fc2dcaa5a76f6614b36cddf079426c"
+  }
+}

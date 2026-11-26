@@ -1,0 +1,116 @@
+--- /private/tmp/claude-501/-Users-Home-Downloads-trendradar-milestone-1-Trend-Radar/8c7ace59-c0a0-43b0-b216-3391e386eaa0/scratchpad/sim/CommandPalette.orig.tsx	2026-11-08 22:00:52
++++ frontend/components/CommandPalette.tsx	2026-11-09 03:56:17
+@@ -22,6 +22,19 @@
+   const dialogRef = useRef<HTMLDivElement>(null);
+   const listRef  = useRef<HTMLUListElement>(null);
+ 
++  // Loading is a lifecycle of its own, separate from opening and from what the user types.
++  //  - requestRef: id of the ONE request whose outcome may still be applied. Every start supersedes the previous one, so a late success or a late error from
++  //    an earlier opening (or an earlier Retry) is discarded, whichever order the responses arrive in.
++  //  - settledRef: whether the current request has produced an outcome (data or a real error). A settled outcome is kept across openings.
++  //  - startedRef: whether this opening already started (or deliberately skipped) its load; it makes the open effect idempotent, so React Strict Mode's
++  //    double-invoked effects cannot issue a second request for the same opening.
++  //  - openFrame / returnFrame: the animation frames that move focus into the dialog / back to the trigger; each is cancelled when superseded.
++  const requestRef = useRef(0);
++  const settledRef = useRef(false);
++  const startedRef = useRef(false);
++  const openFrame = useRef<number | null>(null);
++  const returnFrame = useRef<number | null>(null);
++
+   // Global ⌘K / Ctrl+K hotkey
+   useEffect(() => {
+     const onKey = (e: KeyboardEvent) => {
+@@ -34,17 +47,55 @@
+     return () => window.removeEventListener("keydown", onKey);
+   }, []);
+ 
+-  // Lazy-load the universe on first open; reset state each open
++  const cancelFrame = useCallback((frame: { current: number | null }) => {
++    if (frame.current !== null) { cancelAnimationFrame(frame.current); frame.current = null; }
++  }, []);
++
++  const focusInput = useCallback(() => {
++    cancelFrame(openFrame);
++    openFrame.current = requestAnimationFrame(() => { openFrame.current = null; inputRef.current?.focus(); });
++  }, [cancelFrame]);
++
++  // Start (or restart) loading the universe. Only the newest request's outcome is ever applied. There is deliberately no "still mounted" guard: React ignores a
++  // state update on an unmounted component, and a guard tied to effect cleanup would also discard an answer that arrives while the palette is merely hidden
++  // (<Activity>), leaving it loading forever.
++  const load = useCallback(() => {
++    const id = ++requestRef.current;
++    settledRef.current = false;
++    setRows(null);
++    setLoadError(false);
++    fetchLeaderboard({ limit: 500 })
++      .then(data => {
++        if (id !== requestRef.current) return;
++        settledRef.current = true;
++        setRows(data);
++        setLoadError(false);
++      })
++      .catch(() => {
++        if (id !== requestRef.current) return;
++        settledRef.current = true;
++        setRows([]);
++        setLoadError(true);
++      });
++  }, []);
++
++  // Opening: initialise the dialog ONCE per opening (empty query, first row highlighted, focus on the input) and make sure data is on its way. Nothing here
++  // depends on the data, so a load finishing never re-runs it: it cannot clear the user's text or take focus back.
+   useEffect(() => {
+-    if (!open) return;
+-    if (rows === null) {
+-      fetchLeaderboard({ limit: 500 }).then(data => { setRows(data); setLoadError(false); }).catch(() => { setRows([]); setLoadError(true); });
++    if (!open) { startedRef.current = false; return; }
++    cancelFrame(returnFrame);                                  // defensive: rAF callbacks run in order, so a stale 'focus the trigger' frame would run before the input's anyway
++    if (!startedRef.current) {
++      startedRef.current = true;
++      setQuery("");
++      setHi(0);
++      if (!settledRef.current) load();
+     }
+-    setQuery("");
+-    setHi(0);
+-    requestAnimationFrame(() => inputRef.current?.focus());
+-  }, [open, rows]);
++    focusInput();
++    return () => cancelFrame(openFrame);                       // hygiene: a focus frame must not outlive the effect that scheduled it (hide, close)
++  }, [open, load, focusInput, cancelFrame]);
+ 
++  useEffect(() => () => { cancelFrame(openFrame); cancelFrame(returnFrame); }, [cancelFrame]);
++
+   const results = useMemo(() => {
+     if (!rows) return [];
+     const q = query.trim().toLowerCase();
+@@ -70,8 +121,9 @@
+ 
+   const close = useCallback(() => {
+     setOpen(false);
+-    requestAnimationFrame(() => triggerRef.current?.focus());
+-  }, []);
++    cancelFrame(returnFrame);
++    returnFrame.current = requestAnimationFrame(() => { returnFrame.current = null; triggerRef.current?.focus(); });
++  }, [cancelFrame]);
+ 
+   useEffect(() => {
+     if (!open) return;
+@@ -93,7 +145,7 @@
+       close();
+     } else if (e.key === "ArrowDown") {
+       e.preventDefault();
+-      setHi(h => Math.min(results.length - 1, h + 1));
++      setHi(h => Math.max(0, Math.min(results.length - 1, h + 1)));   // never below the first slot, also while the list is still empty (loading)
+     } else if (e.key === "ArrowUp") {
+       e.preventDefault();
+       setHi(h => Math.max(0, h - 1));
+@@ -147,7 +199,7 @@
+               )}
+               {loadError && (
+                 <li role="alert" className="px-4 py-6 text-center text-sm text-muted">
+-                  Search data is unavailable. <button type="button" className="min-h-11 rounded border border-border px-3 text-text" onClick={() => { setLoadError(false); setRows(null); }}>Retry search</button>
++                  Search data is unavailable. <button type="button" className="min-h-11 rounded border border-border px-3 text-text" onClick={() => { load(); focusInput(); }}>Retry search</button>
+                 </li>
+               )}
+               {rows !== null && !loadError && results.length === 0 && (

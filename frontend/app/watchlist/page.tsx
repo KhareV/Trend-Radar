@@ -7,6 +7,7 @@ import type { LeaderboardRow } from "@/lib/types";
 import LeaderboardTable from "@/components/LeaderboardTable";
 import { useWatchlist } from "@/lib/watchlist";
 import { useOfflineStatus } from "@/lib/offline";
+import Link from "next/link";
 
 export default function WatchlistPage() {
   const { watchlist } = useWatchlist();
@@ -15,6 +16,7 @@ export default function WatchlistPage() {
   const [sectors, setSectors]   = useState<string[]>([]);
   const [loading, setLoading]   = useState(true);
   const [error, setError]       = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -31,7 +33,7 @@ export default function WatchlistPage() {
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [retryKey]);
 
   const filtered = useMemo(() => {
     if (!rows) return [];
@@ -47,23 +49,25 @@ export default function WatchlistPage() {
             Watchlist
           </h1>
           <p className="mt-0.5 text-sm text-muted">
-            Stocks you've starred. Saved in your browser — not tied to any account.
+            Stocks you&apos;ve starred. Saved in your browser — not tied to any account.
           </p>
+          {process.env.NEXT_PUBLIC_TR_V2_ENABLED === "1" && process.env.NEXT_PUBLIC_TR_V2_MONITOR === "1" && <p className="mt-1 text-sm"><Link href="/monitor" className="inline-flex min-h-11 items-center text-accent underline">Monitor these stocks: thesis, rules, alerts and what changed</Link></p>}
         </div>
       </div>
 
       {loading ? (
-        <div className="flex h-64 items-center justify-center rounded-xl border border-border bg-surface">
-          <p className="text-sm text-muted">Loading…</p>
+        <div role="status" aria-live="polite" className="flex h-64 items-center justify-center rounded-xl border border-border bg-surface">
+          <p className="text-sm text-muted">Loading watchlist evidence…</p>
         </div>
       ) : error ? (
-        <div className="flex h-64 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface text-center">
+        <div role="alert" className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-4 text-center">
           <p className="font-medium text-text">Couldn&apos;t load leaderboard</p>
           <p className="max-w-sm text-sm text-muted">
             {offline
-              ? "Backend is offline and no cached or snapshot data is available yet — run the backend once to create a snapshot."
-              : "Check that the backend server is running and reachable."}
+              ? "The current source is unavailable. Saved tickers remain in this browser; their evidence cannot be shown."
+              : "Check the data source and retry. Saved tickers remain in this browser."}
           </p>
+          <button type="button" onClick={() => { setLoading(true); setError(false); setRetryKey(key => key + 1); }} className="min-h-11 rounded border border-border px-4 text-text">Retry watchlist data</button>
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-surface/50 text-center">
@@ -71,10 +75,11 @@ export default function WatchlistPage() {
             <Inbox className="h-5 w-5" />
           </span>
           <div>
-            <p className="font-medium text-text">Nothing on your watchlist yet</p>
+            <p className="font-medium text-text">{watchlist.size ? "Saved listings are unavailable in these returned rows" : "Nothing on your watchlist yet"}</p>
             <p className="mt-1 max-w-sm text-sm text-muted">
-              Star stocks on the leaderboard or any stock detail page — they'll show up here.
+              {watchlist.size ? `${watchlist.size} saved ticker${watchlist.size === 1 ? "" : "s"} remain in this browser. ${process.env.NEXT_PUBLIC_TR_UNIFIED === "1" ? "Scores appear for stocks in your saved scan." : "The legacy response may be limited or missing; no score is inferred."}` : "Star stocks on the leaderboard or any stock detail page — they'll show up here."}
             </p>
+            {watchlist.size > 0 && <p className="mt-2 break-words font-mono text-xs text-text-dim">{[...watchlist].slice(0, 20).join(" · ")}</p>}
           </div>
         </div>
       ) : (

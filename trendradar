@@ -1,0 +1,6 @@
+#!/bin/sh
+# TrendRadar personal workstation launcher (single-user, loopback-only). See docs/PERSONAL_USE_GUIDE.md.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PY="$HERE/backend/.venv312/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3)"
+exec "$PY" "$HERE/tools/personal/trendradar.py" "$@"

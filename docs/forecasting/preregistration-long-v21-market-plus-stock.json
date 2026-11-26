@@ -1,0 +1,42 @@
+{
+ "schema": "TR_LONG_PREREG_V21_MARKET_PLUS_STOCK",
+ "registered_utc": "2026-11-22T07:54:18+00:00",
+ "registered_before": "any market-state forecast, market-plus-stock forecast or historical-median error had been computed. Known: the accuracy scoring of 22 Nov 2026 (replay-v18/accuracy.json): typical absolute miss about 8.5 pp (all eligible) and 8.1 pp (liquid 250) for the model without earnings, the model with earnings, a zero forecast and the historical average alike (differences <= 0.02 pp); 27% of the squared error comes from missing the move shared by the stocks of a date, and knowing it exactly would cut the typical miss by about 1.2 pp; the rest is stock-specific",
+ "grade": "EXPLORATORY_HISTORICAL; the evaluation dates 2019-2026 are the same exposed dates as the replay",
+ "question": "Can a simple, causal forecast of the shared (cross-sectional average) 20-session return, combined with the existing stock-level tilt, make the typical miss of a stock's 20-session percentage return meaningfully smaller than the same baselines? And, as the competing explanation for the error, is the mean the wrong centre for an absolute-error score (the median would be optimal)?",
+ "forecasts_on_identical_stock_date_pairs": {
+  "ZERO": "zero return",
+  "HIST_MEAN": "exp(mean matured log return) - 1 (as in the accuracy scoring)",
+  "HIST_MEDIAN": "the median of the matured SIMPLE 20-session returns of the universe's stocks (the absolute-error-optimal constant)",
+  "R_BASE": "the saved model without earnings (exp(pred) - 1)",
+  "R_EARN": "the saved model with earnings",
+  "TILT": "HIST_MEAN plus the model's cross-sectional deviation: R_BASE_pct(s,t) - mean over the date's stocks of R_BASE_pct(.,t); isolates the stock-level part",
+  "MS (the one candidate)": "M_hat(t) + the same deviation, where M_hat(t) is a walk-forward forecast in percentage points of the date's cross-sectional average simple return of the universe's stocks"
+ },
+ "market_state_forecast": {
+  "features": "the three causal market-state features already in the research stack at the origin close: bench_mom63 (trailing 63-session return of the broad index), bench_vol21 (trailing 21-session volatility of its daily log returns), breadth_mom63 (share of stocks with a positive 63-session momentum); standardised with training-window statistics",
+  "model": "ridge with intercept, penalty 10 on the standardised features, target = the date's cross-sectional average simple return of the universe's stocks in percentage points (the same stock set that is scored), trained only on origins whose exit close was known one session before the forecast date (j + 22 sessions <= date), weekly origins from 2012-01, refit every 13 weekly origins (as the replay)",
+  "no_other_choices": "features, penalty, cadence and target are fixed here; nothing is tuned"
+ },
+ "metrics": {
+  "primary": "mean absolute error in percentage points on actual stock returns (before subtracting any average), date-weighted; paired improvement MS minus each baseline with a moving-block interval (block 26 origins), conservative p",
+  "secondary": [
+   "signed bias and RMSE",
+   "date-level market forecast: out-of-sample R-squared of M_hat against the realised cross-sectional average relative to the historical-average market forecast, and the RMSE of the shared-move error",
+   "MS versus TILT isolates the market forecast; TILT versus HIST_MEAN isolates the stock tilt"
+  ]
+ },
+ "population": "the replay's persisted predictions: ALL eligible stocks and the liquid 250 (TOP250), 407 weekly origins 2019-01-07 to 2026-10-19, stocks with a finite outcome; coverage reported",
+ "margin": "0.10 percentage points of mean absolute error (about 1.2% of a typical 8.5 pp miss), the same margin used in the accuracy scoring, fixed before any result",
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE (never a validated label)": "in BOTH universes the lower 95% bound of the paired MAE improvement of MS over HIST_MEAN, over HIST_MEDIAN and over R_BASE is >= 0.10 pp, and the share of dates better exceeds 55%",
+  "FUTILE": "in both universes the upper 95% bound of MS over HIST_MEAN is below 0.10 pp",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable improvement",
+  "MEDIAN_NOTE": "HIST_MEDIAN versus HIST_MEAN is reported separately as the test of the centre-of-the-error explanation; it is not part of the decision above"
+ },
+ "ceiling": "an upper bound on any market forecast: knowing the shared move exactly lowers the typical miss by about 1.2 pp (ALL) and 1.2 pp (liquid 250); a market forecast with a small out-of-sample R-squared can recover only a tiny share of that",
+ "multiplicity": "one candidate x two universes; global development ledger family 423 + 2 = 425",
+ "not_run": "a stock-specific volatility scaling of the point forecast (it does not change the centre of the error), non-linear or learned market models, any prospective journal entry",
+ "confirmation": "none; a passing result would need a registered prospective contract",
+ "sha256_of_body_without_hash": "6eebcf53e3849d7d2c0dc446be1927d87da9f6fb9f2a47c8533f258ed7061342"
+}

@@ -1,0 +1,29 @@
+{
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "branch": "main",
+  "tracked_modified": 37,
+  "untracked": 588,
+  "p18_owner_acceptance": "docs/phase-reports/P18-evidence/owner-acceptance-20261104.json",
+  "mandatory_prerequisites": {
+    "P08": "OWNER_ACCEPTED technical/synthetic",
+    "P09": "OWNER_ACCEPTED technical/synthetic",
+    "P11": "OWNER_ACCEPTED technical/synthetic",
+    "P12": "OWNER_ACCEPTED technical/synthetic"
+  },
+  "optional_prerequisites": {
+    "P13": "OWNER_ACCEPTED; independent rights gate required",
+    "P14": "OWNER_ACCEPTED; independent rights/tenant gate required",
+    "P16": "OWNER_ACCEPTED; independent rights/read-only gate required",
+    "P17": "OWNER_ACCEPTED; independent rights/read-only gate required"
+  },
+  "p18_not_canonical_prerequisite": true,
+  "baseline_backend": 1939,
+  "baseline_unit": 166,
+  "baseline_p18_chrome": 54,
+  "baseline_p18_live": 1,
+  "preferred_project_agent_model": "sonnet (actual observed claude-sonnet-5-5)",
+  "routing_override": "Owner prefers existing Claude agents; Codex controller dry-run only, no nested Codex session",
+  "external_provider_activation": false,
+  "stop_before": "P20",
+  "recorded_at_utc": "2026-11-04T10:10:31.419879+00:00"
+}

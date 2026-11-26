@@ -28,11 +28,15 @@ const mem = new Map<string, Promise<unknown>>();
 async function serverRead<T>(relative: string): Promise<T | null> {
   if (typeof window !== "undefined") return fetchRead<T>(relative);
   try {
-    // eslint-disable-next-line no-new-func -- intentional: hide fs from webpack
-    const req = new Function("m", "return require(m)") as (m: string) => any;
-    const fs   = req("fs/promises");
-    const path = req("path");
-    const file = path.join(process.cwd(), "public", "data", relative);
+    const req = new Function("m", "return require(m)") as (m: string) => unknown;
+    const fs   = req("fs/promises") as {
+      readFile(path: string, encoding: "utf8"): Promise<string>;
+    };
+    const path = req("path") as { join(...parts: string[]): string };
+    // TR_LEGACY_DATA (server only): unset = the committed public/data; "off" = no legacy data; an absolute directory = a private copy outside the repository.
+    const configured = process.env.TR_LEGACY_DATA;
+    if (configured === "off") return null;
+    const file = path.join(configured || path.join(process.cwd(), "public", "data"), relative);
     return JSON.parse(await fs.readFile(file, "utf8")) as T;
   } catch {
     return null;

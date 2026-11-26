@@ -1,0 +1,26 @@
+{
+ "demoColdStartSeconds": 7.134,
+ "demoPageTimingsMs": {
+  "/": {
+   "dcl": 51,
+   "load": 127,
+   "fcp": 64
+  },
+  "/research": {
+   "dcl": 42,
+   "load": 80,
+   "fcp": 52
+  },
+  "/monitor": {
+   "dcl": 36,
+   "load": 66,
+   "fcp": 48
+  },
+  "/ask": {
+   "dcl": 52,
+   "load": 80,
+   "fcp": 60
+  }
+ },
+ "demoStackRssMB": 788
+}

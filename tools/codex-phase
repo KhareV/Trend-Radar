@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Start exactly one canonical TrendRadar phase with an available Codex model."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT.parent / "TrendRadar_Complete_v2_1_22_Phase_Codex_Package_2026-10-30"
+POLICY = ROOT / ".codex" / "model-routing.json"
+PROGRESS = ROOT / "docs" / "IMPLEMENTATION_PROGRESS.md"
+
+
+class RoutingError(Exception):
+    pass
+
+
+def read_manifest(package: Path = PACKAGE) -> tuple[dict, dict[str, dict]]:
+    path = package / "PHASE_MANIFEST.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RoutingError(f"Cannot read canonical manifest {path}: {exc}") from exc
+    phases = data.get("phases", [])
+    ids = [p.get("id") for p in phases]
+    if len(phases) != 22 or len(set(ids)) != 22 or set(ids) != {f"P{i:02d}" for i in range(22)}:
+        raise RoutingError("Manifest must contain exactly one P00–P21 record per phase")
+    return data, {p["id"]: p for p in phases}
+
+
+def prompt_for(phase: str, record: dict, package: Path = PACKAGE) -> Path:
+    relative = record.get("prompt_file")
+    if not isinstance(relative, str) or not relative.startswith("CODEX_PHASE_PROMPTS/"):
+        raise RoutingError(f"Invalid prompt path for {phase}")
+    directory = (package / "CODEX_PHASE_PROMPTS").resolve()
+    path = (package / relative).resolve()
+    if path.parent != directory or not path.name.startswith(phase + "_"):
+        raise RoutingError(f"Prompt path does not match {phase}: {relative}")
+    matches = list(directory.glob(phase + "_*.md"))
+    if len(matches) != 1 or matches[0].resolve() != path or not path.is_file():
+        raise RoutingError(f"Missing or ambiguous standalone prompt for {phase}: {matches}")
+    return path
+
+
+def read_policy(path: Path = POLICY) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RoutingError(f"Cannot read routing policy {path}: {exc}") from exc
+
+
+def read_catalog(path: Path | None = None) -> dict[str, set[str]]:
+    if path is None:
+        try:
+            result = subprocess.run(["codex", "debug", "models"], text=True, capture_output=True, check=True, timeout=25)
+            raw = json.loads(result.stdout)
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError) as exc:
+            raise RoutingError(f"Codex model discovery failed; no session launched: {exc}") from exc
+    else:
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise RoutingError(f"Invalid test catalog: {exc}") from exc
+    models = raw.get("models")
+    if not isinstance(models, list):
+        raise RoutingError("Model catalog lacks models list")
+    return {m["slug"]: {x["effort"] for x in m.get("supported_reasoning_levels", [])}
+            for m in models if m.get("visibility") == "list" and m.get("slug")}
+
+
+def route(phase: str, policy: dict, catalog: dict[str, set[str]]) -> tuple[str, str, str, str | None]:
+    config = policy.get("phases", {}).get(phase)
+    if not isinstance(config, dict):
+        raise RoutingError(f"Missing routing policy for {phase}")
+    model_class = config.get("model_class", policy.get("defaults", {}).get("model_class", "primary"))
+    effort = config.get("effort", policy.get("defaults", {}).get("effort"))
+    candidates = policy.get("models", {}).get(model_class)
+    if not isinstance(candidates, list) or not candidates or not isinstance(effort, str):
+        raise RoutingError(f"Invalid model candidates or effort for {phase}")
+    for candidate in candidates:
+        if effort in catalog.get(candidate, set()):
+            fallback = candidates[0] if candidate != candidates[0] else None
+            return candidate, effort, config.get("rationale", "Project policy"), fallback
+    raise RoutingError(f"No available {model_class} model supports {effort}; tried {candidates}. No session launched")
+
+
+def reviewer_for(phase: str, policy: dict, catalog: dict[str, set[str]]) -> str | None:
+    hint = policy["phases"][phase].get("reviewer_hint")
+    if not hint:
+        return None
+    delegation = policy.get("delegation", {})
+    phase_expensive = policy["phases"][phase].get("expensive_reviewer", False)
+    astra_ok = (delegation.get("expensive_reviewers", False) or phase_expensive) and "high" in catalog.get("gpt-6-astra", set())
+    if hint == "tr_critical_reviewer" and not astra_ok:
+        hint = "tr_critical_reviewer_sol"
+    if hint == "tr_quant_reviewer_sol" and astra_ok:
+        hint = "tr_quant_reviewer"
+    return hint if delegation.get("enabled", False) else "disabled"
+
+
+def progress_rows(path: Path = PROGRESS) -> dict[str, tuple[str, str]]:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise RoutingError(f"Cannot read progress register: {exc}") from exc
+    rows = {}
+    for line in text.splitlines():
+        fields = [field.strip() for field in line.strip().split("|")]
+        if len(fields) >= 8 and re.fullmatch(r"P\d\d", fields[1]):
+            rows[fields[1]] = (fields[5], fields[6])
+    return rows
+
+
+def gate(phase: str, record: dict, rows: dict[str, tuple[str, str]]) -> list[str]:
+    blockers = []
+    if phase not in rows:
+        return [f"{phase} missing from implementation progress"]
+    status, owner = rows[phase]
+    if status != "NOT_STARTED":
+        blockers.append(f"{phase} status is {status}; use an explicitly reviewed continuation if needed")
+    for prerequisite in record.get("prerequisites", []):
+        prior = rows.get(prerequisite)
+        accepted = prior is not None and prior[0].startswith(("ACCEPTED", "OWNER_ACCEPTED")) and prior[1].startswith("YES")
+        if not accepted:
+            blockers.append(f"{prerequisite} requires technical owner acceptance (found {prior})")
+    return blockers
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", help="Canonical phase ID, e.g. P01")
+    parser.add_argument("--dry-run", action="store_true", help="Validate and print route without launching Codex")
+    parser.add_argument("--catalog", type=Path, help="Test catalog JSON (dry-run only)")
+    args = parser.parse_args(argv)
+    try:
+        if args.catalog and not args.dry_run:
+            raise RoutingError("--catalog is only permitted with --dry-run")
+        _, phases = read_manifest()
+        if args.phase not in phases:
+            raise RoutingError(f"Unknown canonical phase {args.phase}; expected P00–P21")
+        prompt = prompt_for(args.phase, phases[args.phase])
+        content = prompt.read_text(encoding="utf-8")
+        if not content.strip():
+            raise RoutingError(f"Empty phase prompt: {prompt}")
+        policy = read_policy()
+        if set(policy.get("phases", {})) != set(phases):
+            raise RoutingError("Routing policy must define exactly P00–P21")
+        catalog = read_catalog(args.catalog)
+        model, effort, rationale, fallback = route(args.phase, policy, catalog)
+        blockers = gate(args.phase, phases[args.phase], progress_rows())
+        print(f"Phase: {args.phase} — {phases[args.phase]['name']}")
+        print(f"Model: {model} | reasoning: {effort}")
+        print(f"Prompt: {prompt}")
+        print(f"Rationale: {rationale}")
+        hint = reviewer_for(args.phase, policy, catalog)
+        if hint:
+            print(f"Optional review: {hint} — {policy['phases'][args.phase].get('review_condition', 'only if useful')}")
+        print(f"Model substitution: {fallback} unavailable; using {model}" if fallback else "Model substitution: none")
+        print("Gate: " + ("BLOCKED — " + "; ".join(blockers) if blockers else "eligible by progress register; prompt-level gates still apply"))
+        if args.dry_run:
+            print("DRY RUN: no Codex session launched")
+            return 0
+        if blockers:
+            raise RoutingError("Phase acceptance gate blocked the live launch")
+        if shutil.which("codex") is None:
+            raise RoutingError("Codex CLI not found")
+        sys.stdout.flush()
+        os.chdir(ROOT)
+        os.execvp("codex", ["codex", "-m", model,
+                            "-c", f'model_reasoning_effort="{effort}"', content])
+    except (RoutingError, OSError) as exc:
+        print(f"codex-phase: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

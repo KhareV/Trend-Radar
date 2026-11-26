@@ -1,0 +1,151 @@
+{
+  "phase": "P18",
+  "status": "OWNER_ACCEPTED",
+  "scope": "verified technical/synthetic-fixture mechanics ONLY",
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "recorded_at_utc": "2026-11-04T10:07:35.847276+00:00",
+  "runtime": {
+    "code_hash": "a17abebbdd6a9223aca87ac99786f56156d1ede99cdad94cf76f1f41df861709",
+    "runtime": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "sqlalchemy": "2.1.6",
+      "pydantic": "2.14.2",
+      "python": "3.12.14"
+    },
+    "openapi": "3.1.0",
+    "paths": 84
+  },
+  "gates": [
+    {
+      "gate": "backend",
+      "command": "python3 /tmp/tr_p18_backend_complete.py",
+      "result": "1939 passed;0 failure/error/skip;all collected IDs executed once",
+      "status": "PASS"
+    },
+    {
+      "gate": "frontend-unit",
+      "command": "npx playwright test -c playwright.v2-unit.config.ts --workers=4 --output=/tmp/tr-p18-unit-final-source",
+      "result": "166 passed",
+      "status": "PASS"
+    },
+    {
+      "gate": "candidates-chrome",
+      "command": "npx playwright test -c playwright.v2-candidates.config.ts --output=/tmp/tr-p18-candidates-chrome-final-54",
+      "result": "54 passed;axe/keyboard/reflow390,768,1024,1440",
+      "status": "PASS"
+    },
+    {
+      "gate": "candidates-live",
+      "command": "npx playwright test -c playwright.v2-candidates-live.config.ts --output=/tmp/tr-p18-live-final-source",
+      "result": "1 passed",
+      "status": "PASS"
+    },
+    {
+      "gate": "private-snapshot",
+      "command": "TR_P05_BROWSER_SNAPSHOT_ROOT=/tmp/tr-p17/private-snapshot/snapshot npx playwright test -c playwright.v2-browser.config.ts --grep \"private snapshot\"",
+      "result": "2 passed",
+      "status": "PASS"
+    },
+    {
+      "gate": "production-flagoff/default-build",
+      "command": "npx playwright test -c playwright.prod-flagoff.config.ts",
+      "result": "12 passed;default production build passed",
+      "status": "PASS"
+    },
+    {
+      "gate": "all-flags-build",
+      "command": "all12 NEXT_PUBLIC_TR_V2 flags=1 npm run build",
+      "result": "PASS",
+      "status": "PASS"
+    },
+    {
+      "gate": "lint",
+      "command": "npm run lint",
+      "result": "PASS",
+      "status": "PASS"
+    },
+    {
+      "gate": "types",
+      "command": "npm run typecheck",
+      "result": "PASS",
+      "status": "PASS"
+    },
+    {
+      "gate": "legacy",
+      "command": "npx playwright test -c playwright.config.ts",
+      "result": "21 passed",
+      "status": "PASS"
+    },
+    {
+      "gate": "v2",
+      "command": "npx playwright test -c playwright.v2-browser.config.ts",
+      "result": "102 passed;2 expected skips",
+      "status": "PASS"
+    },
+    {
+      "gate": "in-domain-calibration",
+      "command": "backend/.venv312/bin/python tools/p18_calibration.py OUT --worlds 300 --workers 2 --seed-start 2912000",
+      "result": "0/4200 null admissions;14 cells",
+      "status": "PASS"
+    },
+    {
+      "gate": "domain-calibration",
+      "command": "backend/.venv312/bin/python tools/p18_sign_switch_calibration.py OUT --worlds 200 --workers 2",
+      "result": "unknown0/1000;alt198/200;false assertions1,3,25/200",
+      "status": "PASS"
+    },
+    {
+      "gate": "pip-check",
+      "command": "backend/.venv312/bin/python -m pip check",
+      "result": "No broken requirements",
+      "status": "PASS"
+    },
+    {
+      "gate": "pip-audit",
+      "command": "/tmp/tr-p16-recovery/audit-env/bin/pip-audit --path backend/.venv312/lib/python3.12/site-packages --format json",
+      "result": "0 known vulnerabilities",
+      "status": "PASS"
+    },
+    {
+      "gate": "npm-production",
+      "command": "npm audit --omit=dev --json",
+      "result": "0 vulnerabilities",
+      "status": "PASS"
+    },
+    {
+      "gate": "npm-full",
+      "command": "npm audit --json",
+      "result": "16 preexisting moderate development-tool findings",
+      "status": "FINDINGS_BASELINE"
+    },
+    {
+      "gate": "diff",
+      "command": "git diff --check",
+      "result": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "backend_completeness": {
+    "expected": 1939,
+    "executed": 1939,
+    "missing": [],
+    "unexpected": [],
+    "duplicates": 0,
+    "all_exit_zero": true
+  },
+  "p18_cases": 223,
+  "p17_cases": 129,
+  "p16_cases": 274,
+  "p15_cases": 153,
+  "not_run": [
+    "human validation",
+    "screen reader",
+    "real zoom",
+    "licensed empirical validation",
+    "public/production/provider activation"
+  ],
+  "owner_authorization": "4 Nov 2026 conditional verify then next phase; all mandatory locally executable qualified-scope gates passed",
+  "stop_after_next_phase": "P19;STOP_BEFORE_P20"
+}

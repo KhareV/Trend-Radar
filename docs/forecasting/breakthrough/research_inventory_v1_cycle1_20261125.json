@@ -1,0 +1,177 @@
+{
+ "schema": "TR_RESEARCH_INVENTORY_V1",
+ "as_of": "2026-11-25",
+ "rows": [
+  {
+   "family": "Matured median vs zero",
+   "receipt": "BENCHMARK_VERIFICATION_20261125.md",
+   "target": "point MAE",
+   "sample": "407 origins v2",
+   "result": "+0.004 [-0.027,+0.041]",
+   "status": "BASELINE",
+   "reopen_condition": "-"
+  },
+  {
+   "family": "A1 53-feature stack (ridge/GBT/STACK)",
+   "receipt": "AGG_ALL_SIGNALS_A1_20261125.md",
+   "target": "point MAE / IC / Brier",
+   "sample": "407 origins v2",
+   "result": "MAE 8.355 (worse); IC 0.0518; Brier 0.2549 vs 0.2497",
+   "status": "TESTED: point worse, IC exploratory claim, prob no skill",
+   "reopen_condition": "new information only"
+  },
+  {
+   "family": "PRICE_RIDGE / ALL_RIDGE point",
+   "receipt": "AGG_ALL_SIGNALS_A1_20261125.md",
+   "target": "point MAE",
+   "sample": "407 v2",
+   "result": "-0.019 [-0.060,+0.025] / -0.026",
+   "status": "TESTED negative",
+   "reopen_condition": "-"
+  },
+  {
+   "family": "ENS_RANK_E1 (TCN/GRU ensembles)",
+   "receipt": "ENS_RANK_E1_20261125.md",
+   "target": "rank IC",
+   "sample": "407 v2",
+   "result": "ENS_FULL 0.0587 vs STACK 0.0544 (+0.004 n.s.)",
+   "status": "TESTED n.s.",
+   "reopen_condition": "-"
+  },
+  {
+   "family": "OPT_A1 options features",
+   "receipt": "OPT_A1_20261125.md",
+   "target": "rank IC; range pinball",
+   "sample": "407 v2; F&O rows",
+   "result": "IC +0.0001; IV range +1.08% [0.69,1.49] Holm 0.067",
+   "status": "IC null; range -> RANGE_IV_v1 prospective",
+   "reopen_condition": "RANGE_IV decision >= 2027-11-26"
+  },
+  {
+   "family": "SHP_A1 quarterly ownership",
+   "receipt": "SHP_A1_AND_RANGE_IV_SHADOW_20261125.md",
+   "target": "rank IC",
+   "sample": "251 origins 2022+",
+   "result": "-0.003 [-0.015,+0.003]",
+   "status": "TESTED null",
+   "reopen_condition": "-"
+  },
+  {
+   "family": "POINT_COMBO_C1 (median+2 ridges+events)",
+   "receipt": "POINT_COMBO_C1_20261125.md",
+   "target": "point MAE (class bound)",
+   "sample": "407 v2",
+   "result": "certified 0.0581; worst-case labels 0.1207 unresolved",
+   "status": "BOUND (class)",
+   "reopen_condition": "new members only"
+  },
+  {
+   "family": "CLOCKFIX_R1 corrected members",
+   "receipt": "CLOCKFIX_R1_20261125.md",
+   "target": "point MAE (headroom)",
+   "sample": "407 v2",
+   "result": "bound 0.0904986 on recorded labels",
+   "status": "BOUND (class)",
+   "reopen_condition": "-"
+  },
+  {
+   "family": "Earnings v11/v15/v18b",
+   "receipt": "EARNINGS_PILOT.md; ACCURACY_AUDIT.md",
+   "target": "rank IC; point MSE",
+   "sample": "PIT250/ALL; v18b",
+   "result": "FUTILE",
+   "status": "TESTED futile",
+   "reopen_condition": "PIT consensus"
+  },
+  {
+   "family": "Guidance census",
+   "receipt": "FINAL_FORECASTING_HANDOFF.md s25",
+   "target": "point MAE (bound)",
+   "sample": "400 draws",
+   "result": "k=6; U=0.0647",
+   "status": "BOUND",
+   "reopen_condition": "dense dated guidance feed"
+  },
+  {
+   "family": "Insider/pledge/order events",
+   "receipt": "CANDIDATE_SCREEN_20261125.md; ORDER_AWARDS_FEASIBILITY_20261125.md",
+   "target": "point MAE (bound)",
+   "sample": "407 v2",
+   "result": "0.087 / 0.0007 pp",
+   "status": "BOUND",
+   "reopen_condition": "-"
+  },
+  {
+   "family": "Analyst revisions access",
+   "receipt": "ANALYST_REVISIONS_ACCESS_DECISION_20261125.md",
+   "target": "access",
+   "sample": "-",
+   "result": "no entitlement",
+   "status": "INACCESSIBLE (paid)",
+   "reopen_condition": "owner spend"
+  },
+  {
+   "family": "Mutual-fund portfolios",
+   "receipt": "NEXT_SOURCE_MF_AND_ISSUANCE_20261125.md",
+   "target": "feasibility",
+   "sample": "Nippon sample",
+   "result": "vintages unverifiable; HDFC 403",
+   "status": "BLOCKED",
+   "reopen_condition": "first-seen log + access"
+  },
+  {
+   "family": "Net share issuance",
+   "receipt": "ISSUANCE_DECISION_20261125.md",
+   "target": "rank IC (power)",
+   "sample": "209 origins",
+   "result": "MDE 0.014-0.019; GFD India 2013-25 -0.17%/mo",
+   "status": "PARKED",
+   "reopen_condition": "test-era India evidence"
+  },
+  {
+   "family": "US Treasury common location",
+   "receipt": "findings folder rate_results.json",
+   "target": "point MAE",
+   "sample": "407 v2",
+   "result": "-0.0233 [-0.064,+0.013] (reproduced)",
+   "status": "TESTED negative",
+   "reopen_condition": "exposure interactions only"
+  },
+  {
+   "family": "NSE margin funding overlay",
+   "receipt": "findings folder funding_result.json",
+   "target": "rank IC",
+   "sample": "142 origins",
+   "result": "+0.0050 [-0.0031,+0.0136]; top20 -0.14 pp",
+   "status": "TESTED below margin (not reproduced: raw not kept)",
+   "reopen_condition": "leverage-stress events"
+  },
+  {
+   "family": "Bond issuer reach",
+   "receipt": "findings folder bond_identity_coverage.json",
+   "target": "feasibility",
+   "sample": "142 origins",
+   "result": "4.76%",
+   "status": "REACH-LIMITED",
+   "reopen_condition": "specialist only"
+  },
+  {
+   "family": "CALLX_E1 call extraction",
+   "receipt": "CALLX_E1_20261125.md",
+   "target": "feasibility",
+   "sample": "100 pairs",
+   "result": "text 80.5%; 14/30 correct; 6-day delay",
+   "status": "FEASIBILITY FAILED",
+   "reopen_condition": "OCR+structured, call-only quantities"
+  },
+  {
+   "family": "BR1 complementarity (this cycle)",
+   "receipt": "breakthrough/BREAKTHROUGH_MASTER_REPORT.md",
+   "target": "point MAE",
+   "sample": "407 v2",
+   "result": "see report",
+   "status": "THIS CYCLE",
+   "reopen_condition": "-"
+  }
+ ]
+}

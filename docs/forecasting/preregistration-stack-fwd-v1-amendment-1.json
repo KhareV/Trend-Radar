@@ -1,0 +1,15 @@
+{
+ "schema": "TR_PREREGISTRATION_AMENDMENT",
+ "candidate_version": "STACK_FWD_v1",
+ "amendment": 1,
+ "parent_sha256": "c1a82fae73c06e3cf815054fc7d0fa07949be4ac6cc74f29344fc7c674b1d64c",
+ "recorded_utc": "2026-11-25T13:44:07+00:00",
+ "state_at_amendment": "no PROSPECTIVE record exists; the live journal holds only the 2026-11-20 pipeline test (LATE, never counted)",
+ "reason": "isolated scratch test T7: a crash part-way through an issue left a partial origin graded PROSPECTIVE, and the one-issue-per-origin rule then blocked a complete retry; v1 does not say that an issue must be complete to count",
+ "change_counting": "an origin counts only when its issue is complete: every FORECAST record carries an issue_id and the issue ends with an ISSUE_COMPLETE record (origin, issue_id, records, grade, model hash); records of an issue without ISSUE_COMPLETE are closed by an ISSUE_ABANDONED record at the next attempt for that origin, are never counted and never scored; a retry for the same origin is allowed only while no complete issue exists for it, and its grade follows the unchanged v1 rule at its own write time",
+ "change_scoring": "the scorer reads FORECAST records of complete issues only; legacy records without issue_id (the 2026-11-20 LATE pipeline test) are kept and never scored",
+ "clarification_comparators": "the only claim is the v1 primary: absolute within-origin Spearman IC of STACK vs zero. The increment over MOM12_1 (and over a zero score) is descriptive; a CLAIM is not evidence that STACK beats momentum. 'PRICE_RIDGE-free baseline zero' in v1 means a constant (zero) score",
+ "clarification_power": "A1 STACK IC 0.0518, effective n 126 of 407 overlapping origins (ratio 0.31) -> about 48 effective origins at 156 counted; absolute-IC power 0.61 at a true IC 0.05 and 0.27 at 0.03 (unchanged from v1); the increment over price-only (+0.018, SE ~0.014 at 407) would have power ~0.12 at 156 origins: the incremental comparison is not powered",
+ "unchanged": "score, features, models, refit every 13 counted origins, roster, origin and grade rules, target, evaluation timing and decision rule",
+ "sha256": "09caca8ffa320ca28cc32e8c9161c23ea57bf5926d2438a407d59bdb7cdd069c"
+}

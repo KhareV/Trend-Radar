@@ -1,0 +1,37 @@
+{
+ "schema": "TR_LONG_PREREG_V24_INDIA_VIX_RANGE",
+ "registered_utc": "2026-11-22T11:23:49+00:00",
+ "registered_before": "any VIX-augmented range model had been fitted or scored. Known before registration: the v13 results of D_RISK (the registered range model; pooled 90% coverage 0.901/0.901, relative pinball gain over B_HIST +1.54%/+1.63%, paired D_RISK vs D_EWMA minimum detectable relative improvement 0.23%/0.30%, effective n 575/414); the VIX inventory (4,054 sessions 2010-07-19 to 2026-11-20, complete for every session of the development grid from 2012-01-03, 68 requests, no window at the 70-row cap after splitting); and a MARKET-LEVEL screen with no stock outcome: across 3,362 sessions, log(Nifty-500 realised volatility over the next 20 sessions) is explained with R2 0.229 by the past 21-session realised volatility and 0.329 when log VIX is added (in-sample, overlapping windows: a mechanism signal, not evidence).",
+ "grade": "EXPLORATORY_HISTORICAL; the 2012-2026 history is exposed development data. A supportive result is a reason to journal a separately registered prospective candidate; it is never a claim.",
+ "question": "does a dated market EXPECTATION, the exchange's India VIX (implied 30-day volatility of the Nifty 50, computed from option prices and published with the close of each session), improve the 90/50% return range of a named stock over its next 20 sessions beyond what realised-volatility features already give the registered range model?",
+ "mechanism": "stock-level realised-volatility features describe the past; the VIX is a forward-looking price of market-wide variance that reacts the same day to events (policy, elections, global shocks). The stock-level range scale contains a common market component (v17: about 27% of the squared 20-session error is the move shared by a date's stocks), so a better forecast of market variance should tighten and recentre that component, mainly at regime changes (the registered model's coverage was 0.84-0.86 in 2013 and 2020).",
+ "source_and_timing": "NSE `api/historicalOR/vixhistory` (honest User-Agent, no cookies, one request per window of at most 70 rows, 3.2 s apart, stop on any HTTP refusal); retrieved file private-data/research/vix/india-vix.json.gz with per-request sha256; the origin-session close value (EOD_CLOSE_INDEX_VAL, published at the 15:30 IST close) is used for the origin of the same session, which is inside the registered information cutoff (origin close plus data in the local store). Source publication and first local availability coincide for the history (a one-off retrieval); the weekly prospective candidate would fetch the new session's value in the refresh before the journal step. The exchange's terms residual (ADR-FC-01, accepted by the owner for NSE collection) applies; local derived series only.",
+ "target_and_panel": "unchanged from v13: Y_EXEC_LOG_v1 = log(adjusted close(t+20) / adjusted open(t+1)); weekly origins 2012-01-03 to 2026-10-19 with a v1 composite (773 on the grid, scored origins as in v13); universes ALL (499 current names) and PIT250; the v13 row masks (eligible, finite target, finite features, finite EWMA and ridge forecasts, at least 60 own-history draws) so every comparison is on IDENTICAL stock-date pairs.",
+ "models": {
+  "D_RISK (comparator = DIST_RISK_v1's model)": "exactly as v13 and riskshadow.py: the 12 registered features, ridge alpha 10, refit every 63 sessions on matured origins only, pooled standardised quantiles",
+  "D_RISK_VIX (candidate)": "identical in every respect with ONE extra ridge feature lvix = ln((VIX_close/100)^2 / 252), the log of the implied daily variance at the origin session (same value for every stock of a date); rows without a VIX value are not scored for either model",
+  "D_RISK_VIXPLACEBO_k (control)": "identical to the candidate but the VIX series is shifted circularly by a random lag between 250 and 1,500 sessions within its span (seeded, k = 1..8): same marginal distribution and autocorrelation, no alignment with the date"
+ },
+ "metrics": {
+  "primary": "relative mean pinball reduction of D_RISK_VIX against D_RISK = mean over origins of (pinball_D_RISK - pinball_D_RISK_VIX) divided by the mean pinball of D_RISK; pinball at levels 5/25/50/75/95%, averaged over the stock-date observations of an origin, then over origins (one observation per origin date, as v13), conservative inference stack (moving-block bootstrap block 26, `inference.conservative_stack`, `inference.gate_p`) exactly as v13",
+  "reported": [
+   "pooled 90% and 50% coverage and by-year 90% coverage for both models",
+   "mean 90% width for both",
+   "pinball by level",
+   "improvement in the three registered stress years 2013, 2018, 2020 (descriptive)",
+   "the eight placebo improvements and their spread"
+  ]
+ },
+ "margin": "+0.50% relative pinball reduction: about twice the 0.23-0.30% minimum detectable improvement of nested range comparisons in v13 and half the 1.0% margin v13 used for a change of model class; a smaller change is within the difference between two reasonable choices of an input to the same model.",
+ "power_gate_before_the_candidate_is_fitted": "stage 1 runs D_RISK and the eight placebos; the minimum detectable relative improvement (80% power, one-sided 0.05, sd and effective n of the paired differences D_RISK minus placebo) must be <= the margin in BOTH universes, else the verdict is UNDERPOWERED and D_RISK_VIX is NOT fitted.",
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE": "in BOTH universes: (1) relative improvement >= 0.50%; (2) conservative p (p_max) < 0.025 and the size gate status OK; (3) share of origins with a gain > 0.55 and years positive >= 0.60; (4) calibration as in v13 (pooled 90% coverage in [0.87, 0.93], pooled 50% coverage in [0.45, 0.55], by-year 90% coverage within 0.05 of 0.90 in at least 80% of years) and mean 90% width <= 1.03 times D_RISK's; (5) the candidate's improvement is larger than ALL eight placebo improvements of the same universe (the gain is aligned information, not an extra slowly varying market feature).",
+  "FUTILE": "the one-sided upper 95% bound of the relative improvement is below the margin in both universes.",
+  "otherwise": "INCONCLUSIVE; UNDERPOWERED if the stage-1 gate fails."
+ },
+ "multiplicity": "one candidate, one primary metric, two universes judged jointly (both must pass); descriptive items are not decisive.",
+ "failure_condition": "no change of the margin, the feature definition, the placebo count or the rule after stage 1; a different use of the VIX (for example a level interaction, a VIX term structure, the VIX futures) is a new version registered before it is run.",
+ "if_supported": "register DIST_RISK_VIX_v1 as a separate prospective candidate in the weekly journal under its own contract (not before 26 matured counted origins, not earlier than mid-2027), add the VIX fetch as a step of the existing refresh (no new scheduler); DIST_RISK_v1 and its frozen contract, counters and weights are untouched, and no website output changes before a confirmation.",
+ "not_run": "VIX level interactions, VIX futures or term structure, stock option implied volatilities (no free history), VIX for the ranking or point forecasts, and any use of VIX as a direction signal.",
+ "sha256_of_body_without_hash": "825444eac2941e8e36f1a12ad2ebbf513b57622f7554855b534b98413db3a5cf"
+}

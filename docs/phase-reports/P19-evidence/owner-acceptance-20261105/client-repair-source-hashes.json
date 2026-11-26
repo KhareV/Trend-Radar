@@ -1,0 +1,15 @@
+{
+  "source_frozen": true,
+  "files": [
+    {
+      "path": "frontend/components/assistant/useAssistant.ts",
+      "previous_p19_final_sha256": "2fbf35dc39f2e2cf641fe27ff80d6d5a9f7a4703868005e8193f3028e8244465",
+      "corrected_sha256": "dbfd2c7312153da3b7720ba081374bd6a5cb98181ce8fbe11989f9d3dfff2d6d"
+    },
+    {
+      "path": "frontend/tests/v2-assistant-browser/p19-states.spec.ts",
+      "previous_p19_final_sha256": "4725fdfaf43a119923d3b99f09647ce2a9ce34cb57ddfa65f8e23337e7089c16",
+      "corrected_sha256": "8a30ab19aef684f23e670d4dcf4e0a97d9fedebf8ccf336a1b1da4879247cb88"
+    }
+  ]
+}

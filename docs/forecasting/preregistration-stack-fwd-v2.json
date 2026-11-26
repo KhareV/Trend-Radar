@@ -1,0 +1,36 @@
+{
+ "schema": "TR_PREREGISTRATION",
+ "candidate_version": "STACK_FWD_v2",
+ "registered_utc": "2026-11-25T20:29:25+00:00",
+ "status": "PROSPECTIVE_RECORD (no v2 forward record exists at registration)",
+ "parent": {
+  "version": "STACK_FWD_v1",
+  "registration_sha256": "c1a82fae73c06e3cf815054fc7d0fa07949be4ac6cc74f29344fc7c674b1d64c",
+  "amendment_1_sha256": "09caca8ffa320ca28cc32e8c9161c23ea57bf5926d2438a407d59bdb7cdd069c"
+ },
+ "reason": "the exchange insider-disclosure feed returns nothing after ~1 May 2026; v1's INSIDER features decay to zero at live origins while v1 was trained with them (frozen-model rank correlation with insider zeroed: median 0.967, top-20 16/20 on Mar-May 2026); the announcement store cannot replace them (insider/pledge filings left announcements after 2018) and BSE returned 403",
+ "question": "Does the A1 STACK without the INSIDER family rank stocks by their next-20-session return on genuinely fresh weekly origins?",
+ "candidate": {
+  "score": "STACK = 0.5 x (ALL_RIDGE + ALL_GBT) point predictions (pp), ALL = every A1 family EXCEPT INSIDER (in training and live)",
+  "features": "the A1 design (tools/personal/agg_all_signals_a1.py stage_features/design, unchanged code, output redirected) minus the 4 INSIDER columns",
+  "models": "as v1: A1 ridge (alpha by inner validation) and HistGradientBoosting(absolute_error, A1 GBT params) on matured grid rows (j + 22 <= live index), 1/99 clip",
+  "refit": "at the first v2 emit and then every 13 counted v2 origins; model bytes hashed into every record",
+  "roster": "as v1 (as-of liquid-250 with a finite exchange close at the origin)",
+  "identity": "frozen issuance mapped to current issuer ids by symbol tag + trading at the origin, fail closed; labels re-keyed through the map"
+ },
+ "origin_and_grade": "as v1 + amendment 1: ISO-week origin; PROSPECTIVE only if written before the next regular open; otherwise LATE; other sessions PILOT; an origin counts only with an ISSUE_COMPLETE record; interrupted issues are closed ISSUE_ABANDONED, never counted or scored",
+ "target": "as v1 (RANGE_IV_v1 scorer: next regular open -> 20th regular close, share multiplier)",
+ "evaluation": {
+  "when": "once, after 156 counted v2 origins have matured (not before 2029-11-30)",
+  "primary": "mean within-origin Spearman IC of v2 STACK vs the realised target over counted v2 origins; CLAIM if conservative stack p < 0.025 and mean > 0",
+  "secondary_descriptive": [
+   "paired IC v2 vs v1 on common origins and names",
+   "IC of v1 stratified by its recorded insider_feed date"
+  ],
+  "power_stated_in_advance": "as v1: ~0.61 at a true IC 0.05 and ~0.27 at 0.03 for 156 origins; the v2-vs-v1 comparison is not powered",
+  "no_interim_look": "status shows counts only"
+ },
+ "cohorts": "v1 and v2 are separate records and are never pooled",
+ "separation": "own journal (private-data/research/stack-fwd-v2/); DIST_RISK_v1, RANGE_IV_v1, STACK_FWD_v1, REV_FWD_v1, the refresh and the scheduler are not read or written",
+ "sha256": "2f26cada16079b29c3b8f4f4a7a326018b3575bf07b363c879c0bb55f57bbc7d"
+}

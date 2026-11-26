@@ -1,0 +1,64 @@
+{
+  "schema": "P20_CI_V1",
+  "hosted_ci": "NOT_RUN",
+  "results": [
+    {
+      "gate": "pip-check",
+      "command": [
+        "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/backend/.venv312/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.254,
+      "log": "pip-check.log",
+      "policy": null
+    },
+    {
+      "gate": "pip-audit",
+      "command": [
+        "/tmp/tr-p16-recovery/audit-env/bin/python",
+        "-m",
+        "pip_audit",
+        "--requirement",
+        "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/backend/requirements-ci.lock",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 19.803,
+      "log": "pip-audit.log",
+      "policy": null
+    },
+    {
+      "gate": "npm-production",
+      "command": [
+        "npm",
+        "audit",
+        "--omit=dev",
+        "--json"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.923,
+      "log": "npm-production.log",
+      "policy": null
+    },
+    {
+      "gate": "npm-full-diagnostic",
+      "command": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 1,
+      "passed": true,
+      "seconds": 4.236,
+      "log": "npm-full-diagnostic.log",
+      "policy": "reviewed-development-baseline"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "TR_LONG_PREREG_V15_EARNINGS_RESTORED",
+ "registered_utc": "2026-11-21T18:35:31+00:00",
+ "registered_before": "any earnings feature built from an integrated filing (March 2025 quarter onward) had entered any rank correlation, loss or return; only the collector, the adapter, the parser run on one real filing (RELIANCE) and the coverage tool's fixtures existed",
+ "candidate": "UNCHANGED: F38E = F30 + the eight as-filed earnings features, frozen learners and ensemble members of long-*/frozen-choices.json, parser e1-2026-11-20, matching rule (>= 40 matched eligible stocks per origin), comparator F30 and frozen v1. This registration evaluates the SAME candidate on data that did not exist in preregistration-long-v11-earnings.json (the filings from the March 2025 quarter); it is not a new candidate",
+ "question": "does restoring as-filed earnings coverage for 2025-26 change the registered v11 verdict (FUTILE), and what is the incremental value of the earnings features over F30 inside the restored window alone?",
+ "data": "private-data/research/earnings/records.json.gz rebuilt from nse-results-docs (older listing to the December 2024 quarter; integrated-filing lists from the March 2025 quarter, ids prefixed I); publication time = broadcast time of the exchange list (IST); coverage reported before the study by integrated_coverage.py",
+ "tests": {
+  "A_pooled": "the v11 decision rule applied mechanically to the full matched sample on the extended records (ALL and PIT250, primary variant); Holm family 411 + 2 = 413; the verdict and the paired estimate are reported beside the earlier v11 numbers",
+  "B_restored_window": "the paired per-origin IC difference ENSEMBLE(F38E) minus ENSEMBLE(F30) on matched observations of origins from 2025-04-01 to the last origin with a matured H20 label: mean, 95% block interval, conservative p, effective independent origins, the minimum detectable difference (80% power, one-sided 5%), matched share of eligible stocks by quarter of origin, and the executable top-20 net-return difference (25 lakh, 20 names, 10 bp per side)"
+ },
+ "decision": {
+  "A": "as preregistration-long-v11-earnings.json (margin +0.010 IC, stack p < 0.025 with the size gate, share positive > 0.55, calendar years positive >= 60%, futility on the upper bound)",
+  "B": "EVALUABLE only if the minimum detectable difference is at most the +0.010 margin; otherwise UNDERPOWERED (it says nothing either way). If evaluable: FUTILE when the one-sided 95% upper bound is below +0.010; SUPPORTED_IN_WINDOW_UNCONFIRMED (never a validated label) when the lower bound exceeds 0 and the mean reaches +0.010"
+ },
+ "coverage_precondition": "B and any statement about the restored window require the matched share of eligible stocks of the origins in the window to average at least 0.5; below that the window is reported as COVERAGE_INSUFFICIENT",
+ "grade": "EXPLORATORY_HISTORICAL: the 2025-26 prices were exposed in earlier studies; the earnings features of this window are new",
+ "not_run": "analyst-consensus surprise; filings of delisted securities; revision handling beyond the as-filed versions; balance sheet and cash-flow items of the integrated filing",
+ "output_gate": "independent of this study: current earnings output (candidate records) opens only when the coverage gate of integrated_coverage.py is open; a FUTILE or UNDERPOWERED verdict here does not by itself open or close it",
+ "sha256_of_body_without_hash": "705677904cb4dd8ec3849cee22d2d58d9bedae2004effab0b2ba37c0aa56bac8"
+}

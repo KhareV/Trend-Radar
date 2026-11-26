@@ -90,11 +90,12 @@ function TogglePill({
       type="button"
       onClick={onClick}
       className={clsx(
-        "flex h-9 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors",
+        "flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors",
         active
           ? "border-accent/50 bg-accent/10 text-accent"
           : "border-border bg-surface-2 text-text-dim hover:border-border-strong hover:text-text"
       )}
+      aria-pressed={active}
     >
       <span
         className={clsx(
@@ -122,7 +123,7 @@ function Chip({ onClear, children }: { onClear: () => void; children: React.Reac
         type="button"
         onClick={onClear}
         className="rounded-full p-0.5 transition-colors hover:bg-accent/20"
-        aria-label="Remove filter"
+        aria-label={`Remove ${typeof children === "string" ? children : "selected"} filter`}
       >
         <X className="h-3 w-3" />
       </button>
@@ -181,8 +182,9 @@ export default function FilterBar({
               key={p.key}
               type="button"
               onClick={() => onChange({ ...filters, ...p.apply })}
+              aria-pressed={isActive}
               className={clsx(
-                "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
+                "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
                 isActive
                   ? "border-accent/60 bg-accent/15 text-accent"
                   : "border-border bg-surface-2 text-text-dim hover:border-border-strong hover:text-text",
@@ -203,10 +205,11 @@ export default function FilterBar({
           <input
             ref={searchRef}
             type="text"
+            aria-label="Search ticker or company name"
             value={filters.query}
             onChange={e => set({ query: e.target.value })}
             placeholder="Search ticker or name"
-            className="h-9 w-full rounded-md border border-border bg-surface-2 pl-9 pr-9 text-sm text-text placeholder-muted transition-colors hover:border-border-strong focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30"
+            className="min-h-11 w-full rounded-md border border-border bg-surface-2 pl-9 pr-9 text-sm text-text placeholder-muted transition-colors hover:border-border-strong focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30"
           />
           {filters.query ? (
             <button

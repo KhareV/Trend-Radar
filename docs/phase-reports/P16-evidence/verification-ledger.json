@@ -1,0 +1,435 @@
+{
+  "schema": "P16_FINAL_LEDGER_V1",
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "entries": [
+    {
+      "gate": "full backend",
+      "command": "backend/.venv312/bin/python -m pytest backend/tests -q --disable-warnings",
+      "cwd": "repo",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 1587,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 13
+      },
+      "evidence": "backend-verification.log"
+    },
+    {
+      "gate": "P16 focused",
+      "command": "backend/.venv312/bin/python -m pytest backend/tests/test_lab_*_p16.py -q --disable-warnings",
+      "cwd": "repo",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 274,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 1
+      },
+      "evidence": "p16-focused-verified.log"
+    },
+    {
+      "gate": "P15 publication/archive/replay",
+      "command": "backend/.venv312/bin/python -m pytest backend/tests/test_archive_p15.py backend/tests/test_replay_p15.py backend/tests/test_replay_api_p15.py backend/tests/test_audit_regressions_p15.py backend/tests/test_publication_binding_p15.py -q --disable-warnings",
+      "cwd": "repo",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 153,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 1
+      },
+      "evidence": "p15-regressions-verified.log"
+    },
+    {
+      "gate": "unit",
+      "command": "npx playwright test -c playwright.v2-unit.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 142,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "unit-verified.log"
+    },
+    {
+      "gate": "lab",
+      "command": "npx playwright test -c playwright.v2-lab.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 54,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "lab-verified.log"
+    },
+    {
+      "gate": "lab-live",
+      "command": "npx playwright test -c playwright.v2-lab-live.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "lab-live-verified.log"
+    },
+    {
+      "gate": "playwright.config.ts",
+      "command": "npx playwright test -c playwright.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-browser.config.ts",
+      "command": "npx playwright test -c playwright.v2-browser.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 102,
+        "failed": 0,
+        "skipped": 2
+      },
+      "evidence": "playwright.v2-browser.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-replay.config.ts",
+      "command": "npx playwright test -c playwright.v2-replay.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-replay.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-replay-live.config.ts",
+      "command": "npx playwright test -c playwright.v2-replay-live.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-replay-live.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-knowledge.config.ts",
+      "command": "npx playwright test -c playwright.v2-knowledge.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-knowledge.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-research.config.ts",
+      "command": "npx playwright test -c playwright.v2-research.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-research.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-relationships.config.ts",
+      "command": "npx playwright test -c playwright.v2-relationships.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-relationships.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-live.config.ts",
+      "command": "npx playwright test -c playwright.v2-live.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-live.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-monitor.config.ts",
+      "command": "npx playwright test -c playwright.v2-monitor.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-monitor.config.ts.log"
+    },
+    {
+      "gate": "playwright.v2-monitor-live.config.ts",
+      "command": "npx playwright test -c playwright.v2-monitor-live.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.v2-monitor-live.config.ts.log"
+    },
+    {
+      "gate": "playwright.prod-flagoff.config.ts",
+      "command": "npx playwright test -c playwright.prod-flagoff.config.ts",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "playwright.prod-flagoff.config.ts.log"
+    },
+    {
+      "gate": "private snapshot",
+      "command": "TR_P05_BROWSER_SNAPSHOT_ROOT=/tmp/tr-p16-recovery/private-snapshot/snapshot npx playwright test -c playwright.v2-browser.config.ts --grep \"private snapshot\"",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "evidence": "private-snapshot-verified.log"
+    },
+    {
+      "gate": "lint",
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {},
+      "evidence": "lint-verified.log"
+    },
+    {
+      "gate": "type",
+      "command": "npm run typecheck",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {},
+      "evidence": "type-verified.log"
+    },
+    {
+      "gate": "default production build",
+      "command": "NEXT_TELEMETRY_DISABLED=1 npm run build",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {},
+      "evidence": "build-default.log"
+    },
+    {
+      "gate": "OpenAPI",
+      "command": "AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1 .venv312/bin/python (import app.main; app.openapi())",
+      "cwd": "backend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "openapi": "3.1.0",
+        "paths": 62,
+        "laboratory_paths": 11
+      },
+      "evidence": "openapi-runtime.json"
+    },
+    {
+      "gate": "pip check",
+      "command": "backend/.venv312/bin/python -m pip check",
+      "cwd": "repo",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {},
+      "evidence": "pip-check.log"
+    },
+    {
+      "gate": "Python vulnerability audit",
+      "command": "/tmp/tr-p16-recovery/audit-env/bin/python -m pip_audit --path backend/.venv312/lib/python3.12/site-packages --format json",
+      "cwd": "repo",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "audited_dependencies": 56,
+        "vulnerabilities": 0
+      },
+      "evidence": "pip-audit.json"
+    },
+    {
+      "gate": "npm production audit",
+      "command": "npm audit --omit=dev --json",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "vulnerabilities": 0
+      },
+      "evidence": "npm-production-audit.json"
+    },
+    {
+      "gate": "npm high severity gate",
+      "command": "npm audit --audit-level=high",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {
+        "high": 0,
+        "critical": 0,
+        "moderate_dev": 16
+      },
+      "evidence": "npm-high-gate.log"
+    },
+    {
+      "gate": "full npm advisory inventory",
+      "command": "npm audit --json",
+      "cwd": "frontend",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "FINDINGS_NONBLOCKING_DEV_ONLY",
+      "exit_code": 1,
+      "counts": {
+        "moderate_dev": 16,
+        "high": 0,
+        "critical": 0
+      },
+      "evidence": "npm-full-audit.json"
+    },
+    {
+      "gate": "real licensed/public/production/predictive validation",
+      "command": "not authorized",
+      "cwd": "none",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "BLOCKED",
+      "exit_code": null,
+      "counts": {},
+      "evidence": "../P16.md"
+    },
+    {
+      "gate": "human usability/screen reader study",
+      "command": "not performed",
+      "cwd": "none",
+      "environment": "synthetic/disposable; AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1",
+      "status": "NOT_RUN",
+      "exit_code": null,
+      "counts": {},
+      "evidence": "../P16.md"
+    },
+    {
+      "gate": "all flags production build",
+      "command": "NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_TR_V2_ENABLED=1 NEXT_PUBLIC_TR_V2_FIXTURE_MODE=1 NEXT_PUBLIC_TR_V2_EVIDENCE=1 NEXT_PUBLIC_TR_V2_CONTEXT=1 NEXT_PUBLIC_TR_V2_KNOWLEDGE=1 NEXT_PUBLIC_TR_V2_RESEARCH=1 NEXT_PUBLIC_TR_V2_RELATIONSHIPS=1 NEXT_PUBLIC_TR_V2_MONITOR=1 NEXT_PUBLIC_TR_V2_REPLAY=1 NEXT_PUBLIC_TR_V2_LAB=1 npm run build",
+      "cwd": "frontend",
+      "status": "PASS",
+      "exit_code": 0,
+      "counts": {},
+      "evidence": "build-all.log"
+    },
+    {
+      "gate": "git diff --check",
+      "command": "git diff --check",
+      "cwd": "repo",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": "git-diff-check.log"
+    }
+  ],
+  "owner_acceptance": {
+    "date": "2026-11-03",
+    "status": "OWNER_ACCEPTED",
+    "scope": "qualified technical/synthetic-fixture only",
+    "authorization": "owner verify then next phase conditional acceptance",
+    "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+    "source_hash": "66b48e06d717d294f650c6b69fd5cf0a37a3ff5561c788f58ec5891729e989ad",
+    "fresh": {
+      "backend": 1587,
+      "frontend_unit": 142,
+      "lab_chrome": 54,
+      "lab_live": 1,
+      "lint": "PASS",
+      "typescript": "PASS",
+      "independent_Sol_High": "PASS;16 recoverytests plus both calibration cells reproduced"
+    },
+    "prior_final_tree_evidence": "all42 checksums,35sourcehashes and runtime matched; other Chrome/build/dependency gates remain verified on unchanged source",
+    "restrictions": "real/public/production/empirical/human gates remain; Astra INCOMPLETE not PASS"
+  },
+  "post_P17_integration": {
+    "date_local": "2026-11-04",
+    "P16_status": "OWNER_ACCEPTED \u2014 qualified technical/synthetic scope unchanged",
+    "application_code_hash": "87ea55f372b2c1f89087be2e099206659da909029ab4e49e98b812187b1f5ffc",
+    "full_backend": 1700,
+    "P16_focused": 274,
+    "P15_publication_archive_replay": 153,
+    "independent_fallback": "Sol High PASS; P17 Astra INCOMPLETE",
+    "evidence": "../P17-evidence/verification-ledger.json",
+    "note": "Conditional mixed-adapter OOS and canonical spec-version guards; nine P16 numerical/contracts modules and legacy_v1 source/config unchanged. No owner acceptance of P17."
+  }
+}

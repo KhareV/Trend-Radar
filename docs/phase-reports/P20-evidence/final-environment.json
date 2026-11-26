@@ -1,0 +1,69 @@
+{
+  "recorded_at_utc": "2026-11-06T14:04:32.004738+00:00",
+  "conditions": {
+    "hardware": {
+      "command": [
+        "sysctl",
+        "-n",
+        "machdep.cpu.brand_string"
+      ],
+      "exit_code": 0,
+      "output": "Apple M5"
+    },
+    "memory_bytes": {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exit_code": 0,
+      "output": "17179869184"
+    },
+    "macos": {
+      "command": [
+        "sw_vers",
+        "-productVersion"
+      ],
+      "exit_code": 0,
+      "output": "27.0.1"
+    },
+    "chrome": {
+      "command": [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Google Chrome 156.0.8078.81"
+    },
+    "node": {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "v26.5.0"
+    },
+    "npm": {
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "11.17.0"
+    },
+    "python": {
+      "command": [
+        "backend/.venv312/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Python 3.12.14"
+    }
+  },
+  "runtime_scope": "LOCAL_SYNTHETIC_DISPOSABLE_ONLY",
+  "backend_network": "Python socket guard loopback-only",
+  "browser_network": "Synthetic fixtures/adapters closed; no macOS OS-level namespace",
+  "scheduler": "DISABLED",
+  "startup_scans": "DISABLED",
+  "host_sleep_diagnostic": "Prior r5 frontend interrupted by host sleep/ERR_NETWORK_IO_SUSPENDED; final r6 awake under task-local sleep hold"
+}

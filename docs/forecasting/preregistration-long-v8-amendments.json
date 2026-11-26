@@ -1,0 +1,21 @@
+{
+ "amendments": [
+  {
+   "id": "V8-A1",
+   "text": "A date-only time stamp (time exactly 00:00:00) is treated as after the close of that day, so the announcement belongs to the next session. Reason: legacy records carry placeholder times (15:30:00, 00:00:00) and `exchdisstime` is '-' for old records; the conservative reading can only delay, never advance, use of a headline."
+  },
+  {
+   "id": "V8-A2",
+   "text": "Event-study p-values are the MAXIMUM of the date-clustered p and the calendar-month-clustered p (two-sided), because 5- and 20-session windows of events on neighbouring dates overlap and share market/sector shocks. The NEG_LEXICON bootstrap resamples calendar months."
+  },
+  {
+   "id": "V8-A3",
+   "text": "The deduplication rule for events counts an event only if no earlier counted event of the same stock and group lies within the previous k sessions (k = the window)."
+  }
+ ],
+ "applies_to_sha256": "9b0a5df8df27549b645efab02563ba39c89aa02b58fb6c7fa1f249dafb792d74",
+ "registered_before": "any announcement feature, event return or model score was computed (only the feed download and the module/test code existed)",
+ "registered_utc": "2026-11-19T14:11:07+00:00",
+ "schema": "TR_LONG_PREREG_V8_AMENDMENTS",
+ "sha256_of_body_without_hash": "56e6e30ea4e815d2cf864cb85a429730cd693811718910922e62d1c5beb27b57"
+}

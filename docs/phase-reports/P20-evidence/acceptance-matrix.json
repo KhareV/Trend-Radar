@@ -1,0 +1,173 @@
+{
+  "schema": "P20_ACCEPTANCE_MATRIX_V1",
+  "status": "FINAL_EXECUTION_PENDING",
+  "recorded_at_utc": "2026-11-06T14:01:05.331437+00:00",
+  "independent_mapping_review": {
+    "model": "gpt-6-luna",
+    "role": "tr_explorer",
+    "verdict": "Relevant executable mappings found; no final-run PASS asserted"
+  },
+  "scenarios": [
+    {
+      "scenario": "Rate-limit bypass",
+      "evidence": "backend/tests/test_ops_boundary_p20.py::test_rate_limit_cannot_be_bypassed_by_forwarded_identity",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Unauthorized real scan trigger",
+      "evidence": "backend/tests/test_ops_boundary_p20.py::test_legacy_chart_is_cache_only_and_real_scan_never_activated",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "CSRF/cross-origin/forged capability/public peer",
+      "evidence": "backend/tests/test_ops_boundary_p20.py::test_actual_api_host_origin_csrf_and_forged_capability_denied;test_public_peer_cannot_use_local_fixture_capability",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "AST/SQL injection",
+      "evidence": "frontend/tests/v2/screen-ast.spec.ts; backend/tests/test_screening_p08.py; backend/tests/test_assistant_review_p19.py",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Malicious filing/XSS",
+      "evidence": "backend/tests/test_context_p10.py::test_html_is_reduced_to_text_and_active_content_is_flagged_never_executed; frontend/tests/v2-knowledge-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "SSRF/provider URLs",
+      "evidence": "backend/tests/test_context_p10.py::test_unsafe_urls_are_rejected_before_any_fetch_could_happen; backend-url-policy.json",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Secret logging/exception/URL disclosure",
+      "evidence": "backend/tests/test_ops_boundary_p20.py::test_errors_and_http_logs_never_echo_paths_secrets_or_private_query; backend/tests/test_ops_audit_repairs_p20.py::test_api_guard_logs_class_only_never_private_exception; proxy-secret-recheck.json; frontend/tests/v2-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Actual child crash/restart/fencing",
+      "evidence": "job-crash-drill.json; backend/tests/test_ops_jobs_p20.py::test_idempotency_survives_process_restart; backend/tests/test_ops_runtime_p20.py::test_worker_expiry_during_callback_never_reports_success",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "SQLite contention/concurrent online backup",
+      "evidence": "backend/tests/test_ops_jobs_p20.py::test_sqlite_busy_is_typed_and_does_not_accept_job; backend/tests/test_ops_recovery_p20.py::test_exclusive_sqlite_lock_has_total_backup_deadline;test_concurrent_sqlite_writer_never_torn_backup",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Concurrent publication/retrieval zero mixed generations",
+      "evidence": "backend/tests/test_ops_integration_p20.py::test_concurrent_publication_api_snapshot_reads_never_mix_generations; backend/tests/test_scan_generations.py; frontend/tests/v2-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Network disconnect/offline recovery",
+      "evidence": "frontend/tests/v2-ops-live/p20-performance.spec.ts; frontend/tests/v2-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Source rights/current revocation",
+      "evidence": "backend/tests/test_ops_integration_p20.py::test_current_source_rights_revocation_withholds_context_without_disabling_core; backend/tests/test_ops_providers_p20.py::test_actual_ingestion_rechecks_rights_before_retry_after_503",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Stale cache",
+      "evidence": "frontend/tests/v2-browser; frontend/tests/v2-ops-browser/p20-ops-states.spec.ts",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Malformed/corrupt snapshot/last good",
+      "evidence": "backend/tests/test_ops_integration_p20.py::test_outage_corrupt_snapshot_and_rights_withdrawal_are_explicit; backend/tests/test_serving_p05.py; frontend/tests/v2-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Broken optional/deployment configuration",
+      "evidence": "backend/tests/test_ops_boundary_p20.py::test_optional_research_ai_import_failures_and_broken_config_do_not_break_core;test_bad_optional_scheduler_settings_are_visible_not_core_crash",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Cold/warm measured frontend performance",
+      "evidence": "frontend/tests/v2-ops-live/p20-performance.spec.ts; tools/check_p20_performance.py",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Full API outage cache/snapshot fallback",
+      "evidence": "frontend/tests/v2-ops-live/p20-performance.spec.ts; frontend/tests/v2-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Verified backup/restore checksums",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_tampered_backup_rejected_without_epoch; measured-recovery-drill.json",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Optional AI disabled despite credentials/no network",
+      "evidence": "backend/tests/test_assistant_nov5_p19.py; backend/tests/test_assistant_acceptance_p19.py; frontend/tests/v2-ops-browser/p20-ops-states.spec.ts; frontend/tests/v2-assistant-flagoff",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Invalid production authentication mode",
+      "evidence": "backend/tests/test_ops_boundary_p20.py::test_no_fixture_flag_or_environment_token_is_production_auth",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Static/live generation mismatch",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_actual_p05_mixed_pin_rejected_then_newer_triple_preserved; frontend/tests/v2-browser",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "P16/P17 consumed test/locked exposure retained",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_native_consumed_test_window_survives_stale_backup_restore; backend/tests/test_lab_registry_recovery_p16.py; backend/tests/test_event_study_recovery_p17.py",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "P18 kill history/no score promotion",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_wholly_deleted_model_kill_cannot_be_reattested; backend/tests/test_candidates_contracts_p18.py; backend/tests/test_candidates_lifecycle_p18.py",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Monitoring consent withdrawals retained",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_post_backup_rights_consent_session_deletion_and_test_kill_preserved; backend/tests/test_monitoring_p14.py",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Revocation during restore/total serving loss",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_revocation_during_restore_aborts_before_epoch_publish;test_p03_rights_denial_is_retained_independently_after_entire_serving_group_loss",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Optional provider outage/core startup",
+      "evidence": "backend/tests/test_ops_runtime_p20.py::test_optional_invalid_store_does_not_block_core_but_is_unavailable_in_health; backend/tests/test_ops_providers_p20.py",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Bounded telemetry/private health",
+      "evidence": "backend/tests/test_ops_runtime_p20.py::test_bounded_metrics_have_no_arbitrary_labels_and_expire; backend/tests/test_ops_boundary_p20.py::test_health_view_does_not_expose_capability_filesystem_or_private_source",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Interruption/version compatibility/maintenance fence",
+      "evidence": "backend/tests/test_ops_recovery_p20.py::test_interrupted_restore_keeps_last_good_and_cleans_stage;test_interrupted_backup_keeps_previous_generation;test_restore_requires_quiescence_and_reconcile_interruption; backend/tests/test_ops_runtime_p20.py::test_maintenance_fences_actual_api_and_jobs",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Keyboard/axe/responsive four widths",
+      "evidence": "frontend/tests/v2-ops-browser/p20-ops-states.spec.ts; frontend/tests/v2-ops-live/p20-ops-live.spec.ts",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "CI fail genuine failures/no provider/deploy side effects",
+      "evidence": "backend/tests/test_ops_ci_p20.py; tools/validate_ci.py; .github/workflows/ci.yml",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    },
+    {
+      "scenario": "Frozen quantitative/accounting/generation/identity availability",
+      "evidence": "backend/tests/test_quant_golden_p04.py;test_signals.py;test_lab_accounting_p16.py;test_market_p02.py;test_identity_and_rights.py; canonical-chain.json",
+      "status": "PENDING_FINAL_SOURCE_RUN"
+    }
+  ],
+  "qualifications": [
+    "Some adversarial tests belong to accepted earlier-phase suites and are included in full regression, not duplicated P20 tests",
+    "All fixture/synthetic only; public identity, real-source licensing, production and human gates closed",
+    "Hosted CI NOT_RUN; local macOS browser run has no OS-level egress namespace",
+    "Measured active-serving recovery covers P03/P05 only; native governance preservation separately tested"
+  ]
+}

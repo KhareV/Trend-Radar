@@ -1,0 +1,62 @@
+{
+ "schema": "TR_LONG_PREREG_V23_PROMOTER_PURCHASES",
+ "registered_utc": "2026-11-22T08:56:22+00:00",
+ "registered_before": "any 20-session return of any promoter-purchase event stock had been related to any event feature. Known beforehand and used only as structure: the field layout of the disclosure list, counts of records (inventory), the replay's saved forecasts (which contain no event information), and a 12-security sample whose purchase COUNTS were read in the input screen (no returns)",
+ "grade": "EXPLORATORY_HISTORICAL; all 2019-2026 dates are exposed development data; a passing result would still need a registered prospective contract",
+ "primary_hypothesis": "After a publicly disclosed OPEN-MARKET PURCHASE by a promoter or promoter-group entity, the stock's next-20-session executable simple return is higher than the frozen price baseline forecasts, and the shortfall of the baseline is larger for larger purchases (measured in days of normal trading volume). The claim, if supported, is SPECIFIC to purchase-event stocks.",
+ "separate_future_hypotheses_not_tested_here": [
+  "promoter and insider open-market SALES",
+  "promoter pledge creation and revocation",
+  "purchases by directors, key managerial personnel and employees",
+  "holding-percentage change as the size measure"
+ ],
+ "data": {
+  "source": "the exchange's structured insider-trading disclosure list (corporates-pit), collected 22-23 Nov 2026 for the 499 securities of the research store, 2019-01-01 onward, one request per security (annual windows if a response looks capped), honest User-Agent, 3.2 s apart",
+  "terms_note": "the exchange's published terms restrict automated collection; the owner's recorded acceptance of that residual risk for NSE research collection (ADR-FC-01) applies; derived tables stay local",
+  "timestamps": "the exchange BROADCAST time to the minute (`date`, IST) is the only availability time used; transaction dates and intimation dates are earlier and are NOT used for availability"
+ },
+ "event_definitions": {
+  "qualifying_disclosure": "acqMode == 'Market Purchase' AND personCategory in {'Promoters','Promoter Group'} AND secType == 'Equity Shares' AND annexure 7(2) AND quantity > 0 AND value > 0 (value = the filed security value in rupees)",
+  "excluded_as_non_market_or_other": "ESOP, bonus, rights, off-market, inter-se transfer, pledge creation/revocation/invocation, derivative, gift/other modes; directors, key managerial personnel, employees, immediate relatives and 'Other' acquirers; annexure 7(3) (company-level) records; zero quantity or value; every exclusion is counted by reason",
+  "availability": "a broadcast stamp before 15:30 IST is available at that session's close; a stamp at or after 15:30, or date-only, at the NEXT session's close (the same rule as filings: announce.assign_session)",
+  "duplicates_and_amendments": "disclosures with the same (symbol, acquirer name, transaction from-date, transaction to-date, mode) are ONE group; ONLY the earliest-broadcast record of a group is used, for its time and its size; later records of the group are counted as duplicates (same quantity and value) or amendments (different) and are never used, because a later version was not knowable at the first broadcast",
+  "multiple_purchases_by_one_issuer": "the first qualifying group of an issuer starts an EPISODE; later groups of the same issuer whose availability session is less than 60 sessions after the episode's first availability session belong to that episode and are not events; a group 60 or more sessions later starts a new episode. One event per episode (60 sessions = three times the horizon, so same-issuer 20-session outcomes never overlap)",
+  "event_stock_date": "the first weekly forecast origin o at or after the availability session s (the replay's weekly origins from 2019-01-07 with a known exit); entry at the open of session o+1; the exit is the close of session o+20 (target Y_EXEC: simple return, exchange-adjusted, percentage points)",
+  "size_measure": "S = the filed purchase value / the trailing 63-session MEDIAN daily traded value (raw close x volume) as of the close of the session BEFORE s (sessions s-63 .. s-1: knowable at the broadcast, uninfluenced by the reaction), capped at 20 days of volume; x = ln(1 + S)"
+ },
+ "forecasts_on_identical_event_stock_dates": {
+  "B0 (the frozen baseline)": "the saved forecast of the model WITHOUT earnings of replay v18b for the stock at the origin: exp(predicted log return) - 1, in percentage points",
+  "A1 (knows a disclosure occurred, lacks its numeric content)": "B0 + a, where a = the median of (actual - B0) over PRIOR matured events (least absolute deviations intercept)",
+  "C1 (the candidate)": "B0 + a + b * (x - 0), from the least-absolute-deviations regression of (actual - B0) on (1, x) over PRIOR matured events; both are refit at every event origin",
+  "prior_matured_events": "events whose own origin j satisfies j + 20 + 2 <= the current origin (exit known one session before); no label of the evaluated period or later is used; the first 40 matured events only train (warm-up): events before the 40th matured prior event are not scored in the primary metric (reported as warm-up coverage)",
+  "estimator": "least absolute deviations by 30 iterations of iteratively reweighted least squares with weights 1/max(|residual|, 0.05); intercept and slope unpenalised; x as defined (no standardisation needed)"
+ },
+ "primary_metric": "the paired reduction in absolute return error on the scored EVENT stock-dates, in percentage points of the 20-session simple return: M_B0 = mean(|actual - B0| - |actual - C1|). The comparison that knows the disclosure occurred but not its size: M_A1 = mean(|actual - A1| - |actual - C1|) (does the numeric content add anything). Both on actual stock returns, before subtracting any market average; every event weighs the same",
+ "secondary": [
+  "signed bias and RMSE of B0, A1, C1 on event stocks",
+  "the same metric against ZERO and the past-only historical average",
+  "performance by size tercile and by year (descriptive)",
+  "ALL-STOCKS population the website forecasts: the date-weighted mean absolute error over every eligible stock-date with candidate = C1 at event stock-dates and = B0 elsewhere, versus B0 (diluted by construction; reported with coverage = share of stock-dates that are events)",
+  "coverage: events found, qualifying, in the evaluation window, with a baseline forecast, with a finite outcome, scored after warm-up"
+ ],
+ "inference": "moving-block bootstrap over event origins in calendar-week order (blocks of 4 weeks, 4,000 resamples), one-sided 95% bounds; events share market-wide shocks within a week and issuers repeat across years, so weeks are the dependence unit; the number of independent clusters (issuers and calendar weeks) is reported; the conservative p of app.forecast.inference is reported as well",
+ "minimum_worthwhile_improvement": {
+  "value_pp": 0.15,
+  "justification": "for a forecast error of standard deviation about 11 pp, moving the forecast by delta toward the true expected return lowers the mean absolute error by about delta^2 x f(0) = delta^2 / (11 x 2.507); 0.15 pp therefore corresponds to a true expected-return shift of about 2 pp over 20 sessions, the order of the effect reported for insider purchases and the smallest shift a user could act on; a smaller MAE gain would need a shift too small to matter",
+  "also": "a result is meaningful for the website only if the event-subset claim stays explicit: the gain on all forecast stocks is the event share times the subset gain"
+ },
+ "power_gate_before_any_fit": {
+  "method": "simulation on PLACEBO outcomes: for each real event (origin o), the 'actual' is the realised 20-session return of a randomly drawn NON-event stock of the same origin and the same traded-value decile (market-wide shocks of that date are preserved; no event outcome is ever read), plus a TRUE effect: S1 constant 2.0 pp; S2 size-dependent 2.0 + 2.0 x (x - mean x) / sd x pp (content matters); S3 zero (size of the test); 300 replications, the exact estimator and the exact decision rule including the block bootstrap",
+  "rule": "the study proceeds to the real event outcomes only if the simulated power of the registered decision rule is at least 70% under S1 for M_B0 and at least 50% under S2 for M_A1, and the false-positive rate under S3 is at most 10%; otherwise the result is UNDERPOWERED: report the minimum detectable effect (the constant shift with 80% simulated power) and the sampling error of M, and STOP before any model is fitted to real event outcomes"
+ },
+ "decision_rule": {
+  "SUPPORTED_FOR_EVENT_SUBSET (never a validated label)": "M_B0 >= 0.15 pp with one-sided lower 95% bound > 0; M_A1 > 0 with lower bound > 0; share of event weeks in which C1 beats B0 > 55%; M_B0 > 0 in both halves of the scored events in time order",
+  "FUTILE": "the one-sided upper 95% bound of M_B0 < 0.15 pp",
+  "INCONCLUSIVE": "otherwise",
+  "SCOPE": "if only the event subset benefits the claim is limited to promoter-purchase event stocks; the all-stocks error is reported, not claimed"
+ },
+ "multiplicity": "one primary hypothesis, two reported comparisons (M_B0 decides; M_A1 is a required condition); development ledger family 429 + 1 = 430",
+ "not_run": "sales, pledges, other acquirer categories, holding-percentage size, any daily-origin (non-weekly) variant, portfolio construction, any prospective journal entry",
+ "confirmation": "none: a passing result needs a registered prospective contract with sealed outcomes",
+ "sha256_of_body_without_hash": "df197fc791150e9f7b14ec3a12db8aa0b6063e207b8aa98bb783a95bebe5df3f"
+}

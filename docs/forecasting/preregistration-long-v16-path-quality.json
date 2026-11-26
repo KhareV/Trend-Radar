@@ -1,0 +1,54 @@
+{
+ "schema": "TR_LONG_PREREG_V16_PATH_QUALITY",
+ "registered_utc": "2026-11-21T22:53:53+00:00",
+ "registered_before": "any continuity measure, band score or return of this rule had been computed (only the decile and top-20 results of v12 for plain 12-minus-1 momentum, which motivate looking for a refinement of the momentum ranking, were known)",
+ "hypothesis": "among stocks with similar twelve-minus-one momentum, those whose formation-period return accumulated in many small steps (a continuous path) earn more over the next 20 sessions than those whose return came in a few large jumps (Da, Gurun and Warachka, Review of Financial Studies 2014, https://doi.org/10.1093/rfs/hhu003: 'frog in the pan': US stocks 1927-2007, monthly portfolios, reported results are before costs; transfer to Indian equities and to a 20-session executable top-20 is the hypothesis, not a result)",
+ "why_it_adds_information": "v12 showed plain momentum is a serious comparator and the learned ensemble loses its top-20; a deterministic, learner-free tie-break can only change which of the equally momentum-ranked stocks are bought, so any gain is attributable to path quality and not to a new model",
+ "target": "executable 20-session return open(t+1) -> close(t+20), exchange-adjusted (Y_EXEC_v1); metric M1 = mean over origins of the equal-weight gross return of the 20 selected stocks; the same picks, fills, costs and simulator for every method",
+ "data_and_universe": "private-data/research/pit/panel.npz (ended listings included; defects per PIT_PANEL_AUDIT.md) and panel_neutral.npz as sensitivity; universes ALL and PIT250 as-of; weekly origins from 2012-01 (773); eligibility as panelfeat.compute (all trailing windows)",
+ "formation_window": "daily returns r_j = C_j / C_{j-1} - 1 on exchange-adjusted closes for sessions j = t-251 ... t-21 (231 returns), the window of mom12_1 = C[t-21] / C[t-252] - 1",
+ "continuity_measure": {
+  "ID": "sign(PRET) * (share of negative-return days - share of positive-return days) over the window, PRET = mom12_1; both shares use the number of VALID returns in the window as denominator, so unchanged (zero-return) days count in the denominator and in neither numerator; lower ID = more continuous = better",
+  "orientation": "fixed by the cited theory before any result: lower ID is better; it is NOT searched",
+  "missing": "a stock needs at least 185 of the 231 returns valid (80%); a non-trading session is absent from the panel (it never enters); a day with no bar is a missing return; a window containing any |r| > 0.35 (suspected unadjusted corporate action) makes ID missing; a stock with missing ID cannot be selected by ANY method of this study (identical observations) and its share is reported as coverage"
+ },
+ "rule": "momentum bands: rank eligible stocks with finite ID by mom12_1 and cut the ranking into bands of width W percentile points (best band first); score = 10 * band_index_from_the_bottom - ID, so the ranking is by momentum band and, inside a band, by lower ID; the 20 highest scores are bought",
+ "selection_block": {
+  "origins": "2012-01 to 2018-12",
+  "choice": "the band width W among {5, 10, 20} with the largest mean M1 advantage over plain momentum in BOTH universes on average; if no width has a positive average advantage the rule is CLOSED and the evaluation block is not scored",
+  "exposure": "the whole 2012-2026 history is exposed development data; the split is chronological within it and gives development evidence only"
+ },
+ "evaluation_block": "origins 2019-01 to 2026-10 (labels matured to 2026-11-20), with the width frozen from the selection block; no other variant is scored on this block",
+ "comparators": {
+  "C0_momentum": "the 20 highest mom12_1 (among stocks with finite ID)",
+  "C1_vol_adjusted_momentum": "mom12_1 / standard deviation of the same 231 daily returns (the volatility-adjusted ranking idea of Nifty200 Momentum 30, https://www.niftyindices.com/indices/equity/strategy-indices/nifty200-momentum-30: an INDEX uses 6- and 12-month volatility-adjusted returns z-scored and averaged; this is a single-window local analogue, NOT the index)",
+  "C3_volatility_tie_break_control": "the same momentum bands, ordered inside a band by LOWER realised volatility of the window instead of ID: tests whether continuity adds anything beyond a plain volatility tie-break",
+  "random_within_band_control": "the same bands, ordered by a fixed pseudo-random number: the expected M1 of a band that is a good momentum filter but no path rule"
+ },
+ "metrics": {
+  "primary": "M1 paired by origin against C0 and C1 (and the controls)",
+  "secondary": [
+   "share of the 20 picks in the realised top decile (chance 10%) and above the median",
+   "mean absolute turnover of the 20 picks between consecutive weekly origins",
+   "executable net annualised return and paired daily difference (execsim, 25 lakh, 20 names, 10 bp per side, haircut 0; kept and neutralised panels) with a 63-day block interval",
+   "concentration: Herfindahl of the sector shares of the picks (the 499 securities with a sector; others 'Unknown')",
+   "breadth: distinct stocks bought over the block and mean share of the eligible universe with finite ID",
+   "artefact diagnostics: mean share of zero-return days in the formation window of the picks (stale prices), mean number of price-band-like days (|r| within 0.3 percentage points of 5, 10 or 20%) and the median trailing traded value relative to the universe's (illiquidity) of picks versus C0 picks"
+  ]
+ },
+ "margin": {
+  "practical_improvement": "+0.25 percentage points of M1 per 20-session holding period over C0 (about +3.2 points a year gross)",
+  "justification": "the same development-based margin as preregistration-long-v12-topselect.json: about the extra round-trip cost of replacing 60% of a 20-name book (0.40% at the sourced cost model plus 10 bp slippage a side); a tie-break that cannot beat it is not worth its added turnover"
+ },
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE (never a validated label)": "in BOTH universes on the evaluation block: (1) mean paired M1 difference against C0 AND against C1 >= +0.25 points; (2) conservative stack p < 0.0125 (Bonferroni over 2 universes x 2 comparators) with the size gate OK for each; (3) share of origins positive > 0.55 and calendar years positive >= 60% against C0; (4) the paired M1 difference against C3 (volatility tie-break) is not below 0 and against the random-within-band control is >= +0.25 points; (5) executable net return (kept panel) above both C0 and C1; (6) the artefact diagnostics do not show materially more stale-price or band-limited days among its picks than among C0 picks (share of zero-return days at most 1.25 times, band-like days at most 1.25 times). All six or not supportive",
+  "FUTILE": "against C0 in both universes the one-sided 95% upper bound of the paired M1 difference is below +0.25 points",
+  "CLOSED": "no width has a positive average advantage on the selection block (reported, evaluation block not scored)",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable effect"
+ },
+ "multiplicity": "four primary tests; Bonferroni 0.0125 inside this study; global development ledger family 413 + 4 = 417; the selection block is not a test",
+ "failure_condition": "the gain disappears after the executable entry rule, against C1 or C3, or is explained by stale prices, price bands or illiquidity: the specification is closed",
+ "not_run": "other orientations or measures of path quality, a 6-month formation window, sector-neutralisation, residual (factor-adjusted) momentum (queued separately), learned combinations with the ensemble",
+ "confirmation": "none: a passing rule would still need a registered prospective contract",
+ "sha256_of_body_without_hash": "9d0dacfbe7403434a67266880b389a59e56804388090b531ad09b1d403dc9d06"
+}

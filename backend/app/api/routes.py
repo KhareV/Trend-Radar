@@ -9,11 +9,14 @@ scan which may take several minutes.
 from __future__ import annotations
 
 import json
+import hmac
+import os
 import threading
+import time
 from datetime import date
 from typing import Annotated, Any
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Query
 from pydantic import BaseModel
 
 from app.database import (
@@ -171,8 +174,9 @@ def build_stock_payload(ticker: str, engine, scan_date: date | None = None) -> d
     # Entry signal
     row["entry_signal"] = _entry_signal(row)
 
-    # Trend template criteria (stored as JSON booleans from scanner)
-    row["trend_template_criteria"] = _get_tt_criteria(ticker, row)
+    # Trend template criteria: rebuilt from stored values; "200-day MA rising" is read back from the recorded score (app/serving/tt_criteria.py)
+    from app.serving.tt_criteria import complete as _complete_tt
+    row["trend_template_criteria"] = _complete_tt(_get_tt_criteria(ticker, row), row.get("trend_template_score"), row.get("trend_template_pass"))
 
     return row
 
@@ -183,10 +187,15 @@ def build_stock_payload(ticker: str, engine, scan_date: date | None = None) -> d
 
 _scan_lock = threading.Lock()
 _scan_running = False
+_scan_last_started = 0.0
+_scan_last_key: str | None = None
 
 
 @router.post("/scan", response_model=ScanResponse)
-def trigger_scan(background_tasks: BackgroundTasks, force_refresh: bool = False):
+def trigger_scan(background_tasks: BackgroundTasks, force_refresh: bool = False,
+                 operator_token: str | None = Header(None, alias="X-Scan-Operator-Token"),
+                 idempotency_key: str | None = Header(None, alias="Idempotency-Key"),
+                 origin: str | None = Header(None, alias="Origin")):
     """
     Kick off a scan in the background.
 
@@ -194,13 +203,23 @@ def trigger_scan(background_tasks: BackgroundTasks, force_refresh: bool = False)
     the background task, so two quick `POST /api/scan` calls can never both
     slip through.  It's cleared in `_run_scan_bg`'s `finally`.
     """
-    global _scan_running
-    with _scan_lock:
-        if _scan_running:
-            return ScanResponse(status="already_running", message="A scan is already in progress.")
-        _scan_running = True
-        background_tasks.add_task(_run_scan_bg, force_refresh)
-    return ScanResponse(status="started", message="Scan started in background. Check /api/scan/status.")
+    global _scan_running, _scan_last_started, _scan_last_key
+    # The legacy scanner still uses real providers and non-atomic v1 tables.
+    # It is disabled by default until an operator explicitly enables it.
+    expected = os.getenv("TR_LEGACY_SCAN_OPERATOR_TOKEN", "")
+    if os.getenv("TR_LEGACY_SCAN_ENABLED") != "1" or not expected:
+        raise HTTPException(503, detail={"code": "SCAN_DISABLED"})
+    if not operator_token or not hmac.compare_digest(operator_token, expected):
+        raise HTTPException(403, detail={"code": "OPERATOR_REQUIRED"})
+    if not idempotency_key or not 16 <= len(idempotency_key) <= 128:
+        raise HTTPException(400, detail={"code": "IDEMPOTENCY_KEY_REQUIRED"})
+    if origin:
+        from app.config import CORS_ORIGINS
+        if origin not in CORS_ORIGINS:
+            raise HTTPException(403, detail={"code": "ORIGIN_DENIED"})
+    # P20 does not implement a production principal/provider approval path.
+    # Even valid legacy environment tokens cannot activate real scanning.
+    raise HTTPException(503, detail={"code": "PRODUCTION_SCAN_BLOCKED"})
 
 
 @router.get("/scan/status")
@@ -342,14 +361,14 @@ def build_chart_payload(ticker: str, days: int = 365) -> dict[str, Any] | None:
     Assemble the OHLCV + MA/BB chart payload exactly as GET /stock/{t}/chart
     returns it.  Returns None when there is no price data.
 
-    Shared with the static exporter.  NOTE: the underlying get_price_df may
-    trigger a live yfinance download when the local cache is stale — during
-    export right after a scan the cache is fresh, so this stays fully offline.
+    Shared with the static exporter. Reads cached prices only; missing or stale
+    cache never authorizes a provider request.
     """
-    from app.data.fetcher import get_price_df
+    from app.database import load_prices
     import numpy as np
 
-    df = get_price_df(ticker)
+    # Cache-only: a GET must never trigger yfinance or another provider.
+    df = load_prices(ticker, get_engine(), days=max(days, 380))
     if df is None or df.empty:
         return None
 
@@ -496,18 +515,5 @@ def _pct_within(price, high, tolerance: float) -> bool | None:
 
 
 def _run_scan_bg(force_refresh: bool) -> None:
-    """
-    Wrap `run_full_scan` so an exception always:
-      1. marks scan_log as failed (see scanner.run_full_scan's own try/except), and
-      2. releases the in-process running flag so future scans can be triggered.
-    """
-    global _scan_running
-    try:
-        from app.scanner import run_full_scan
-        run_full_scan(force_refresh=force_refresh)
-    except Exception:
-        import logging
-        logging.getLogger(__name__).exception("Background scan crashed")
-    finally:
-        with _scan_lock:
-            _scan_running = False
+    """Compatibility entry point; real scanning requires future owner approval."""
+    raise RuntimeError("PRODUCTION_SCAN_BLOCKED")

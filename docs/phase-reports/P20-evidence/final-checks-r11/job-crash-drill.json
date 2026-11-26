@@ -1,0 +1,12 @@
+{
+  "schema": "P20_JOB_CRASH_DRILL_V1",
+  "scope": "DISPOSABLE_SYNTHETIC_ONLY",
+  "status": "PASS",
+  "child_crash_exit": 37,
+  "attempts": 2,
+  "fence": 2,
+  "settled_jobs": 1,
+  "generation_unchanged": true,
+  "real_scans": 0,
+  "elapsed_ms": 2179.146
+}

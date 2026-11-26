@@ -1,0 +1,33 @@
+{
+ "schema": "TR_LONG_V3_AMENDMENTS",
+ "amendments": [
+  {
+   "change": "Kronos context is the same 252 sessions as the other models (not 400), so every security in PIT250 can be scored with an identical window; sample_count 3, T 1.0, top_p 0.9, fixed seed",
+   "effect_on_outcomes": "none known",
+   "id": "V3-D1",
+   "made_before": "any foundation-model result existed",
+   "registered_utc": "2026-11-18T21:11:04+00:00"
+  },
+  {
+   "id": "V3-D2",
+   "registered_utc": "2026-11-18T21:52:08+00:00",
+   "made_before": "any Kronos full-run result existed (a 2-origin x 48-series smoke test had run, its outputs not examined)",
+   "change": "Kronos sample_count 1 instead of 3 (about 28 s per 48 series on this machine would need over four hours for the full grid); all other settings unchanged; a single sampled path is noisier than the mean of three",
+   "effect_on_outcomes": "none known; expect a noisier Kronos score"
+  },
+  {
+   "id": "V3-D3",
+   "registered_utc": "2026-11-18T23:31:16+00:00",
+   "made_before": "any further combination was computed",
+   "change": "the first combination run omitted TimesFM 2.5 because of a defect in the loader's model list (three names instead of four); the combination run was repeated once with all four pretrained models and otherwise identical code and weights-on-validation-only rule. The first run's output was seen before the repeat; its TimesFM-free numbers are retained in combo-results-first.json",
+   "effect_on_outcomes": "counts as two looks at the combination family (Holm family counts both)"
+  },
+  {
+   "id": "V3-D4",
+   "registered_utc": "2026-11-18T23:39:59+00:00",
+   "made_before": "n/a (post-review disclosure)",
+   "change": "independent review: (a) one validation origin (2022-12-05) used for the stack fit had its label end one session after the locked start; combo.py now excludes it (the reported combination run included it: negligible); (b) clause (iii) now excludes the 2019-22 selection window; (c) the Holm family counts both combination runs (282); (d) validation tables are labelled IN-SAMPLE; (e) Kronos reuses one seed per chunk across origins and uses a single draw, so its IC is relabelled 'indistinguishable from zero'",
+   "effect_on_outcomes": "none to any verdict"
+  }
+ ]
+}

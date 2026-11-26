@@ -1,0 +1,30 @@
+{
+  "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar",
+  "full_backend": "python3 tools/verify_backend_suite.py --output docs/phase-reports/P19-evidence/final-backend-r3 --workers 4",
+  "full_backend_exact_shards": "final-backend-r3/backend-execution-results.json",
+  "full_backend_inventory": "final-backend-r3/backend-execution-plan.json",
+  "full_frontend": "python3 tools/verify_frontend_gates.py --output docs/phase-reports/P19-evidence/final-frontend-r4 --stage all",
+  "full_frontend_exact_commands": "final-frontend-r4/frontend-all-ledger.json",
+  "corrected_live": "python3 tools/verify_frontend_gates.py --output docs/phase-reports/P19-evidence/final-frontend-live-recheck --stage browser --configs playwright.v2-assistant-live.config.ts",
+  "focused": "backend/.venv312/bin/python -m pytest backend/tests/test_assistant_acceptance_p19.py backend/tests/test_assistant_api_p19.py backend/tests/test_assistant_budget_p19.py backend/tests/test_assistant_evidence_p19.py backend/tests/test_assistant_nov5_p19.py backend/tests/test_assistant_repairs_p19.py backend/tests/test_assistant_review_p19.py backend/tests/test_assistant_tools_p19.py backend/tests/test_p19_boundary_integration.py -q --junitxml=docs/phase-reports/P19-evidence/final-p19-focused.xml",
+  "post_test_only_commands": [
+    {
+      "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+      "command": "npm run lint > ../docs/phase-reports/P19-evidence/final-test-only-lint.log 2>&1",
+      "exit_code": 0
+    },
+    {
+      "cwd": "/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/frontend",
+      "command": "npm run typecheck > ../docs/phase-reports/P19-evidence/final-test-only-typecheck.log 2>&1",
+      "exit_code": 0
+    }
+  ],
+  "dependency_exact_commands": "dependency-final-command-ledger.json",
+  "git_commands": [
+    "git rev-parse HEAD",
+    "git branch --show-current",
+    "git status --porcelain=v1 -uall",
+    "git diff --check"
+  ],
+  "openapi_exact_command": "AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1 backend/.venv312/bin/python - <<'PY' > docs/phase-reports/P19-evidence/openapi-confirmation-final.log\nimport os,sys,tempfile,json\nfrom pathlib import Path\nos.environ['SQLITE_DB_PATH']=str(Path(tempfile.mkdtemp(prefix='tr-p19-api-proof-'))/'legacy.sqlite')\nsys.path.insert(0,str(Path.cwd()/'backend'))\nfrom app.main import app\ns=app.openapi()\nassert s['openapi']=='3.1.0' and len(s['paths'])==90\nassert len([p for p in s['paths'] if p.startswith('/api/v2/assistant')])==6\nprint(json.dumps({'status':'PASS','openapi':s['openapi'],'paths':len(s['paths']),'assistant_paths':6}))\nPY"
+}

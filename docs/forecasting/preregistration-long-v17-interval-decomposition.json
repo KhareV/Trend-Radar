@@ -1,0 +1,40 @@
+{
+ "schema": "TR_LONG_PREREG_V17_INTERVAL_DECOMPOSITION",
+ "registered_utc": "2026-11-21T22:56:52+00:00",
+ "registered_before": "any weighted-interval-score component or cohort cut of the v13 models had been computed. v13 aggregates (pinball, pooled coverage, mean width, by-year 90% coverage) were known; per-observation quantiles were NOT saved, so the v13 models are RE-DERIVED by the identical code and settings (same panel, origins, refit every 63 sessions, matured rows only) and the re-derivation is checked against the v13 aggregates before anything else is read",
+ "question": "WHERE does the v13 DIST_RISK range gain over a stock's own history come from, and why was its 90% range 0.08% (ALL) / 1.2% (PIT250) wider than the history baseline's: is the width carried by particular volatility, liquidity, event-season or calendar cohorts, and is the miss penalty (not the width) what distinguishes the models?",
+ "scope": "DIAGNOSTIC decomposition of the existing v13 result. It tests no new hypothesis, cannot sign off DIST_RISK_v1 and changes no registered rule (v13's width rule and the prospective contract preregistration-confirm-dist-v1.json are untouched). Any new candidate suggested by it must be registered as a SEPARATE version for prospective records only.",
+ "models": [
+  "D_RISK",
+  "D_EWMA",
+  "B_POOL",
+  "B_HIST"
+ ],
+ "observations": "v13 'clean' variant (primary), universes ALL and PIT250, the same 715 weekly origins and the same common observations",
+ "score": {
+  "weighted_interval_score": "WIS_alpha = (u - l) + (2/alpha) * max(l - y, 0) + (2/alpha) * max(y - u, 0) for the central 90% (alpha 0.10; l = 5% quantile, u = 95% quantile) and central 50% (alpha 0.50; 25% and 75% quantiles) intervals, on the log-return target Y_EXEC_LOG_v1; components: width, lower-miss penalty, upper-miss penalty; plus the lower and upper MISS RATES (share of outcomes below l / above u)",
+  "pinball": "mean pinball loss at the five registered levels (as v13)"
+ },
+ "cohorts_frozen_here": {
+  "calendar_year": "year of the forecast date (origin)",
+  "trailing_volatility": "terciles WITHIN each origin of the EWMA risk scale of the observation (the D_EWMA scale sqrt(20*EWMA variance), known at the origin); T1 lowest ... T3 highest",
+  "liquidity": "terciles WITHIN each origin of log trailing traded value (panelfeat 'log_traded_value'); T1 least liquid ... T3 most liquid",
+  "pre_known_event_season": "the 20-session holding window [entry date, exit date] overlaps a results-reporting season fixed by the calendar BEFORE the data: 15 Jan-14 Feb, 15 Apr-14 May, 15 Jul-14 Aug, 15 Oct-14 Nov (the exchange's regulatory quarterly-results deadlines fall inside these windows); a per-company results date is NOT known at the origin in the stored data, so this is a calendar proxy, labelled so; cohorts 'in season' / 'out of season'",
+  "cohort_boundaries": "frozen by the definitions above; an origin-cohort cell with fewer than 15 observations is skipped; cohort means are means over origins of the per-origin cohort mean (every origin weighs the same)"
+ },
+ "analyses": [
+  "A1: for each model and cohort: mean WIS90 and its three components, miss rates, mean pinball, mean width",
+  "A2: D_RISK minus B_HIST, D_RISK minus D_EWMA, D_RISK minus B_POOL in mean pinball and WIS90 by cohort (paired by origin, block interval 26 origins)",
+  "A3: matched-coverage width: the width of B_HIST's central 90% interval after a single multiplicative inflation of its half-widths about its median that gives B_HIST the same POOLED 90% coverage as D_RISK, versus D_RISK's width (DESCRIPTIVE only: the factor is fitted on the evaluated data, so it cannot support a claim)",
+  "A4: coverage by cohort for D_RISK and B_HIST (nominal 90 and 50)",
+  "A5: the same decomposition for the cohort boundaries cut on the FIRST half of the origins versus the second half (stability)"
+ ],
+ "reading_rules": {
+  "descriptive": "no verdict label; a cohort difference is reported with its interval and called a candidate explanation only if its interval excludes zero AND the sign agrees in both universes AND it holds in both halves of the history",
+  "no_signoff": "nothing in this study upgrades DIST_RISK_v1; the weekly confirmation stream continues unchanged",
+  "multiplicity": "descriptive family; development ledger family 417 + 0 tests (no hypothesis test is registered); every p-value shown is labelled exploratory"
+ },
+ "possible_followup": "if the decomposition shows a systematic, cohort-stable width or tail-miss pattern, a SHRINKAGE or WIDTH-CALIBRATED candidate (DIST_RISK_v2) may be registered AFTER this study, as a separate candidate version with its own prospective contract and a matched-coverage width rule; it would NOT be scored on the v13 prices and v13's width rule would not be rewritten",
+ "check_against_v13": "the re-derived mean pinball, pooled 90% and 50% coverage and mean 90% width per model must equal the v13 saved values to within 1e-9 relative; otherwise the study stops and reports the discrepancy",
+ "sha256_of_body_without_hash": "11ff86ccfeb98830ec06b0505159f8cc72fcfd05a6a04a32d3d5f5f9f4446ba6"
+}

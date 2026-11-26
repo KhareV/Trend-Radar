@@ -1,0 +1,162 @@
+{
+ "schema": "P21_DRILLS_V2",
+ "scope": "DISPOSABLE_SYNTHETIC_ONLY",
+ "groups": [
+  {
+   "group": "staged_restore_to_inactive_epoch",
+   "files": [
+    "tests/test_ops_recovery_p20.py"
+   ],
+   "exit": 0,
+   "tests": 27,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 27,
+   "minimum_passed": 27,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "restore_attacks_corrupt_backup_swapped_stage_forged_receipt",
+   "files": [
+    "tests/test_ops_redteam_repairs_p20.py"
+   ],
+   "exit": 0,
+   "tests": 61,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 61,
+   "minimum_passed": 61,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "cross_system_journeys_corrupt_snapshot_outage_revocation",
+   "files": [
+    "tests/test_ops_integration_p20.py"
+   ],
+   "exit": 0,
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 5,
+   "minimum_passed": 5,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "provider_outage_and_degraded_service",
+   "files": [
+    "tests/test_ops_providers_p20.py",
+    "tests/test_ops_runtime_p20.py"
+   ],
+   "exit": 0,
+   "tests": 17,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 17,
+   "minimum_passed": 17,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "job_interruption_and_scheduler_recovery",
+   "files": [
+    "tests/test_ops_jobs_p20.py"
+   ],
+   "exit": 0,
+   "tests": 9,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 9,
+   "minimum_passed": 9,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "release_gates_and_candidate_identity",
+   "files": [
+    "tests/test_release_gates_p21.py",
+    "tests/test_release_candidate_p21.py"
+   ],
+   "exit": 0,
+   "tests": 340,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 340,
+   "minimum_passed": 340,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "release_cli_recorder_and_drills",
+   "files": [
+    "tests/test_release_cli_p21.py",
+    "tests/test_release_drills_p21.py"
+   ],
+   "exit": 0,
+   "tests": 35,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 35,
+   "minimum_passed": 35,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  },
+  {
+   "group": "release_drill_runner_itself",
+   "files": [
+    "tests/test_run_drills_p21.py"
+   ],
+   "exit": 0,
+   "tests": 15,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 15,
+   "minimum_passed": 15,
+   "max_skipped": 0,
+   "verdict": "PASS",
+   "reasons": []
+  }
+ ],
+ "p20_suite_hashes": {
+  "unchanged": 8,
+  "changed": {
+   "backend/tests/test_ops_boundary_p20.py": {
+    "recorded": "11d9eb001b0edfdcd3c70434933b519dd9cf5a0a8f9d2e01164e03b11a09389e",
+    "now": "12ccee79dce86e954a394530f149fc370d0f92296eb2e2b50fd25100b7a2cae6",
+    "explained_by": "R-P21-01: global in-flight cap 4 -> 16 (test generalised to the constant + behavioural burst regression)"
+   }
+  },
+  "unexplained": []
+ },
+ "recovery_rehearsal": {
+  "exit": 0,
+  "result_check": "no JSON result on the rehearsal's output",
+  "verdict": "FAIL"
+ },
+ "result": "FAIL",
+ "candidate_digest": "2625df773904d66911a492aaad3b563a24024dd6a010f4700b77bcc45c8cede2",
+ "candidate_digest_before_run": "2625df773904d66911a492aaad3b563a24024dd6a010f4700b77bcc45c8cede2",
+ "not_covered": [
+  "production RTO/RPO",
+  "real object storage",
+  "multi-process activation of every store",
+  "hosted infrastructure"
+ ]
+}

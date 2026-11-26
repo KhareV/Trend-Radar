@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
-  BarChart3, TrendingUp, Target, Search, Filter,
+  BarChart3, TrendingUp, Target, Filter,
   ArrowUpRight, CheckCircle2, AlertTriangle, BookOpen,
   ChevronRight, Activity, Layers, WifiOff,
 } from "lucide-react";
@@ -21,6 +22,7 @@ const NAV = [
   { id: "filters",     label: "Filters & Search" },
   { id: "watchlist",   label: "Watchlist" },
   { id: "compare",     label: "Compare" },
+  ...(process.env.NEXT_PUBLIC_TR_UNIFIED === "1" ? [{ id: "ai", label: "AI assistant" }] : []),
   { id: "offline",     label: "Offline mode" },
   { id: "selfhost",    label: "Self-hosting" },
   { id: "disclaimer",  label: "Disclaimer" },
@@ -85,6 +87,8 @@ function Pill({ color, children }: { color: string; children: React.ReactNode })
   );
 }
 
+const U = process.env.NEXT_PUBLIC_TR_UNIFIED === "1";
+
 export default function DocsPage() {
   return (
     <div className="mx-auto flex max-w-screen-xl gap-8 py-2">
@@ -115,7 +119,7 @@ export default function DocsPage() {
       </aside>
 
       {/* Content */}
-      <main className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1">
         {/* Page header */}
         <div className="mb-10">
           <div className="flex items-center gap-2 text-xs text-muted mb-3">
@@ -135,15 +139,13 @@ export default function DocsPage() {
           {/* ── OVERVIEW ───────────────────────────────────── */}
           <Section id="overview" title="Overview" icon={Layers}>
             <p>
-              TrendRadar is a free, rule-based momentum screener for{" "}
-              <strong className="text-text">Nifty 500</strong> stocks. Every day after the
-              market closes, it downloads price data for all 500 stocks, runs a set of
-              technical checks, and ranks them from strongest to weakest.
+              {U ? "TrendRadar is a rule-based momentum screener for NSE stocks, running on your own saved scan. The scan is a personal copy kept for private viewing: the data source's terms are undocumented, so it must not be shared or published. New data is fetched only when you run the refresh command yourself."
+                 : "TrendRadar is a rule-based momentum screener for a configured legacy universe. Current official membership, source rights and scan completeness have not been verified. New scans require operator authorization and an approved data source."}
             </p>
             <p>
-              It doesn&apos;t predict the future. It just surfaces stocks that are currently
-              behaving the way historically strong stocks have behaved — trending up, holding
-              above key moving averages, and consolidating quietly before potential moves.
+              It doesn&apos;t predict the future. {U ? "The score" : "The legacy method"} combines documented
+              momentum, trend and volume rules. A high score is a description of those
+              rules, not evidence of future returns.
             </p>
             <Card tint="border-warn/30">
               <div className="flex gap-2.5">
@@ -159,25 +161,25 @@ export default function DocsPage() {
           {/* ── LEADERBOARD ────────────────────────────────── */}
           <Section id="leaderboard" title="The Leaderboard" icon={BarChart3}>
             <p>
-              The main table ranks every Nifty 500 stock by its{" "}
+              The main table ranks {U ? "your saved stocks" : "returned legacy rows"} by their{" "}
               <strong className="text-text">Composite Score</strong> (highest = strongest
               momentum). Here&apos;s what each column means:
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Term name="# (Rank)">
-                The stock&apos;s position today. Rank 1 means the highest composite score in
-                the universe. The top 3 are highlighted in gold, silver, and bronze.
+                Position in the displayed rows. Rank 1 has the highest composite score in
+                that returned cohort; it does not prove rank across the full index.
               </Term>
               <Term name="Ticker / Name">
                 The NSE stock symbol (e.g. <span className="font-mono text-accent">RELIANCE.NS</span>)
-                and the company name. Click any row to open the full stock detail page.
+                and the company name. Open the ticker link to view stock detail.
               </Term>
               <Term name="Sector">
                 The industry the company belongs to. Click a sector chip to instantly filter
                 the table to that sector only.
               </Term>
               <Term name="Price">
-                The last traded price in Indian Rupees (₹), as of the most recent scan.
+                The last daily closing price in Indian Rupees (₹), as of the most recent scan. Prices are provider-adjusted (dividends and splits), so they can differ from the quoted exchange price; 52-week highs and lows use adjusted closes, not intraday extremes.
               </Term>
               <Term name="1D %">
                 How much the stock moved yesterday.{" "}
@@ -191,14 +193,14 @@ export default function DocsPage() {
               </Term>
               <Term name="RS">
                 Relative Strength rank (0–100). How the stock has performed compared to
-                all other Nifty 500 stocks over the past year. Higher is better.
+                other available stocks in the method&apos;s comparison cohort. Higher is better by this formula.
               </Term>
               <Term name="Trend">
                 A <CheckCircle2 className="inline h-3.5 w-3.5 text-bull" /> means the stock
                 passes the Minervini Trend Template — all 8 price/MA rules are satisfied.
               </Term>
               <Term name="VCP">
-                A <Pill color="bg-accent-2/10 text-accent-2">VCP</Pill> badge means a
+                A <Pill color="bg-accent-2/10 text-[#b3a9ff]">VCP</Pill> badge means a
                 Volatility Contraction Pattern was detected — the stock is forming a tight
                 base after a strong run.
               </Term>
@@ -217,7 +219,7 @@ export default function DocsPage() {
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Card><p className="font-medium text-text mb-1">RS Rank <span className="ml-1 text-[10px] font-normal text-muted">25%</span></p>
-                <p>IBD-style percentile vs the rest of the Nifty 500 trailing return.</p></Card>
+                <p>IBD-style percentile against the available comparison cohort.</p></Card>
               <Card><p className="font-medium text-text mb-1">12-1 Momentum <span className="ml-1 text-[10px] font-normal text-muted">15%</span></p>
                 <p>12-month return skipping the last month; ranked across the universe.</p></Card>
               <Card><p className="font-medium text-text mb-1">Trend Template <span className="ml-1 text-[10px] font-normal text-muted">20%</span></p>
@@ -409,9 +411,8 @@ export default function DocsPage() {
           {/* ── FILTERS ────────────────────────────────────── */}
           <Section id="filters" title="Filters &amp; Search" icon={Filter}>
             <p>
-              The filter bar above the leaderboard lets you narrow down the 500 stocks to
-              exactly what you&apos;re looking for. All filters work together — the stock count
-              on the right updates instantly.
+              {U ? "The filter bar narrows the list to the stocks that match. Filters and sorting apply to every saved stock, not only the ones loaded so far. The count updates as filters change."
+                 : "The filter bar narrows the rows returned by the legacy source. It does not recover listings absent from a limited response. The displayed count updates as filters change."}
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Term name="Search bar  [ / ]">
@@ -422,7 +423,7 @@ export default function DocsPage() {
               <Term name="⌘K  Command Palette">
                 Press <kbd className="rounded border border-border bg-bg px-1.5 py-px font-mono text-[10px]">⌘K</kbd> (or{" "}
                 <kbd className="rounded border border-border bg-bg px-1.5 py-px font-mono text-[10px]">Ctrl+K</kbd> on Windows)
-                anywhere on any page to open a fast search over all 500 stocks with price,
+                anywhere on any page to search {U ? "your saved stocks" : "the returned legacy rows"} with price,
                 RS rank, and 1D% shown inline.
               </Term>
               <Term name="Sector dropdown">
@@ -465,7 +466,7 @@ export default function DocsPage() {
           <Section id="watchlist" title="Watchlist" icon={Target}>
             <p>
               Star any stock on the leaderboard or a stock detail page and it lands on your{" "}
-              <a href="/watchlist" className="text-accent underline-offset-2 hover:underline">Watchlist</a>.
+              <a href="/watchlist" className="text-accent underline underline-offset-2">Watchlist</a>.
               The list lives in your browser&apos;s localStorage — no account, no sync, private to you.
               Click the star again (or clear the list) to remove an entry.
             </p>
@@ -474,7 +475,7 @@ export default function DocsPage() {
           {/* ── COMPARE ─────────────────────────────────────── */}
           <Section id="compare" title="Compare" icon={ArrowUpRight}>
             <p>
-              The <a href="/compare" className="text-accent underline-offset-2 hover:underline">Compare</a>{" "}
+              The <a href="/compare" className="text-accent underline underline-offset-2">Compare</a>{" "}
               page puts two stocks side-by-side: price action rebased to 100 so relative strength is
               obvious, plus winner-highlighted rows for composite, RS rank, trend template, ADX,
               valuation, and risk metrics.
@@ -482,34 +483,45 @@ export default function DocsPage() {
           </Section>
 
           {/* ── OFFLINE MODE ─────────────────────────────────── */}
+          {U && (
+            <Section id="ai" title="The AI assistant (Ask)" icon={BookOpen}>
+              <p>
+                Ask is optional and off until you set it up. It uses Groq (a third-party AI service). When you ask a question, TrendRadar sends Groq your question, the extra context you typed, and short
+                summaries from your saved scan that the question needs (for example a stock&apos;s scores, price and sector counts). It never sends your key, files or full price history, and
+                the key is stored only on this Mac.
+              </p>
+              <p>
+                The model can only use a small fixed set of read-only lookups over your scan. It cannot trade, change a score, open links or read other files. A finding is only a citation of a saved value:
+                TrendRadar itself writes the sentence from that value, so the AI cannot put words in a finding. The AI&apos;s own summary and reasoning are shown separately, marked unverified, with
+                links, advice-like wording and figures it cannot back removed on a best-effort basis. There is no news source connected yet, so it reports no news rather than inventing any. It does
+                not make forecasts: the technical score is a historical ranking.
+              </p>
+              <p>You decide whether anything is sent: remove the permission any time with <code>./trendradar ai revoke</code>. Groq&apos;s free plan has small limits, so heavy use shows &quot;quota used up for now&quot;.</p>
+            </Section>
+          )}
           <Section id="offline" title="Offline mode &amp; refresh" icon={WifiOff}>
             <p>
-              TrendRadar is designed around an intermittent backend: run it once (or let the
-              daily scheduler run) and the site keeps working after you shut it down.
+              {U ? "TrendRadar shows the scan you saved on this Mac; it does not fetch live prices. To update it, stop the app and run the refresh command from the terminal (see the personal use guide). The header always shows which trading day the data is from."
+                 : "TrendRadar can show previously saved data when the backend is offline. New scans and exports require operator authorization and data-use approval."}
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Term name="Three data tiers">
-                Every page first asks the live backend.  If it is unreachable the site
-                serves (1) the last successful responses cached in your browser, or
-                (2) a static snapshot of the last completed scan shipped with the site
-                itself.  You always see <em>data</em>, just possibly older data.
+                {U ? "Pages read only a complete, checksum-verified saved scan. If it cannot be verified (for example, a file was changed or removed), the page shows an error instead of guessing; nothing falls back to older or partial data."
+                   : "Legacy routes can fall back to browser data or an older static snapshot when a live request fails. Those sources may be incomplete or lack verified redistribution rights; if no usable source exists, the page shows an error. The synthetic v2 preview accepts only a complete, checksum-verified generation."}
               </Term>
               <Term name="Nav-bar status pill">
-                The refresh button in the top bar doubles as a status light:
-                green = live and fresh, amber = data is stale or you are
-                reading cached/snapshot data (label shows the age), red = backend
-                unreachable and nothing cached yet.  Scanning requires the backend.
+                The read-only status pill in the top bar shows data state:
+                {U ? "the trading day of the data and, when the scan is old, its age." : "the text identifies a legacy scan, stale or offline fallback, missing data, or an unreachable backend."} The provenance ribbon marks unknown session,
+                generation and coverage explicitly. Color is only a secondary cue.
+                The status pill does not trigger scans.
               </Term>
             </div>
             <Card>
               <p>
-                <strong className="text-text">How the snapshot is made:</strong> after every
-                completed scan the backend exports the full dataset (leaderboard, all 500
-                stock details, and price charts) as JSON into{" "}
-                <code className="font-mono text-accent">frontend/public/data/</code>.  Commit
-                those files and your deployed frontend survives any backend downtime —
-                no database, no API, fully static.  Disable the export with{" "}
-                <code className="font-mono">STATIC_EXPORT_DIR=</code> (empty value).
+                <strong className="text-text">Existing snapshots:</strong> older static files
+                may be present in <code className="font-mono text-accent">frontend/public/data/</code>.
+                Their source rights have not been verified. Do not create or publish new
+                snapshots without an approved data source and publication rights.
               </p>
             </Card>
           </Section>
@@ -517,32 +529,21 @@ export default function DocsPage() {
           {/* ── SELF-HOSTING ─────────────────────────────────── */}
           <Section id="selfhost" title="Self-hosting the backend" icon={BookOpen}>
             <p>
-              The frontend on Vercel reads from a FastAPI backend you run yourself — most people
-              just run it on a laptop for a few minutes whenever they want fresh data.
+              A local FastAPI backend can serve previously stored results. Starting it
+              does not start a scan; deployment and external access require separate approval.
             </p>
             <Card>
-              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-text-dim">
-{`# 1. Start the backend (auto-scans if data is missing or stale)
+              <pre tabIndex={0} aria-label="Formula, scroll for more" className="overflow-x-auto font-mono text-xs leading-relaxed text-text-dim">
+{`# Start the backend in read-only mode
 cd backend
-source .venv/bin/activate        # or: python -m venv .venv && pip install -r requirements.txt
-uvicorn app.main:app --port 8000
+AUTO_SCAN_ON_STARTUP=false DISABLE_SCHEDULER=1 uvicorn app.main:app --port 8000
 
-# 2. (optional) Expose it so the Vercel frontend can reach it
-cloudflared tunnel --url http://localhost:8000
-#    or: ngrok http 8000
-
-# 3. Paste the tunnel URL into Vercel → your app’s Settings → Env Vars:
-#    NEXT_PUBLIC_BACKEND_URL=https://<your-tunnel>.trycloudflare.com
-#    then trigger a redeploy of the frontend.
-
-# Ctrl+C to stop. Scan results persist in SQLite — nothing is lost.`}
+# GET /api/scan/status reports existing scan state.
+# New scans and public exports require operator and data-rights approval.`}
               </pre>
             </Card>
             <p className="text-xs text-muted">
-              Behaviour knobs live in <code className="font-mono text-accent">backend/.env.example</code>:
-              {" "}<code className="font-mono">AUTO_SCAN_ON_STARTUP</code>,{" "}
-              <code className="font-mono">STALE_SCAN_MAX_AGE_HOURS</code>,{" "}
-              <code className="font-mono">DISABLE_SCHEDULER</code>.
+              Startup scans and the scheduler are disabled by default. {U ? "Nothing in the app can start a scan; only the refresh command you run yourself can." : "The legacy scan trigger also requires operator authorization and remains unsuitable for public use."}
             </p>
           </Section>
 
@@ -582,17 +583,17 @@ cloudflared tunnel --url http://localhost:8000
               <p className="font-semibold text-text">Ready to explore?</p>
               <p className="text-sm text-muted mt-0.5">Head back to the leaderboard and try the filters.</p>
             </div>
-            <a
+            <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/80 flex-shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent/80 flex-shrink-0"
             >
               Open Leaderboard
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            </Link>
           </div>
 
         </div>
-      </main>
+      </div>
     </div>
   );
 }

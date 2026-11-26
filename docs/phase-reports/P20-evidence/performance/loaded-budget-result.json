@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "PROVISIONAL_LOCAL_SYNTHETIC_LAB_ONLY",
+  "failures": [],
+  "unavailable": [
+    {
+      "sample": 6,
+      "field": "response_bytes"
+    },
+    {
+      "sample": 7,
+      "field": "response_bytes"
+    },
+    {
+      "sample": 8,
+      "field": "response_bytes"
+    },
+    {
+      "sample": 9,
+      "field": "response_bytes"
+    },
+    {
+      "sample": 10,
+      "field": "response_bytes"
+    },
+    {
+      "sample": 11,
+      "field": "response_bytes"
+    }
+  ],
+  "samples": 12,
+  "field_inp": "NOT_MEASURED",
+  "production_sla": "NOT_ESTABLISHED"
+}

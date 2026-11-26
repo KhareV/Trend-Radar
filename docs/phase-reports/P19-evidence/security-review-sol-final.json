@@ -1,0 +1,59 @@
+{
+  "reviewer": "/root/p19_security_review",
+  "routing": "tr_security_reviewer / gpt-6.1-sol high",
+  "status": "COMPLETED_SCOPED_STATIC_PASS",
+  "timestamp_utc": "2026-11-05T09:29:47.244960+00:00",
+  "tests_executed_by_reviewer": false,
+  "logs_read": {
+    "security-low-repairs.log": "34PASS",
+    "security-depth-repairs.log": "37PASS"
+  },
+  "findings": {
+    "Opus_F1_to_F10": "rechecked repaired",
+    "Sonnet_R1_R2_R3": "rechecked repaired",
+    "fallback_depth_budget_edge": "found by this reviewer; repaired and rechecked depth5/6/12"
+  },
+  "verdict": "No mandatory security defect remains in reviewed synthetic/mock scope. Workspace binding, final prepared-byte authorization, retention/session/citation checks, bounded workers/atomic budgets/read-only tools/provider-off/proxy/telemetry protections intact. No overall phase acceptance. Claude usage-limited final rechecks are not PASS. Public authentication/external processing/production gates closed.",
+  "source_hashes": {
+    "backend/app/ai/__init__.py": "e0cae364946e48e057550e425dfa8e93d61e3bfb71d20effeec74c0a4ff62bf0",
+    "backend/app/ai/authorization.py": "8967f5d094303f30b55a8c23932d1bde4e37022a2c14e1e1a6cfed2a8887aa50",
+    "backend/app/ai/budget.py": "7ca2699c91497e2d3028e1cab9098025e5cc6f329855a1911e60ae3077113fd7",
+    "backend/app/ai/contracts.py": "7c4a8cb4cc0ee37eb6cff3fbdcec3c04e09c429af4416a1d04e0d48fc7cbc155",
+    "backend/app/ai/evidence.py": "b27ea877540fe4ce8ec8c4bf38ec331cdc52dff4090dc8f2be2ac6f9add1004a",
+    "backend/app/ai/logging.py": "99e7c0bfee112e1b7ca7eae1643b53e0422f0a32672a947ef7a53acb6531237a",
+    "backend/app/ai/planner.py": "da53ea84fa8a837b737d26b83f50d7d60d6d088e5d494daafab78302c53f9755",
+    "backend/app/ai/policy.py": "d3f1b3769a022705c6b897fd8379a22b3778dd6e01f73157ea360d5cb3de35a3",
+    "backend/app/ai/providers.py": "6ebd8950bfc90c4e94588d42003f673874c54726d1281faf5c53ccdefaeec042",
+    "backend/app/ai/safety.py": "7973f43124f1071bfa124d870e0d3ecde47fea9cecb87700f733e403aaa0c4e8",
+    "backend/app/ai/service.py": "fc62c17370ede0c6dfddfc653554c90b451774f84d4c1fd10802bac98188b24e",
+    "backend/app/ai/sessions.py": "f264602d629d548f627f7b6fd20938623cf9d86552b19c77fb4e7799d148109c",
+    "backend/app/ai/store.py": "949b8c7bc6d0f02b57bf09c7bdbd13fa13a6ca5f724efd791181e7da974fa1ed",
+    "backend/app/ai/tools.py": "75c132ebb78c78733229384cfa663f7910a599182fa28f0972b450f616b5f2da",
+    "backend/app/ai/workers.py": "38d3cb3cd6fcd716782a1f0449972c23a21e76a35f435a9776be74409ab47d8d",
+    "backend/app/api/assistant_routes.py": "640e72ee5567b6fee521bbb1b5c2c4dc18996a17c013abb241d572c88bedb475",
+    "backend/app/main.py": "91c59e7555ceb46eaa38da0de2c382a834be61c8c200710ceca7dd09794145e1",
+    "frontend/app/layout.tsx": "365472bd1871a098f9ce1253e23ef914cea4300700e33a821e487f8f644ce263",
+    "frontend/components/assistant/AnswerView.tsx": "c12a1b6937553f27caea1d4806c2c542b697de4c4ea9ae09d5c935f3ff8cd9c7",
+    "frontend/components/assistant/AskForm.tsx": "baf76d0a4c1074b334acdb20b018a9daf5ce5e5ad4728fc0f03ebfdc07ea2a90",
+    "frontend/components/assistant/AssistantClient.tsx": "6141ac270a0fe3e9fd2e1e5f8111c28709cadd1c3138c7fbcca5f7e0c2c5bd34",
+    "frontend/components/assistant/PlanView.tsx": "1c5bee322140dc6f45a7e6e0887d3e8ae367392f2837a0988573749512ecd1e8",
+    "frontend/components/assistant/StatusPanels.tsx": "07ece904ddec9c5f1ff5b8accb7346736e1f57982957cba393297ce89e86cb02",
+    "frontend/components/assistant/ui.tsx": "c797ef167b272ff2f0d4323b6895ff954046c62bcc5320244f175f4404630184",
+    "frontend/components/assistant/useAssistant.ts": "2fbf35dc39f2e2cf641fe27ff80d6d5a9f7a4703868005e8193f3028e8244465",
+    "frontend/lib/assistant/api.ts": "646d32f79421b2a714cf1c48b446b5b330e4c37cbf8243efc9d34281b5c5a35e",
+    "frontend/lib/assistant/checks.ts": "e49d7a954d174c451748e73d68246737720df900da514519874d6b67d713f382",
+    "frontend/lib/assistant/contract.ts": "67c36741d0712a322a86417e3aaab2ec5189dd07defb26467bc23d75b9984edf",
+    "frontend/lib/assistant/featureGate.ts": "23cef308ef5a9534d8e52646d91dae4c3acf5ba504a7f7a67d5876b8222819aa",
+    "frontend/lib/assistant/form.ts": "f0cb9159e28aed9922532d2aa2770887e014bd6ce660f3898089b9e080bf6139",
+    "frontend/lib/assistant/guard.ts": "0d35c2f14ee3e1b8b8642ef58c6403f69ee426746c5af60a8d10cad401521eb5",
+    "frontend/lib/assistant/text.ts": "f6373ba6ee74d134f23f82d3d161ca32659208c1e1d61ffe2f479546409cd24f",
+    "frontend/proxy.ts": "e735e9c4ba7ce5d20a89c0d2df733b183d484ec981fd8e671afce50d2fad9d45"
+  },
+  "token_usage": "Not exposed by collaboration tool; not invented.",
+  "frontend_extension": {
+    "status": "COMPLETED_SCOPED_STATIC_PASS",
+    "reviewer": "/root/p19_security_review",
+    "finding": "STORE_TAMPERED terminaltrustwithdrawal+privatecontextreset and planstagevisibleheadingfocus rechecked;5newbrowsercasesread, notexecuted; noadditionaldefect",
+    "timestamp_utc": "2026-11-05T09:33:40.587445+00:00"
+  }
+}

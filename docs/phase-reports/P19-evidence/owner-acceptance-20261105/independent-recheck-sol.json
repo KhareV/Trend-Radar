@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETED_SCOPED_STATIC_PASS",
+  "reviewer": "/root/p19_repair_fallback_review",
+  "actual_model": "gpt-6-sol",
+  "effort": "high",
+  "routing_basis": ".codex/model-routing.json primary/security Sol fallback; gpt-6.1-sol quota unavailable",
+  "tests_executed_by_reviewer": false,
+  "findings": [
+    "Original failedcitation503/store/500/malformed/429leftPASS: repaired, allcurrentfailedcheckswithdrawanswer/passages/checks andstaleplan",
+    "Fresh quote_flags notcompared: repaired exactmetadata comparison; newwarningmutationwithdrawsanswer",
+    "Backend finalserializedcitationrevocationregression accuratelytargets releaseguard, no passage/no falseCOMPLETED audit"
+  ],
+  "limits": "Static source/log review only; primaryexecutedactualtests. Productionauth/sourceexternalrights/provideractivationremainclosed. InterruptedhelpersnotPASS."
+}

@@ -1,0 +1,106 @@
+{
+ "calibration_track_b": "a probability is shown only if locked-test Brier skill vs the training base rate is positive with conservative p<0.05 AND calibration slope within [0.8,1.2] in both locked halves; otherwise NO_VALID_FORECAST for Track B",
+ "context_features_track_b_only": [
+  "bench_mom63",
+  "bench_vol21",
+  "breadth_mom63"
+ ],
+ "data": {
+  "benchmark": "^NSEI and ^CRSLDX are PRICE indices (no dividends): never used as a total-return benchmark; the primary benchmark is the equal-weight eligible universe on the same adjusted (dividend-inclusive) basis",
+  "calendar": "^NSEI sessions",
+  "returns": "adjusted (factor Adj Close / Close applied to raw OHLC)",
+  "store": "private-data/research/history-max (RAW OHLC + Adj Close + actions, yfinance Ticker.history(period='max', auto_adjust=False, actions=True))",
+  "universe": "today's scored survivors (CURRENT_SURVIVOR_CONDITIONED): delisted names absent; results can be biased upward, especially for momentum"
+ },
+ "economics": {
+  "benchmarks": "equal-weight eligible universe rebalanced on the same schedule with the same cost model (primary) and gross; ^NSEI price index shown as reference only",
+  "strategy": "long-only top-K=20 equal weight among eligible names, rebalance every 20 sessions, trade at open(t+1), period open->open, costs.py BASE scenario on executed deltas (OPTIMISTIC/CONSERVATIVE sensitivity), K=10/30 sensitivity, buys paid from cash, exit costs charged"
+ },
+ "eligibility_at_origin": "valid close at the origin, 253+ valid bars, median 63-session traded value (raw close x volume) >= Rs1 crore, no |daily move| > 35% inside the 253-bar feature window",
+ "evidence_grade": "RECONSTRUCTED_PRICE_HINDCAST",
+ "falsification": [
+  "no paired RankIC uplift over v1 in locked test",
+  "negative-control or random models show 'skill'",
+  "sign flips between locked halves",
+  "no positive net excess after costs",
+  "result changes sign between validation and locked"
+ ],
+ "features": [
+  "mom21",
+  "mom63",
+  "mom126",
+  "mom12_1",
+  "rev5",
+  "vol21",
+  "vol63",
+  "vol252",
+  "prox252",
+  "dist_low252",
+  "ma50_gap",
+  "ma50_200_gap",
+  "range21",
+  "volume_trend",
+  "log_traded_value",
+  "beta63",
+  "idio_vol63",
+  "max_ret21"
+ ],
+ "features_excluded": [
+  "current sector tags",
+  "current Yahoo ratios",
+  "news/events",
+  "anything dated after the origin"
+ ],
+ "horizons": {
+  "primary": 20,
+  "secondary": [
+   5,
+   60
+  ]
+ },
+ "labels": {
+  "cc": "close(t+1)->close(t+1+H) adjusted",
+  "note": "no label-side exclusion (excluding windows after the fact would be forward-conditioned); count of >35% label steps is reported",
+  "track_a_target": "cross-sectional rank of cc minus nothing (ranks are benchmark-invariant)",
+  "track_b_target": "own cc return > 0, and own cc return (regression head)"
+ },
+ "models": {
+  "baselines": [
+   "MOM63",
+   "MOM12_1",
+   "REV5",
+   "LOWVOL63",
+   "PROX252",
+   "RANDOM_CONTROL"
+  ],
+  "ensemble": "equal-weight rank average of models chosen on VALIDATION only; at most one ensemble",
+  "estimated": [
+   "RIDGE_RANK",
+   "ELASTICNET_RANK",
+   "GBT_RANK (small boosted trees, numpy or lightgbm if installable)",
+   "NN3_RANK (3-layer MLP, numpy)"
+  ],
+  "grids": "each model gets at most 6 hyper-parameter settings, chosen on validation IC; the grid and the count are fixed here",
+  "incumbent": "frozen legacy_v1 composite recomputed as-of with the unchanged signal functions (parity-checked against the saved real scan)",
+  "negative_control": "label-shuffled ELASTICNET (global shuffle of pooled training labels)",
+  "pretrained_foundation_models": "NOT run (see model-registry.json): not downloaded or executed; they would be added only with their own pre-registration and counted in the family"
+ },
+ "origins": "first session of each ISO week; an origin needs 253 prior valid bars per stock; an origin enters only if at least 100 eligible stocks exist",
+ "owner_direction": "19 Nov 2026: owner directed a larger/older history download for this personal local project (Yahoo terms still restrict automated collection; owner's decision and risk recorded)",
+ "registered_before": "any model, feature or label statistic was computed on the long history (only the download manifest, row counts and date ranges had been read); the 2025-10-16..2026-11-09 year remains DEVELOPMENT_EXPOSED from the earlier run",
+ "registered_utc": "2026-11-18T19:16:53+00:00",
+ "schema": "TR_LONG_PREREG_V1",
+ "sha256_of_body_without_hash": "a2cbeea64b09d4b2c22771f819700d165c119380b27ebef78d1e3b2d496335bf",
+ "splits": {
+  "development_train": "origins 2003-01-01 .. 2018-12-31 (expanding walk-forward, refit every 63 sessions on matured labels, purge + embargo 1)",
+  "exposed_recent": "origins from 2025-10-16 on: DEVELOPMENT_EXPOSED, reported separately and never counted as confirmation",
+  "locked_test": "origins 2023-01-02 .. 2025-09-12 for H20 (H5: .. 2025-10-03; H60: .. 2025-07-18): labels end before 2025-10-16. Never inspected before the freeze; evaluated ONCE with frozen choices; outcomes are not fed back",
+  "validation": "origins 2019-01-01 .. 2022-12-31 (the ONLY period used to choose among models, hyper-parameters and ensemble weights)"
+ },
+ "statistics": {
+  "inference": "p = max(Newey-West HAC p, worst thinned non-overlapping-origin p); effective blocks = span/H; Holm over every model x horizon x period test run in this study plus the 18+18 earlier looks (counted as p=1)",
+  "locked_decision_rule": "a model is PROMISING on the locked test only if (i) its paired RankIC uplift over v1 is positive with conservative Holm p < 0.05, (ii) it beats MOM63 and both negative controls, (iii) uplift keeps its sign in both halves of the locked period, (iv) it has a positive net long-only excess over the equal-weight universe after costs with a positive sign in both halves; otherwise NOT_SUPPORTED. v1 stays the default unless a model passes all four AND prospective shadow results agree",
+  "primary": "date-wise Spearman RankIC of each model vs cc; paired date-level difference vs frozen v1"
+ },
+ "survivorship": "results are conditional on today's survivors; a result that depends on early-period small caps is flagged"
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "TR_PREREGISTRATION",
+ "candidate_version": "STACK_FWD_v1",
+ "registered_utc": "2026-11-25T12:36:53+00:00",
+ "status": "PROSPECTIVE_RECORD (no forward record exists at registration)",
+ "question": "Does the A1 STACK rank stocks by their next-20-session return on genuinely fresh weekly origins?",
+ "candidate": {
+  "score": "STACK = 0.5 x (ALL_RIDGE + ALL_GBT) point predictions (pp)",
+  "features": "the A1 53-feature design (tools/personal/agg_all_signals_a1.py stage_features/design, unchanged code, output redirected)",
+  "models": "A1 ridge (alpha by A1 inner validation on ALPHAS) and HistGradientBoosting(absolute_error, A1 GBT params), trained on all matured grid rows (origin j with j + 22 <= the live panel index) with A1's 1/99 percentile clip",
+  "refit": "at the first emit and then every 13 counted origins; model bytes hashed into every record",
+  "roster": "as-of liquid-250 members at the origin (app.forecast.pitroster.roster_at on the exchange traded value, liquid_top 250, min_observed 120) with a finite exchange close at the origin",
+  "known_deviation": "features use A1's provider-derived panel calendar, as in the claim being tested (CLOCKFIX_R1 showed the regular-session rebuild moves members by ~0.02 pp)"
+ },
+ "origin_and_grade": "origin = the last regular session of the ISO week (app.forecast.tradingcal week_origin); a record is PROSPECTIVE only if written for that origin before the next regular open (09:15 IST); otherwise LATE (kept, never counted); any other session is PILOT (kept, never counted); one issue per origin",
+ "target": "log(exchange close at the 20th regular session after the origin x share multiplier / exchange open of the first regular session after it) (RANGE_IV_v1 scorer); unresolved outcomes recorded as such and excluded",
+ "evaluation": {
+  "when": "once, after 156 counted origins have matured (about three years; not before 2029-11-26)",
+  "primary": "mean within-origin Spearman IC of STACK vs the realised target over counted origins; CLAIM if the conservative stack p (app.forecast.inference.conservative_stack, block 26) < 0.025 and the mean is > 0",
+  "secondary": "paired IC increment over MOM12_1 (A1 momentum feature) and over PRICE_RIDGE-free baseline zero; descriptive",
+  "power_stated_in_advance": "with the A1 per-origin uncertainty (SE 0.0139 at 407 overlapping origins), power is about 0.61 if the true IC is 0.05 and about 0.27 if it is 0.03 at 156 origins",
+  "no_interim_look": "status shows counts only; no IC, loss or outcome is displayed or used before the evaluation"
+ },
+ "separation": "own journal (private-data/research/stack-fwd/); DIST_RISK_v1, RANGE_IV_v1, the refresh and the scheduler are not read or written",
+ "sha256": "c1a82fae73c06e3cf815054fc7d0fa07949be4ac6cc74f29344fc7c674b1d64c"
+}

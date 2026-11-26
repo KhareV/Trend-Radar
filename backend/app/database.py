@@ -37,9 +37,18 @@ _engine: Engine | None = None
 
 def get_engine() -> Engine:
     global _engine
+    from app.ops.config import configured_fixture, OpsError
+    import os
+    cfg = configured_fixture(path_keys=("SQLITE_DB_PATH",))
+    raw = os.getenv("SQLITE_DB_PATH")
+    if not raw:
+        raise OpsError("LEGACY_STORE_UNCONFIGURED")
+    db_path = Path(raw).resolve()
+    if _engine is not None:
+        actual = _engine.url.database
+        if not actual or Path(actual).resolve() != db_path:
+            raise OpsError("LEGACY_ENGINE_SCOPE_MISMATCH")
     if _engine is None:
-        from app.config import SQLITE_DB_PATH
-        db_path = Path(SQLITE_DB_PATH)
         db_path.parent.mkdir(parents=True, exist_ok=True)
         _engine = create_engine(
             f"sqlite:///{db_path}",
@@ -174,6 +183,18 @@ scan_log = Table(
     Column("tickers_scanned", Integer),
     Column("status",        String),   # running / completed / failed
     Column("error_message", Text),
+)
+
+
+# One terminal disposition per configured security per scan (see app/scans/accounting.py). Additive: no existing table changes.
+scan_members = Table(
+    "scan_members",
+    metadata,
+    Column("scan_log_id",  Integer, primary_key=True),
+    Column("ticker",       String, primary_key=True),
+    Column("scan_date",    String),
+    Column("disposition",  String),
+    Column("reason",       Text),
 )
 
 
@@ -389,6 +410,26 @@ def get_last_scan_status(engine: Engine) -> dict | None:
             text("SELECT * FROM scan_log ORDER BY id DESC LIMIT 1")
         ).mappings().fetchone()
     return dict(row) if row else None
+
+
+def record_scan_members(engine: Engine, scan_dt, log_id: int, members: dict) -> None:
+    """Persist the disposition of every configured security for this scan (idempotent per scan_log row)."""
+    with engine.begin() as conn:
+        conn.execute(text("DELETE FROM scan_members WHERE scan_log_id=:i"), {"i": log_id})
+        conn.execute(text("INSERT INTO scan_members (scan_log_id, ticker, scan_date, disposition, reason) VALUES (:i, :t, :d, :s, :r)"),
+                     [{"i": log_id, "t": t, "d": str(scan_dt), "s": disp, "r": reason} for t, (disp, reason) in members.items()])
+
+
+def get_scan_members(engine: Engine, log_id: int | None = None) -> dict[str, tuple[str, str]]:
+    """Dispositions of the latest completed scan (or the given scan_log row)."""
+    with engine.connect() as conn:
+        if log_id is None:
+            row = conn.execute(text("SELECT id FROM scan_log WHERE status LIKE 'completed%' ORDER BY id DESC LIMIT 1")).fetchone()
+            if row is None:
+                return {}
+            log_id = row[0]
+        rows = conn.execute(text("SELECT ticker, disposition, reason FROM scan_members WHERE scan_log_id=:i"), {"i": log_id}).fetchall()
+    return {t: (d, r) for t, d, r in rows}
 
 
 def get_last_completed_scan(engine: Engine) -> dict | None:

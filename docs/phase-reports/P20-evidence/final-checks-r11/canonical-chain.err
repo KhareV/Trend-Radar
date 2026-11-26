@@ -1,0 +1,9 @@
+/Users/Home/Downloads/trendradar-milestone-1/Trend-Radar/backend/.venv312/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-11-08 18:34:28,588 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]
+2026-11-08 18:34:28,604 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]
+2026-11-08 18:34:28,614 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]
+2026-11-08 18:34:28,684 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]
+2026-11-08 18:34:28,692 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]
+2026-11-08 18:34:28,720 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]
+2026-11-08 18:34:28,731 [INFO] httpx — HTTP access method=UNKNOWN status=UNKNOWN [address/path/query redacted]

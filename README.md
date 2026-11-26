@@ -3,6 +3,13 @@
 A free, rule-based swing-trading momentum screener inspired by SwingAlgo.
 **Educational tool only — not investment advice.**
 
+> **Personal-use project.** TrendRadar is run privately by its owner on one Mac. It is not deployed, distributed or offered to anyone.
+> **Start it with `./trendradar start`** (loopback only): the original stock screener running on verified v2 data, with Forecasts and Research pages. See
+> [docs/PERSONAL_USE_GUIDE.md](docs/PERSONAL_USE_GUIDE.md) and [docs/PERSONAL_USE_ASSESSMENT.md](docs/PERSONAL_USE_ASSESSMENT.md) (what is real, what is not, and why).
+> No forecast is shown yet and none is invented; new data is fetched only by `./trendradar refresh --yes-contact-yahoo`.
+> The older sections below describe a hosted setup (Vercel, public tunnels such as `cloudflared`/`ngrok`, `uvicorn --host 0.0.0.0`, `AUTO_SCAN_ON_STARTUP=true`).
+> **Do not use them**: they expose the app beyond your machine and start provider scans, and the committed `frontend/public/data` snapshot has undocumented source rights.
+
 ## What it does
 
 - Scans the **Nifty 500** universe daily (after NSE market close) using

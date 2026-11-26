@@ -1,0 +1,43 @@
+{
+ "schema": "TR_LONG_PREREG_V19_RESIDUAL_MOMENTUM",
+ "registered_utc": "2026-11-22T06:37:03+00:00",
+ "registered_before": "any residual-momentum score, pick or return had been computed. Known: v12 (plain 12-1 momentum is a serious comparator that the learned ensemble's top-20 does not beat), v16 (continuity tie-break INCONCLUSIVE; the volatility tie-break control did well only in the survivor-heavy ALL universe)",
+ "grade": "EXPLORATORY_HISTORICAL; the whole 2012-2026 history is exposed development data",
+ "hypothesis": "if common-factor (market) exposure explains part of the top momentum sleeve's return and risk, ranking by the part of the 12-1 return NOT explained by the market (residual momentum, Blitz-Huij-Martens 2011, https://doi.org/10.1016/j.jempfin.2011.01.003; Kakushadze-Serur, 151 Trading Strategies, sections 3.1 and 3.7: loadings over 36 months, formation residuals risk-scaled, skip month) selects better stocks over the next 20 executable sessions than raw momentum. The papers' results are US, monthly, before costs: transfer to India and to a 20-session executable top-20 is the hypothesis, not a result",
+ "departures_from_the_papers": "ONE common factor only (the broad market index, the 500-stock index series bench500 of the panel, an as-of series) instead of the Fama-French factors: no size/value factors are available as vintage-appropriate Indian series locally; no sector factor (only a STATIC current sector tag exists, which would be look-ahead). The intercept IS removed (residuals are regression residuals with mean zero over the estimation window). Daily returns instead of monthly",
+ "score": {
+  "RESID": "daily simple returns r_j of the stock and m_j of bench500; OLS of r on m with intercept over the 756 sessions t-755..t (pairs where both are valid); residual e_j = r_j - a - b*m_j; RESID = (sum of e_j over sessions t-251..t-21, the 12-1 formation window with the skip month) / (residual standard deviation over the 756-session estimation window); higher is better",
+  "valid": "at least 600 valid return pairs in the estimation window and 185 in the formation window; any |r_j| > 0.35 in the formation window makes the stock invalid (suspected unadjusted corporate action); an invalid stock cannot be selected by ANY method of this study (identical observations), its share is reported",
+  "unscaled_secondary": "RESID_RAW = the same sum without the division (secondary, reported, not a decision input)"
+ },
+ "comparators": {
+  "C0": "the 20 highest mom12_1 (close[t-21]/close[t-252]-1) among valid stocks",
+  "C1": "mom12_1 divided by the standard deviation of the same formation-window daily returns (single-window volatility-adjusted momentum; a local analogue of, not the, Nifty200 Momentum 30 construction)"
+ },
+ "target_and_execution": "open(t+1) -> close(t+20) executable return (Y_EXEC_v1), the same top-20 equal weight picks, fills, costs and simulator for every method; universes ALL and PIT250 (as-of); weekly origins 2012-01 to the last origin with a known exit (773); panels: kept (primary) and neutralised",
+ "no_tuning": "nothing is chosen on any data: windows, factor, scaling and intercept treatment are fixed here",
+ "metrics": {
+  "primary": "mean paired per-origin M1 (equal-weight mean executable return of the 20 picks) difference RESID minus C0 and RESID minus C1",
+  "secondary": [
+   "precision in the realised top decile (chance 10%) and above the median",
+   "turnover of the 20 picks between weekly origins",
+   "executable net annualised return (25 lakh, 20 names, 10 bp a side) and paired daily difference with a 63-day block interval, kept and neutralised panels",
+   "mean estimated market beta of the 20 picks of each method versus the universe's, and the share of each method's formation-window return explained by the market (beta times market return over the window divided by the stock's window return): the diagnostic of whether market exposure explains the top sleeve",
+   "a calendar split of the paired M1 difference: 2012-2018 and 2019-2026 (descriptive)"
+  ]
+ },
+ "margin": {
+  "practical_improvement": "+0.25 percentage points of M1 per 20-session holding period over each comparator",
+  "justification": "as in v12 and v16: about the extra round-trip cost of replacing 60% of a 20-name book at the sourced cost model plus 10 bp slippage a side"
+ },
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE (never a validated label)": "in BOTH universes: (1) mean paired M1 difference against C0 AND C1 >= +0.25 points; (2) conservative stack p < 0.0125 and size gate OK for each of the two comparisons; (3) share of origins positive > 0.55 and calendar years positive >= 60% against C0; (4) executable net return (kept panel) above both C0 and C1; (5) the neutralised-panel net return above both as well",
+  "FUTILE": "against C0 in both universes the one-sided 95% upper bound of the paired M1 difference is below +0.25 points",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable effect"
+ },
+ "multiplicity": "four primary tests; Bonferroni 0.0125 inside this study; global development ledger family 419 + 4 = 423",
+ "failure_condition": "the gain disappears against C1, after executable entry and costs, or in the neutralised panel: the specification is closed",
+ "not_run": "sector-neutral or size/value factor residuals (no vintage-appropriate Indian factor series), other windows, residual momentum combined with learners, a buy/hold band (separate execution-policy registration)",
+ "confirmation": "none: a passing rule would still need a registered prospective contract",
+ "sha256_of_body_without_hash": "21418cda93793b924994e55bc32d540b51a9480c25c07ab7c71db5821fd5c26b"
+}

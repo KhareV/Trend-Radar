@@ -1,0 +1,19 @@
+{
+ "candidate_digest": "1bc6b7a6ffe4f60822639d1085bac44325b99af2d8d24fddc5fb1ad424fb2454",
+ "counts": {
+  "drill_groups": 8,
+  "drill_tests_passed": 513,
+  "mutants": 158,
+  "mutants_equivalent_declared": 2,
+  "mutants_killed": 156,
+  "mutants_not_applicable": 0,
+  "mutants_survived": 0
+ },
+ "gate_id": "CORE.TECH.RELEASE_DRILLS",
+ "note": "Disposable recovery rehearsal PASS; drills run in an allow-list environment with the candidate digest identical before and after. Mutation harness: S11 and U03 are declared equivalent with written justification.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/drills/drills.json",
+  "docs/phase-reports/P21-evidence/mutation-final.json"
+ ]
+}

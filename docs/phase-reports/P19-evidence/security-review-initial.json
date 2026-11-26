@@ -1,0 +1,36 @@
+{
+  "reviewer": "/root/p19_security_review",
+  "routing": "tr_security_reviewer",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "kind": "INDEPENDENT_READ_ONLY_STATIC_REVIEW",
+  "verdict": "FAIL_PENDING_REPAIR_RECHECK",
+  "tests_executed_by_reviewer": false,
+  "findings": [
+    {
+      "id": "SEC01",
+      "severity": "P2",
+      "finding": "Early evidence can be revoked during a later tool in final sequential authorization; include rights, accepted phases, optional gates and workspace binding in final stable authorization",
+      "status": "REPAIR_IN_PROGRESS"
+    },
+    {
+      "id": "SEC02",
+      "severity": "P2",
+      "finding": "ReservationTTL60s under90s deadline and ANSWER-only concurrency leave activePLAN/CITATION/longANSWER admission unbounded by advertised global2",
+      "status": "REPAIR_IN_PROGRESS"
+    },
+    {
+      "id": "SEC03",
+      "severity": "P2/P3",
+      "finding": "Opt-out deletion or citation-retention failures silently ignored while serving successful answer",
+      "status": "REPAIR_IN_PROGRESS"
+    },
+    {
+      "id": "SEC04",
+      "severity": "P3",
+      "finding": "Malformed storedP16result missing/empty validity treated as permission",
+      "status": "REPAIR_IN_PROGRESS"
+    }
+  ],
+  "other_controls": "Provider boundary, typed evidence selection, source-secret filtering, bounded workers and read-only accepted-service adapters looked sound statically. No overallPASS."
+}

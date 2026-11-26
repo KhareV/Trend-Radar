@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-11-05T14:28:13.762081+00:00",
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "branch": "main",
+  "initial_tracked_modified": 37,
+  "initial_untracked": 765,
+  "initial_staged": 0,
+  "P19": "OWNER_ACCEPTED qualifiedtechnical/synthetic/mock scope; ../P19-evidence/owner-acceptance-20261105.json",
+  "mandatory_prerequisites": {
+    "P03": "OWNER_ACCEPTED technicalfixture",
+    "P05": "OWNER_ACCEPTED technicalfixture",
+    "P06": "OWNER_ACCEPTED technicalfixture; humanNOT_TESTED",
+    "P14": "OWNER_ACCEPTED technicalfixture; no realdelivery/publicauth"
+  },
+  "canonical_manifest_sha256": "e80bf43dcc2e67df7a7dd6258a8a0e0284e6331f2d33caf7794291ed60ad9d5f",
+  "P20": "IN_PROGRESS",
+  "P21": "NOT_STARTED_STOP_BEFORE",
+  "python": "3.12.14 backend/.venv312",
+  "node": "26.5.0",
+  "npm": "11.17.0",
+  "optional_Astra": "NOT_USED; atmostone focusedreview afterimplementationstable ifavailable",
+  "model_routing": "Nativeonly; gpt-6.1-sol quota hit, gpt-6-sol establishedfallback available; Luna explorationcompleted",
+  "hosted_CI": "NOT_RUN",
+  "external_provider_activation": "BLOCKED"
+}

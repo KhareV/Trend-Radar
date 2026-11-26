@@ -1,0 +1,5 @@
+{
+  "status": "INCOMPLETE_DIAGNOSTIC_NOT_PASS",
+  "reason": "Known assertions and fixture cleanup repaired; six CI budget tests added; complete final-tree rerun required",
+  "note": "Graceful group interrupt produced anonymous JUnit interruption case; old aggregator rejected it before completeness ledger. Raw group XML/logs retained. Prior times used only for scheduling."
+}

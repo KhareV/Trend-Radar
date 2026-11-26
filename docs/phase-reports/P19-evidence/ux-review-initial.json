@@ -1,0 +1,45 @@
+{
+  "reviewer": "/root/p19_ux_review",
+  "routing": "tr_critical_reviewer_sol",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "kind": "INDEPENDENT_READ_ONLY_STATIC_REVIEW",
+  "verdict": "FAIL_PENDING_REPAIR_RECHECK",
+  "tests_executed_by_reviewer": false,
+  "findings": [
+    {
+      "id": "UX01",
+      "severity": "P2",
+      "finding": "Reference-only horizon/risk displayed as applied analyst context",
+      "status": "REPAIRED_REVIEWER_RECHECKED",
+      "evidence": "ux-wording-regression.log"
+    },
+    {
+      "id": "UX02",
+      "severity": "P2",
+      "finding": "Quantitative measurements universally labelled scan-derived despite financial/study sources",
+      "status": "REPAIRED_REVIEWER_RECHECKED",
+      "evidence": "ux-wording-regression.log"
+    },
+    {
+      "id": "UX03",
+      "severity": "P2",
+      "finding": "Encoded assistant namespace bypasses literal beforeFiles guard and reaches generic backend proxy",
+      "status": "REPAIRED_PENDING_REVIEWER_RECHECK",
+      "evidence": "encoded-flagoff-regression.log",
+      "files": [
+        "frontend/proxy.ts",
+        "frontend/lib/assistant/featureGate.ts",
+        "frontend/tests/v2-assistant-flagoff/encoded-api.spec.ts"
+      ]
+    },
+    {
+      "id": "UX04",
+      "severity": "P3",
+      "finding": "Disabled wording falsely promised no earlier retained server data",
+      "status": "REPAIRED_PENDING_REVIEWER_RECHECK",
+      "file": "frontend/lib/assistant/text.ts"
+    }
+  ],
+  "reviewed_other_controls": "Inspectable planning, typed transport, inert citations, stale cancellation/denial scrubbing/citation withdrawal, retention/noAI/telemetry suppression looked sound statically; no overall P19PASS."
+}

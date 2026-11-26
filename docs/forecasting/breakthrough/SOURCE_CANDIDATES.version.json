@@ -1,0 +1,45 @@
+{
+ "file": "SOURCE_CANDIDATES.csv",
+ "version": 5,
+ "as_of": "2026-11-25 (night: PIT closeout + GDELT preflight)",
+ "rows": 21,
+ "history": [
+  {
+   "version": 1,
+   "when": "2026-11-25 cycle 1",
+   "rows": 21,
+   "note": "initial census"
+  },
+  {
+   "version": 2,
+   "when": "2026-11-25 cycle 2",
+   "note": "SLB row: public archives found, key unresolved"
+  },
+  {
+   "version": 3,
+   "when": "2026-11-25 cycle 3 + closure audit",
+   "note": "SLB row TESTED (open-position ratio only; fee untested); ratings row PARKED (direction unknown for 89%)"
+  },
+  {
+   "version": 4,
+   "when": "2026-11-25 evening",
+   "note": "SLB fee tested (SLB_FEE_A1 FUTILE); procurement STOP; power PARKED; trade BLOCKED; GDELT feasible in principle (not run)"
+  },
+  {
+   "version": 5,
+   "when": "2026-11-25 night",
+   "note": "GDELT PROBED->STOP (frozen gates G2/G3/G4 fail); statuses now state PROBED/TESTED explicitly with next dependency"
+  }
+ ],
+ "untested_free_leads": [],
+ "status_vocabulary": [
+  "UNTESTED",
+  "PROBED",
+  "FEASIBLE",
+  "TESTED",
+  "BLOCKED",
+  "PARKED",
+  "STOP",
+  "FUTILE"
+ ]
+}

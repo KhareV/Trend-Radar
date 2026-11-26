@@ -20,10 +20,10 @@ function scoreColor(s: number): string {
 }
 
 export default function ScoreBar({ score, size = "md", showNumber = true, label, fillPct }: ScoreBarProps) {
-  const s = score ?? 0;
-  const width = Math.max(0, Math.min(100, fillPct ?? s));
+  const s = score != null && Number.isFinite(score) ? score : null;
+  const width = Math.max(0, Math.min(100, (fillPct != null && Number.isFinite(fillPct) ? fillPct : s ?? 0)));
   return (
-    <div className="flex w-full flex-col gap-0.5">
+    <div className="flex w-full flex-col gap-0.5" role="img" aria-label={`${label ?? "Score"}: ${s == null ? "unavailable" : `${s.toFixed(0)} out of 100`}`}>
       {label && <span className="text-xs text-muted">{label}</span>}
       <div className="flex items-center gap-2">
         {showNumber && (
@@ -33,13 +33,13 @@ export default function ScoreBar({ score, size = "md", showNumber = true, label,
               size === "sm" ? "text-xs" : size === "lg" ? "text-base" : "text-sm"
             )}
           >
-            {s.toFixed(0)}
+            {s == null ? "—" : s.toFixed(0)}
           </span>
         )}
         <div className="score-bar-track flex-1">
           <div
-            className={clsx("score-bar-fill", scoreColor(s))}
-            style={{ width: `${width}%` }}
+            className={clsx("score-bar-fill", s == null ? "bg-transparent" : scoreColor(s))}
+            style={{ width: `${s == null ? 0 : width}%` }}
           />
         </div>
       </div>

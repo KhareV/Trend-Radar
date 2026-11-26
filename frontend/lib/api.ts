@@ -1,6 +1,17 @@
 import type { LeaderboardRow, StockDetail, ChartData, SortField } from "./types";
 import { snapshot, snapshotAvailable, sanitizeTicker } from "./snapshot";
 import { reportDataSource } from "./offline";
+import { V2_DATA_SOURCE, v2legacy } from "./v2legacy";
+
+/** Chart window anchored on the LAST bar of the series (not on today's date), so a saved scan keeps its full recent history and is never emptied by the passage of time. */
+function windowChartFromLastBar(chart: ChartData, days: number): ChartData {
+  const last = chart.candles[chart.candles.length - 1]?.time;
+  if (!last || days === Number.POSITIVE_INFINITY) return chart;
+  const cutoff = Date.parse(last) - days * 86_400_000;
+  const keep = (time: string) => Date.parse(time) >= cutoff;
+  return { candles: chart.candles.filter((c) => keep(c.time)), ma50: chart.ma50.filter((p) => keep(p.time)), ma150: chart.ma150.filter((p) => keep(p.time)), ma200: chart.ma200.filter((p) => keep(p.time)),
+           bb_upper: chart.bb_upper.filter((p) => keep(p.time)), bb_lower: chart.bb_lower.filter((p) => keep(p.time)), bb_mid: chart.bb_mid.filter((p) => keep(p.time)) };
+}
 
 // On the server (RSC/SSR) relative URLs have no base, so we must hit the
 // backend directly. In the browser we use the relative path which Next.js
@@ -39,6 +50,12 @@ function lsWrite(key: string, value: unknown): void {
   } catch {
     /* quota / private mode — cache is best-effort */
   }
+}
+
+/** v1 arrays have no generation/count proof, so they cannot populate a full-universe cache. */
+function invalidateLegacyLeaderboardCache(): void {
+  if (typeof window === "undefined") return;
+  try { window.localStorage.removeItem(`${LS_KEY}.leaderboard`); } catch { /* storage unavailable */ }
 }
 
 // Some hostings answer an unreachable rewrite target with a fast 5xx; a hung
@@ -93,9 +110,7 @@ function applyLeaderboardParams(rows: LeaderboardRow[], params: LeaderboardParam
   if (params.min_price != null)   out = out.filter((r) => (r.last_price ?? -Infinity) >= (params.min_price as number));
   if (params.min_rs != null)      out = out.filter((r) => (r.rs_rank ?? -Infinity) >= (params.min_rs as number));
   if (params.trend_template === true)  out = out.filter((r) => !!r.trend_template_pass);
-  if (params.trend_template === false) out = out.filter((r) => !r.trend_template_pass);
   if (params.vcp === true)        out = out.filter((r) => !!r.vcp_detected);
-  if (params.vcp === false)       out = out.filter((r) => !r.vcp_detected);
 
   const sortBy = params.sort_by;
   if (sortBy) {
@@ -117,6 +132,12 @@ function applyLeaderboardParams(rows: LeaderboardRow[], params: LeaderboardParam
 }
 
 export async function fetchLeaderboard(params: LeaderboardParams = {}): Promise<LeaderboardRow[]> {
+  invalidateLegacyLeaderboardCache();
+  if (V2_DATA_SOURCE) {                       // the pinned v2 generation: every scored stock, the original row shape, filtered/sorted exactly as the original offline path did
+    const { data } = await v2legacy.leaderboard();
+    reportDataSource("live", null);
+    return applyLeaderboardParams(data, { ...params, limit: params.limit ?? data.length });
+  }
   // Server (RSC) with the backend down: serve the committed snapshot straight
   // from the frontend's own filesystem so the leaderboard/sectors/home page
   // renders real data on Vercel without any backend at all.
@@ -132,18 +153,8 @@ export async function fetchLeaderboard(params: LeaderboardParams = {}): Promise<
 
   try {
     const rows = await live<LeaderboardRow[]>(`${BASE}/leaderboard?${leaderboardQuery(params)}`);
-    // Cache the unfiltered superset so offline filtering works for any params.
-    if (!params.sector && params.min_price == null && params.min_rs == null &&
-        params.trend_template == null && params.vcp == null) {
-      lsWrite("leaderboard", rows);
-    }
     return rows;
   } catch (liveErr) {
-    const entry = lsRead<LeaderboardRow[]>("leaderboard");
-    if (entry) {
-      reportDataSource("cache", new Date(entry.t).toISOString());
-      return applyLeaderboardParams(entry.v, params);
-    }
     const rows = await snapshot.leaderboard();
     if (rows) {
       reportDataSource("snapshot", null);
@@ -210,6 +221,7 @@ function filterChartDays(chart: ChartData, days: number): ChartData {
 }
 
 export async function fetchStock(ticker: string): Promise<StockDetail> {
+  if (V2_DATA_SOURCE) return (await v2legacy.stock(ticker)).data.stock;
   if (typeof window === "undefined") {
     try {
       return await live<StockDetail>(`${BASE}/stock/${encodeURIComponent(ticker)}`);
@@ -245,6 +257,11 @@ export async function fetchStock(ticker: string): Promise<StockDetail> {
 }
 
 export async function fetchChartData(ticker: string, days = 365): Promise<ChartData> {
+  if (V2_DATA_SOURCE) {
+    const { chart } = (await v2legacy.stock(ticker)).data;
+    if (!chart) throw new Error("no price history was saved for this stock");
+    return windowChartFromLastBar(chart, days);
+  }
   if (typeof window === "undefined") {
     try {
       return await live<ChartData>(`${BASE}/stock/${encodeURIComponent(ticker)}/chart?days=${days}`);
@@ -283,6 +300,8 @@ export async function fetchChartData(ticker: string, days = 365): Promise<ChartD
 // ---------------------------------------------------------------------------
 
 export async function fetchSectors(): Promise<string[]> {
+  invalidateLegacyLeaderboardCache();
+  if (V2_DATA_SOURCE) return (await v2legacy.sectors()).data;
   if (typeof window === "undefined") {
     try {
       return await live<string[]>(`${BASE}/sectors`);
@@ -306,11 +325,9 @@ export async function fetchSectors(): Promise<string[]> {
       reportDataSource("cache", new Date(entry.t).toISOString());
       return entry.v;
     }
-    const lbEntry = lsRead<LeaderboardRow[]>("leaderboard");
-    const lb = lbEntry?.v ?? (await snapshot.leaderboard());
+    const lb = await snapshot.leaderboard();
     if (lb) {
-      reportDataSource(lbEntry ? "cache" : "snapshot",
-                       lbEntry ? new Date(lbEntry.t).toISOString() : null);
+      reportDataSource("snapshot", null);
       return [...new Set(lb.map((r) => r.sector).filter((s): s is string => !!s))].sort();
     }
     const sectors = await snapshot.sectors();
@@ -327,11 +344,18 @@ export async function fetchSectors(): Promise<string[]> {
 // ---------------------------------------------------------------------------
 
 export async function triggerScan(forceRefresh = false): Promise<{ status: string; message: string }> {
+  if (V2_DATA_SOURCE) throw new Error("A refresh is started from the terminal: ./trendradar refresh");
   const res = await fetch(`${BASE}/scan?force_refresh=${forceRefresh}`, { method: "POST" });
+  if (!res.ok) throw new Error(`Scan request denied (${res.status})`);
   return res.json();
 }
 
 export async function fetchScanStatus(): Promise<Record<string, unknown>> {
+  if (V2_DATA_SOURCE) {
+    const { data } = await v2legacy.status();
+    reportDataSource("live", null);
+    return ageAdjustedStatus(data);
+  }
   // Server (RSC) with the backend down: the static status file lives inside
   // the frontend deployment, so it works even when the API is unreachable.
   if (typeof window === "undefined") {
@@ -348,6 +372,7 @@ export async function fetchScanStatus(): Promise<Record<string, unknown>> {
   try {
     const status = await live<Record<string, unknown>>(`${BASE}/scan/status`);
     lsWrite("status", status);
+    reportDataSource("live");
     return status;
   } catch (liveErr) {
     const entry = lsRead<Record<string, unknown>>("status");

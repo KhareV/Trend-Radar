@@ -1,0 +1,2 @@
+scikit-learn>=1.5
+# research-only (docs/forecasting): not needed by the app itself

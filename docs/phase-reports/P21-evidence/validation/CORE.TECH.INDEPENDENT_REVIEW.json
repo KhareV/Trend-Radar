@@ -1,0 +1,16 @@
+{
+ "candidate_digest": "b85c6b0868ed78af8d62090e856fc8957d3dc552aa1311ca16016507f536d3b0",
+ "counts": {
+  "final_verdicts_fail": 0,
+  "final_verdicts_pass_with_residuals": 4,
+  "open_mandatory_findings": 0,
+  "review_rounds_with_a_fail_verdict": 3,
+  "reviewers": 4
+ },
+ "gate_id": "CORE.TECH.INDEPENDENT_REVIEW",
+ "note": "MODEL reviews commissioned by the implementing assistant (security, quantitative, test-quality, UX; one authorised Opus review used in round 2). NOT human or counsel review and NOT an owner approval. Latest verdicts: security PASS_WITH_RESIDUALS (full on 2625df77, bounded re-check on 3a9fbb53; the study-analyser changes made after that were reviewed by the UX reviewer and tested but not re-reviewed by the security reviewer), quantitative and test-quality PASS_WITH_RESIDUALS on 3a9fbb53, UX PASS_WITH_RESIDUALS on the final digest. Several earlier rounds returned FAIL with demonstrated defects, all repaired and re-verified. Unfixed residuals are listed in reviews/REVIEWS.md and docs/RISK_REGISTER.md (R-P21-25, R-P21-26). Human usability and assistive-technology validation are NOT_TESTED_WITH_USERS.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/reviews/REVIEWS.md"
+ ]
+}

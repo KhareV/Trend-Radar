@@ -11,8 +11,8 @@ interface SparklineProps {
 export default function Sparkline({ data, width = 80, height = 28 }: SparklineProps) {
   const gradId = useId();
 
-  if (!data || data.length < 2) {
-    return <div style={{ width, height }} className="rounded bg-white/5" />;
+  if (!data || data.length < 2 || data.some(value => !Number.isFinite(value))) {
+    return <div role="img" aria-label="Price trend unavailable" style={{ width, height }} className="rounded bg-white/5" />;
   }
 
   const min = Math.min(...data);
@@ -30,7 +30,7 @@ export default function Sparkline({ data, width = 80, height = 28 }: SparklinePr
   const color = isUp ? "#22c55e" : "#ef4444";
 
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+    <svg role="img" aria-label={`Price trend over ${data.length} observations: ${data.map(value => value.toLocaleString("en-IN", { maximumFractionDigits: 2 })).join(", ")}`} width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity="0.25" />

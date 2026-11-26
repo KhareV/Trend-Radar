@@ -1,0 +1,69 @@
+[
+  {
+    "config": "playwright.v2-lab.config.ts",
+    "exit": 0,
+    "log": "lab-verified.log",
+    "passed": 54
+  },
+  {
+    "config": "playwright.v2-lab-live.config.ts",
+    "exit": 0,
+    "log": "lab-live-verified.log",
+    "passed": 1
+  },
+  {
+    "config": "playwright.config.ts",
+    "exit": 0,
+    "log": "playwright.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-browser.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-browser.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-replay.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-replay.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-replay-live.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-replay-live.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-knowledge.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-knowledge.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-research.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-research.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-relationships.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-relationships.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-live.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-live.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-monitor.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-monitor.config.ts.log"
+  },
+  {
+    "config": "playwright.v2-monitor-live.config.ts",
+    "exit": 0,
+    "log": "playwright.v2-monitor-live.config.ts.log"
+  },
+  {
+    "config": "playwright.prod-flagoff.config.ts",
+    "exit": 0,
+    "log": "playwright.prod-flagoff.config.ts.log"
+  }
+]

@@ -1,0 +1,212 @@
+{
+ "schema": "TR_EXPERIMENT_REGISTRY_V1",
+ "preregistration_sha256": "90f417ec8cdb2e4abf1dfc759a60ddc4623f23d433711cb448f783c2e7eed755",
+ "amendments_sha256": "c375e8211a783d6d6c898bb1ed2352c78be1f236ef2c866b5097ba062e1f6559",
+ "ledger_heads": {
+  "outcomes": {
+   "head_sha256": "2290579e99c903383e30874feb343f4de6fcec0f259dc618cfe8b8f115e2221e",
+   "records": 270
+  },
+  "predictions": {
+   "head_sha256": "9f10add6175f51ef1390ad11bf26420921bbe520c4349036bb03d9dac89aec27",
+   "records": 300
+  }
+ },
+ "run_directory": "hindcast-20261118T181705Z (private data)",
+ "family_size": 45,
+ "trials": [
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "ELASTICNET_RANK",
+   "mean_rank_ic": -0.01868972700143939,
+   "p_conservative": 0.8784125448099114,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "ELASTICNET_SHUFFLED",
+   "mean_rank_ic": -0.003938625785752116,
+   "p_conservative": 0.8090566798175862,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "LOWVOL63",
+   "mean_rank_ic": 0.004461786957632154,
+   "p_conservative": 0.835583197722424,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "MOM126_21",
+   "mean_rank_ic": 0.0670425055865884,
+   "p_conservative": 0.28151739165088885,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "MOM63",
+   "mean_rank_ic": 0.06934707365880995,
+   "p_conservative": 0.12394614899054927,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "PROX126",
+   "mean_rank_ic": 0.04278427477929986,
+   "p_conservative": 0.2657236436859738,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "RANDOM_CONTROL",
+   "mean_rank_ic": 0.004534815801674173,
+   "p_conservative": 0.8365757650269534,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "REV5",
+   "mean_rank_ic": -0.0009513410401438249,
+   "p_conservative": 0.606260538130868,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H20",
+   "model": "RIDGE_RANK",
+   "mean_rank_ic": -0.052504772919835456,
+   "p_conservative": 0.9118318697455364,
+   "holm_p": null,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "B",
+   "horizon": "H20",
+   "model": "LOGIT_RIDGE vs BASE_RATE",
+   "brier_skill_vs_base": -0.0074592424421087156,
+   "state": "INSUFFICIENT_HISTORY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "ELASTICNET_RANK",
+   "mean_rank_ic": 0.017376112133622324,
+   "p_conservative": 0.16211750083372733,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "ELASTICNET_SHUFFLED",
+   "mean_rank_ic": 5.077712937776545e-05,
+   "p_conservative": 0.16714097169732894,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "LOWVOL63",
+   "mean_rank_ic": 0.028415238265802754,
+   "p_conservative": 0.3432178156255876,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "MOM126_21",
+   "mean_rank_ic": 0.005449568353306599,
+   "p_conservative": 0.44355112815354664,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "MOM63",
+   "mean_rank_ic": 0.007061771018543707,
+   "p_conservative": 0.3855349932505684,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "PROX126",
+   "mean_rank_ic": 0.003213802575512179,
+   "p_conservative": 0.45224849930279554,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "RANDOM_CONTROL",
+   "mean_rank_ic": -0.00468759278240596,
+   "p_conservative": 0.6663061589870884,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "REV5",
+   "mean_rank_ic": 0.022490128908008795,
+   "p_conservative": 0.07476237653998091,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "A",
+   "horizon": "H5",
+   "model": "RIDGE_RANK",
+   "mean_rank_ic": -0.0005530864381440199,
+   "p_conservative": 0.5096204128257671,
+   "holm_p": 1.0,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "track": "B",
+   "horizon": "H5",
+   "model": "LOGIT_RIDGE vs BASE_RATE",
+   "brier_skill_vs_base": -0.002499734776153506,
+   "state": "RESEARCH_ONLY"
+  },
+  {
+   "horizon": "H60",
+   "state": "NOT_EVALUABLE",
+   "reason": "no test origin has both enough matured training origins and a mature outcome"
+  }
+ ],
+ "not_run": [
+  "gradient_boosted_tree (no library installed; no dependency added)",
+  "NN3 (effective sample does not support it)",
+  "legacy_v1 as-of (needs 253 closes)",
+  "P18 candidates (no real-data estimator)",
+  "sector-relative signals (current sector tags are not point in time)",
+  "ZERO_NO_SKILL and TRAIN_MEAN as ranked methods (constant scores carry no rank information; used only as the Track B base-rate comparator)"
+ ],
+ "superseded_runs": [
+  "hindcast-20261118 (two appended runs in one ledger)",
+  "hindcast-20261118T180911Z (before the independent-review repairs: HAC-only p-values, 2 simulation periods, no exit costs)"
+ ]
+}

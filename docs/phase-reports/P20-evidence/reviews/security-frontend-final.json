@@ -1,0 +1,35 @@
+{
+  "status": "SCOPED_PASS",
+  "recorded_at_utc": "2026-11-06T14:00:06.963844+00:00",
+  "model_spawn": {
+    "role": "tr_security_reviewer",
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  },
+  "scope": "Final frontend local-listener authority, encoded-path handling, diagnostic privacy and backend URL policy; no production authentication approval",
+  "independent_execution": {
+    "unit_tests": 5,
+    "seconds": 0.321,
+    "result": "PASS"
+  },
+  "reviewed_primary_execution": {
+    "actual_browser_cases": 2,
+    "result": "PASS",
+    "private_url_log_marker_occurrences": 0,
+    "evidence": [
+      "proxy-actual-recheck.log",
+      "proxy-secret-recheck.json"
+    ]
+  },
+  "findings": "No remaining mandatory finding in reviewed scope",
+  "limitations": [
+    "No complete frontend suite independently rerun by reviewer; primary final r6 supplies that gate",
+    "Prior frontend hashes in initial security review are superseded by these final anchors"
+  ],
+  "source_hashes": {
+    "frontend/lib/opsBoundary.ts": "cd0e39f44d955170dc9968e20545e1b5acb0d57183ac24380f97e60b76e35a55",
+    "frontend/proxy.ts": "44e04b0edd8ecec65667ea641fb8d8b1f84394715e0d545c0f5ae99a6d8465f6",
+    "frontend/local-server.mjs": "25e5706510a53837dd6f73476f872fc67b229ca0d1f8c502469f1164c77ed260",
+    "frontend/next.config.js": "8221dac6e7c78b0b499bb3459e4baa16e610397c6edfd93174873286ee6f2a3d"
+  }
+}

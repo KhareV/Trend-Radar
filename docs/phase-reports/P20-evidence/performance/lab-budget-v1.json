@@ -1,0 +1,45 @@
+{
+  "schema": "P20_LAB_BUDGET_V1",
+  "status": "PROVISIONAL_ENGINEERING_REGRESSION_BUDGET_NOT_PRODUCTION_SLA",
+  "calibration_file": "docs/phase-reports/P20-evidence/performance/final-candidate.json",
+  "calibration_sha256": "54c3edc0a1ee52a07393b6d876d018851f86d5a697855befe63adf69c62cc443",
+  "conditions": {
+    "hardware": "Apple M5, 16GiB",
+    "browser": "Chrome156",
+    "fixture_listings": 601,
+    "viewport": "1280x720",
+    "server": "Next development server, Node26.5.0",
+    "replicates": 3,
+    "modes": [
+      "cold",
+      "warm",
+      "outage_cached",
+      "outage_snapshot"
+    ],
+    "P00_comparison": "NOT_AVAILABLE_NO_BROWSER_BASELINE"
+  },
+  "maximums": {
+    "response_bytes": 200000,
+    "ttfb_ms": 2500,
+    "lcp_ms": 6500,
+    "cls": 0.1,
+    "inp_ms": 100,
+    "interaction_ready_ms": 6500,
+    "storage_keys": 4
+  },
+  "basis": {
+    "response_bytes": "183341 observed; 9% rounded engineering margin",
+    "ttfb_ms": "1692.6 observed cold maximum; 48% rounded margin",
+    "lcp_ms": "5132 observed cold maximum; 27% rounded margin",
+    "cls": "0.060975 observed maximum; rounded ceiling0.1",
+    "inp_ms": "56ms observed scripted event maximum; rounded100ms, NOT field INP",
+    "interaction_ready_ms": "5006 observed cold maximum; rounded6500ms",
+    "storage_keys": "1 observed; capped4 keys, content authorization remains independent"
+  },
+  "limitations": [
+    "Small local calibration, no statistical SLA confidence",
+    "Hardware/browser/CPU load changes require separate recorded calibration review, never silent threshold relaxation",
+    "Old candidate outage calibration blocked serving requests; final acceptance blocks all API requests",
+    "INP is a single scripted EventTiming candidate; missing EventTiming is explicitly unavailable"
+  ]
+}

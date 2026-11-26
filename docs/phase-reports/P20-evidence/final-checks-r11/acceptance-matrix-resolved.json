@@ -1,0 +1,636 @@
+{
+ "schema": "P20_ACCEPTANCE_MATRIX_V2_RESOLVED",
+ "resolved_at_utc": "2026-11-08T13:04:21.707331+00:00",
+ "basis": "backend-final-r11 JUnit (2433/2433 pass) + frontend-final-r11 (30 gates exit 0), both source-digest unchanged",
+ "scenarios": [
+  {
+   "scenario": "Rate-limit bypass",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_rate_limit_cannot_be_bypassed_by_forwarded_identity",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Unauthorized real scan trigger",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_legacy_chart_is_cache_only_and_real_scan_never_activated",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "CSRF/cross-origin/forged capability/public peer",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_actual_api_host_origin_csrf_and_forged_capability_denied",
+     "variants": 7,
+     "passed": 7,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_public_peer_cannot_use_local_fixture_capability",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "AST/SQL injection",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2/screen-ast.spec.ts",
+     "exists": true
+    },
+    {
+     "ref": "backend/tests/test_screening_p08.py",
+     "exists": true
+    },
+    {
+     "ref": "backend/tests/test_assistant_review_p19.py",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Malicious filing/XSS",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_context_p10.py::test_html_is_reduced_to_text_and_active_content_is_flagged_never_executed",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-knowledge-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "SSRF/provider URLs",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_context_p10.py::test_unsafe_urls_are_rejected_before_any_fetch_could_happen",
+     "variants": 27,
+     "passed": 27,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend-url-policy.json",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Secret logging/exception/URL disclosure",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_errors_and_http_logs_never_echo_paths_secrets_or_private_query",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_audit_repairs_p20.py::test_api_guard_logs_class_only_never_private_exception",
+     "variants": 3,
+     "passed": 3,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "proxy-secret-recheck.json",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Actual child crash/restart/fencing",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_jobs_p20.py::test_idempotency_survives_process_restart",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_runtime_p20.py::test_worker_expiry_during_callback_never_reports_success",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "job-crash-drill.json",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "SQLite contention/concurrent online backup",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_jobs_p20.py::test_sqlite_busy_is_typed_and_does_not_accept_job",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_exclusive_sqlite_lock_has_total_backup_deadline",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_concurrent_sqlite_writer_never_torn_backup",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Concurrent publication/retrieval zero mixed generations",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_integration_p20.py::test_concurrent_publication_api_snapshot_reads_never_mix_generations",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_scan_generations.py",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Network disconnect/offline recovery",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-ops-live/p20-performance.spec.ts",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Source rights/current revocation",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_integration_p20.py::test_current_source_rights_revocation_withholds_context_without_disabling_core",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_providers_p20.py::test_actual_ingestion_rechecks_rights_before_retry_after_503",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Stale cache",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-ops-browser/p20-ops-states.spec.ts",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Malformed/corrupt snapshot/last good",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_integration_p20.py::test_outage_corrupt_snapshot_and_rights_withdrawal_are_explicit",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_serving_p05.py",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Broken optional/deployment configuration",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_optional_research_ai_import_failures_and_broken_config_do_not_break_core",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_bad_optional_scheduler_settings_are_visible_not_core_crash",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Cold/warm measured frontend performance",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-ops-live/p20-performance.spec.ts",
+     "exists": true
+    },
+    {
+     "ref": "tools/check_p20_performance.py",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Full API outage cache/snapshot fallback",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-ops-live/p20-performance.spec.ts",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Verified backup/restore checksums",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_tampered_backup_rejected_without_epoch",
+     "variants": 5,
+     "passed": 5,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "measured-recovery-drill.json",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Optional AI disabled despite credentials/no network",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_assistant_nov5_p19.py",
+     "exists": true
+    },
+    {
+     "ref": "backend/tests/test_assistant_acceptance_p19.py",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-ops-browser/p20-ops-states.spec.ts",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-assistant-flagoff",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Invalid production authentication mode",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_no_fixture_flag_or_environment_token_is_production_auth",
+     "variants": 8,
+     "passed": 8,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Static/live generation mismatch",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_actual_p05_mixed_pin_rejected_then_newer_triple_preserved",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-browser",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "P16/P17 consumed test/locked exposure retained",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_native_consumed_test_window_survives_stale_backup_restore",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_lab_registry_recovery_p16.py",
+     "exists": true
+    },
+    {
+     "ref": "backend/tests/test_event_study_recovery_p17.py",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "P18 kill history/no score promotion",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_wholly_deleted_model_kill_cannot_be_reattested",
+     "variants": 2,
+     "passed": 2,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_candidates_contracts_p18.py",
+     "exists": true
+    },
+    {
+     "ref": "backend/tests/test_candidates_lifecycle_p18.py",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Monitoring consent withdrawals retained",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_post_backup_rights_consent_session_deletion_and_test_kill_preserved",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_monitoring_p14.py",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Revocation during restore/total serving loss",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_revocation_during_restore_aborts_before_epoch_publish",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_p03_rights_denial_is_retained_independently_after_entire_serving_group_loss",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Optional provider outage/core startup",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_runtime_p20.py::test_optional_invalid_store_does_not_block_core_but_is_unavailable_in_health",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_ops_providers_p20.py",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Bounded telemetry/private health",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_runtime_p20.py::test_bounded_metrics_have_no_arbitrary_labels_and_expire",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_boundary_p20.py::test_health_view_does_not_expose_capability_filesystem_or_private_source",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Interruption/version compatibility/maintenance fence",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_interrupted_restore_keeps_last_good_and_cleans_stage",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_interrupted_backup_keeps_previous_generation",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_recovery_p20.py::test_restore_requires_quiescence_and_reconcile_interruption",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    },
+    {
+     "node": "backend/tests/test_ops_runtime_p20.py::test_maintenance_fences_actual_api_and_jobs",
+     "variants": 1,
+     "passed": 1,
+     "all_pass": true
+    }
+   ],
+   "other_evidence": []
+  },
+  {
+   "scenario": "Keyboard/axe/responsive four widths",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "frontend/tests/v2-ops-browser/p20-ops-states.spec.ts",
+     "exists": true
+    },
+    {
+     "ref": "frontend/tests/v2-ops-live/p20-ops-live.spec.ts",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "CI fail genuine failures/no provider/deploy side effects",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_ops_ci_p20.py",
+     "exists": true
+    },
+    {
+     "ref": "tools/validate_ci.py",
+     "exists": true
+    },
+    {
+     "ref": ".github/workflows/ci.yml",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "scenario": "Frozen quantitative/accounting/generation/identity availability",
+   "status": "PASS_ON_FINAL_SOURCE",
+   "backend_nodes": [],
+   "other_evidence": [
+    {
+     "ref": "backend/tests/test_quant_golden_p04.py",
+     "exists": true
+    },
+    {
+     "ref": "test_signals.py",
+     "exists": false
+    },
+    {
+     "ref": "test_lab_accounting_p16.py",
+     "exists": false
+    },
+    {
+     "ref": "test_market_p02.py",
+     "exists": false
+    },
+    {
+     "ref": "test_identity_and_rights.py",
+     "exists": false
+    },
+    {
+     "ref": "canonical-chain.json",
+     "exists": true
+    }
+   ],
+   "backend_modules_whole_file": {
+    "test_quant_golden_p04": {
+     "tests": 10,
+     "not_passed": 0
+    },
+    "test_signals": {
+     "tests": 47,
+     "not_passed": 0
+    },
+    "test_lab_accounting_p16": {
+     "tests": 51,
+     "not_passed": 0
+    },
+    "test_market_p02": {
+     "tests": 16,
+     "not_passed": 0
+    },
+    "test_identity_and_rights": {
+     "tests": 16,
+     "not_passed": 0
+    }
+   }
+  }
+ ],
+ "unresolved": [],
+ "note": "Frontend/browser-file citations are existence-checked here; their pass state is the frontend-final-r11 per-suite ledger."
+}

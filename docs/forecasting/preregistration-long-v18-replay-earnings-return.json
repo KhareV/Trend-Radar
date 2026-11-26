@@ -1,0 +1,64 @@
+{
+ "schema": "TR_LONG_PREREG_V18_REPLAY_EARNINGS_RETURN",
+ "registered_utc": "2026-11-22T06:13:44+00:00",
+ "registered_before": "any prediction, error or rank correlation of the four ridge return models below had been computed. Known beforehand (development exposure): v11/v15 verdicts for the ensemble F38E versus F30 (FUTILE; only aggregates were stored: no per-stock scores exist), v13/v17 for the range models, and that the whole 2012-2026 history is exposed development data",
+ "grade": "EXPLORATORY_HISTORICAL replay. It is NOT a confirmation and is never written to the weekly journal; its records live in the historical research store (replay/). The frozen v15 verdict and the frozen confirmation contract of DIST_RISK_v1 stand unchanged.",
+ "question": "Do the eight as-filed earnings features improve a simple regularised model of the 20-session executable LOG RETURN of a named stock, on identical stock-origin pairs, beyond (a) the same model without them, (b) a model that knows only THAT a recent filing exists, and (c) a model given the same earnings content shuffled across stocks within the date?",
+ "target": {
+  "id": "Y_EXEC_LOG_v1",
+  "definition": "log(adjusted close of session t+20 / adjusted open of session t+1); entry at the next open after the origin close, exit at the close of the 20th session after the origin; both on the exchange-adjusted series of the live 499-name store; native unit: natural-log return over the holding period (the simple return is exp(x) - 1)"
+ },
+ "universe_and_origins": {
+  "panel": "private-data/research/history-max (the 499-name live store: the only panel with filings)",
+  "universes": [
+   "ALL: every eligible stock (panelfeat.compute eligibility, trailing windows only)",
+   "TOP250: the as-of top 250 of those by trailing traded value (the v11/v15 'PIT250' construction inside this store)"
+  ],
+  "origins": "weekly (first session of each ISO week as in longrun.Study.origins); training origins from 2012-01; EVALUATION (outer) block: origins 2019-01-01 to the last origin whose exit close is known (exit session index <= last session)",
+  "matured_only": "a training label of origin j is admitted at a refit decision s only when j+1+20+1 <= s (exit close known with a one-session embargo); stocks of the same origin are grouped; no training label crosses into the evaluated period"
+ },
+ "models": {
+  "R_BASE": "ridge regression of Y_EXEC_LOG on the 30 F30 columns (18 price + sector + delivery features), cross-sectionally rank-normalised per origin (panelfeat.rank_norm_cols), the registered neutral rank 0 for missing sector/delivery values, rows with a missing price feature dropped",
+  "R_EARN": "R_BASE columns + the eight as-filed earnings features of earnings.compute (parser e2, records as stored; a feature as of a session uses only versions published by that session's close; missing -> neutral rank 0 as in F38E)",
+  "R_AVAIL": "R_BASE columns + two content-free availability columns: (1) a usable as-filed quarter exists for the stock (any earnings feature present), (2) a filing was published in the last 10 sessions; no value of any filing enters",
+  "R_SHUF": "R_EARN with the earnings columns permuted ACROSS STOCKS within each origin among the stocks having earnings content (fixed seed 20261122 + origin index) in training and prediction: keeps availability and the marginal distribution, destroys the stock-specific content",
+  "C_MEAN": "constant: the mean of the matured training labels at the refit (the unconditional comparator)",
+  "C_ZERO": "constant zero log return",
+  "fit": "label winsorised at the training 0.5% / 99.5% quantiles inside each refit; ridge penalty chosen at each refit from {1, 10, 100, 1000, 10000} (on rank-normalised features, intercept unpenalised) by minimum mean squared error on the chronologically LAST QUARTER of the training origins after a purge of 22 sessions, then refit on all matured training origins; refit every 13 weekly origins (about 63 sessions); the same penalty grid, cadence and seed policy for every model",
+  "no_other_tuning": "features, penalty grid, cadence, winsorisation and the rules of this document are fixed here; nothing is changed after a result is read"
+ },
+ "timing": {
+  "decision_cutoff": "market close of the origin session, 15:30 IST (an after-close forecast); a filing disseminated at or after 15:30 IST (or with a date-only stamp) is first eligible at the NEXT origin session close",
+  "availability_rule": "earnings.compute with the stored publication time (later of broadcast and dissemination stamps), single-stamped records as published; a second run with +2 sessions delay on single-stamped records is reported as the declared plausible-delay sensitivity",
+  "archives": "the as-filed archive reconstructs what a researcher could know; WHEN the local feed would actually have received each filing is unknown for the historical period and is not claimed"
+ },
+ "persist_then_score": "stage GENERATE writes, for every evaluated origin, the predictions of all six models for every eligible stock with the model artifact hash, the earnings snapshot hash, the simulated decision time and the actual replay time into replay/generation (hash-chained manifest) BEFORE the SCORE stage reads any label; SCORE reads the persisted predictions only",
+ "primary_metric": "per origin and universe, on MATCHED stocks (eligible AND an as-filed earnings feature present at the origin; at least 40 matched names): the cross-sectionally demeaned squared error of the predicted log return, MSE_rel = mean over matched stocks of ((pred - mean pred) - (y - mean y))^2 with both means over the same matched stocks; the paired per-origin difference MSE_rel(R_BASE) - MSE_rel(R_EARN), expressed relative to MSE_rel(R_BASE) (positive = news helps)",
+ "secondary_metrics": [
+  "raw squared error and absolute error of the log return (matched and all eligible)",
+  "per-origin Spearman rank correlation of the prediction with the realised log return and the paired difference (margin +0.010 as in v11)",
+  "mean and net executable return of the 20 highest-predicted stocks (execsim, 25 lakh, 20 names, 10 bp a side, kept and neutralised panels)",
+  "all-eligible performance under the actual fallback policy (stocks without earnings content use the neutral-filled model)",
+  "performance by time block (2019-21, 2022-24, 2025-26), by liquidity tercile, event stocks (a filing in the last 10 sessions) versus ordinary stocks (descriptive where sparse)",
+  "counts: distinct origins, distinct stocks, distinct filings (issuer, period, basis, version) that were the state of any matched stock at a scored origin"
+ ],
+ "margin": {
+  "practical_improvement": "0.10% relative reduction of MSE_rel versus R_BASE",
+  "justification": "a cross-sectional return model with rank IC about 0.05 explains about 0.25% of the variance of a stock's relative return (IC squared); the v11 margin of +0.010 IC corresponds to an increment of about 0.11% of that variance (0.06^2 - 0.05^2); the same increment in loss terms is 0.10% of the relative squared error; a smaller improvement is not distinguishable from sampling error of the training labels and is worth no extra complexity"
+ },
+ "decision_rule": {
+  "DEVELOPMENT_SUPPORTIVE (never a validated label)": "in BOTH universes: (1) mean paired relative MSE reduction of R_EARN versus R_BASE >= 0.10% on matched observations; (2) conservative stack p < 0.0125 (two universes x two primary tests) with the size gate OK; (3) share of origins positive > 0.55 and calendar years positive >= 60%; (4) R_EARN beats R_AVAIL by >= 0.05% and R_SHUF by >= 0.05% on the same metric (content, not coverage); (5) the +2-session-delay sensitivity keeps criterion 1; (6) net top-20 executable return of R_EARN above R_BASE. All six or not supportive",
+  "FUTILE": "in both universes the one-sided 95% upper bound of the paired relative MSE reduction versus R_BASE is below 0.10%",
+  "INCONCLUSIVE": "anything else, reported with the minimum detectable effect",
+  "NOT_EVALUABLE": "fewer than 30 matched origins in a universe"
+ },
+ "multiplicity": "two primary tests (universes) inside this study; global development ledger family 417 + 2 = 419",
+ "example_selection_rule": {
+  "fixed_before_any_prediction_was_viewed": "1. the origin is the MEDIAN (lower median) of the evaluated origins from 2025-04-01 (the restored-coverage window) whose exit close is known; 2. candidate stocks are those eligible at that origin in the ALL universe that (a) have an as-filed earnings feature at the origin (a filing published at or before the cutoff within 120 days) and (b) have a DIFFERENT filing (a new issuer-period) published after the cutoff and on or before the exit session close, to show an excluded later release; 3. candidates are sorted alphabetically by ticker symbol and the one at index floor(n/2) is taken. No prediction, rank or outcome enters any step.",
+  "shown": "cutoff, the source facts and values (with units, as-filed prior-period comparative and the year-on-year rule), the excluded later release and why it is excluded, each model's predicted LOG return (and the simple return exp(x)-1) beside its rank/percentile, the executable entry and exit dates and adjusted prices, the realised log and simple return, the realised cross-sectional rank and percentile among the same universe, the paired comparison, and the price-only DIST_RISK_v1 range of that stock and origin under its own name and units with where the realised return fell in it (NOT a news-conditioned interval; none exists)"
+ },
+ "invariance_and_sensitivity": "(a) deleting or overwriting EVERY filing record (originals and revisions) published after the origin cutoff and every price after it leaves the earnings features and the predictions of that origin identical; (b) a deliberately ELIGIBLE change (a filing published before the cutoff given a different net profit) changes the feature and the prediction of that stock; (c) a revision published after the cutoff does not replace the original vintage at the origin",
+ "not_run": "news-conditioned interval/median distribution (no registered distribution pair exists for news), non-earnings news classes (announcements v8 NOT_SUPPORTED; Fed v14 NOT_SUPPORTED), the ensemble family (v15 stands), expectation-based surprise (no pre-release expectation available)",
+ "confirmation": "none: a passing result would still need a registered prospective contract",
+ "sha256_of_body_without_hash": "91013e58b9f491644b91f2fb2daf2d7f4590fc825295cc74ae4046eeb57d9b39"
+}

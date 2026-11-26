@@ -1,0 +1,26 @@
+{
+ "amended_before_results": "decision_rule wording corrected before any QLIKE involving the FOMC features was computed (the first registered text contained an unfinished sentence); the first hash 7b100a25... is superseded by the hash below",
+ "context": "news amendment of 20 Nov 2026, workstream B/C pilot: one global, structured, origin-known source (scheduled FOMC meetings) tested for incremental value on the RISK target. A common global variable has no cross-sectional variation, so it is NOT tested for ranking (NOT_RUN: needs exposure interactions). Registered separately from the return/selection candidates; its result cannot grant a return or selection label.",
+ "data": "private-data/research/news/fomc-schedule.json (Federal Reserve pages, 164+ scheduled meetings 2007-2027, 8 per year except 2020 = 7: the 17-18 March meeting was cancelled; unscheduled meetings excluded by construction). Statement released about 14:00 US Eastern on the last day; the reacting Indian session is the first whose 09:15 IST open is later (newsfeat.reacting_session).",
+ "decision_rule": "PROMISING_UNCONFIRMED (never a validated label) only if ALL hold in BOTH universes: (1) the 5% winsorised mean of d_t is positive with one-sided moving-block-bootstrap p < 0.025 (two registered tests, Bonferroni within this pilot); (2) the share of origins with d_t > 0 exceeds 0.55 with one-sided block sign test p < 0.025; (3) d_t averaged by calendar year is positive in at least 60% of calendar years; (4) the mean QLIKE of G over the crash origins (2020-02-17 to 2020-03-23) is not larger than that of B1. Otherwise NOT_SUPPORTED. Block length 26 origins, capped at n/4. Even PROMISING requires a registered prospective test before any label.",
+ "family": "separate news-pilot family of 2 tests (one per universe), also added to the global ledger (393 + 2 = 395); unfinished tests count as p = 1",
+ "features": {
+  "fomc_days_since_last": "sessions since the last reacting session at or before t, capped at 40",
+  "fomc_days_to_next": "sessions to the next reacting session, capped at 40",
+  "fomc_in_window20": "1 if a scheduled statement reacts within sessions t+1..t+20"
+ },
+ "limits": "survivor panel; the 2020 crash origins dominate losses; scheduled-meeting proximity is not news content and may proxy general calendar/seasonal risk; no claim about news value follows from either outcome.",
+ "metric": "per-origin cross-stock mean QLIKE; paired difference d_t = QLIKE(B1) - QLIKE(G) (positive = G better)",
+ "not_run": "ranking use of global news (needs company/sector exposure with effective dates); RBI scheduled dates (only the latest 10 feed items are available; the historical archive needs page-by-page collection: coverage unknown); GDELT (HTTP 429 on first request; no rate-limit workaround attempted); signed company results (NSE structured results: filing list with exact timestamps back to 2005 verified for one symbol, numeric values only for the latest 5 quarters per request; deeper history needs per-filing XBRL/HTML collection: staged, not started)",
+ "principle": "nothing is tuned; variants, features, caps, statistics and the decision rule are fixed by this file's hash.",
+ "registered_before": "any score with the scheduled-FOMC features existed (only the schedule parser, the feature module and its tests had been run; no QLIKE, loss or forecast involving these features had been computed)",
+ "registered_utc": "2026-11-19T19:59:54+00:00",
+ "schema": "TR_LONG_PREREG_V10_NEWS_PILOT_RISK",
+ "sha256_of_body_without_hash": "cc1b5e9a8d0c8badcf4f193edad39237fed4a12d0851594cc0bd4022e1a5f128",
+ "statistics": "PRIMARY: 5% winsorised mean of d_t with a block sign test (share of origins with d_t > 0), because the v9 loss differential is heavy-tailed (skew -10, kurtosis 129) and mean-based tests failed the size gate; also reported: raw mean, its empirical size under the series' own dependence (inference.gate_p), the crash-origin loss (2020-02-17 .. 2020-03-23) separately, by calendar year.",
+ "target": "VAR20 exactly as in v9 (mean squared daily log return over sessions t+2..t+21, floored 1e-8); universes ALL and PIT250 as-of (survivor panel, EXPLORATORY_HISTORICAL)",
+ "variants": {
+  "B1": "the 12 v9 trailing risk features (preregistration-long-v9.json), RIDGE_RISK exactly as in v9 (alpha 10)",
+  "G": "B1 + the 3 FOMC features, otherwise identical (same origins, universes, training maturity rule, refit every 63 sessions, alpha 10, standardisation on training rows)"
+ }
+}

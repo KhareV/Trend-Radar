@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-11-05T09:29:08.726888+00:00",
+  "python_dependencies": 56,
+  "python_vulnerabilities": 0,
+  "npm_current": {
+    "npm-production-final.json": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "npm-full-final.json": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 0,
+      "critical": 0,
+      "total": 8
+    }
+  },
+  "historical_dev_security_item": "16 moderate development-tool advisories retained as unresolved baseline; current feed reports8 moderate, no dependency repair performed or inferred. Full inventory not clean.",
+  "manifests": {
+    "backend/requirements.txt": "b70cb996bd1ed61f56d4982f71816f413cd2487b5694a5f59e0ec5da5ec092ab",
+    "frontend/package.json": "2b31e81530f0b965ea359a8466e732e2069bc63ea557b99599910ad039ceb310",
+    "frontend/package-lock.json": "ae05005e9877942a4880e73783f4d3ff75773b6824213a4c92d0c39d2af910c9"
+  }
+}

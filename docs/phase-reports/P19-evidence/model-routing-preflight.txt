@@ -1,0 +1,8 @@
+Phase: P19 — Optional governed AI research copilot
+Model: gpt-6.1-sol | reasoning: high
+Prompt: /Users/Home/Downloads/trendradar-milestone-1/TrendRadar_Complete_v2_1_22_Phase_Codex_Package_2026-10-30/CODEX_PHASE_PROMPTS/P19_OPTIONAL_GOVERNED_AI_RESEARCH_COPILOT.md
+Rationale: Read-only AI grounding, privacy and security boundaries.
+Optional review: tr_security_reviewer — Grounding, source rights and AI boundaries
+Model substitution: none
+Gate: eligible by progress register; prompt-level gates still apply
+DRY RUN: no Codex session launched

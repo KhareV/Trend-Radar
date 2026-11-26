@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="54" time="18.641" timestamp="2026-11-06T01:26:16.046729+05:30" hostname="MacBook-Air.local"><testcase classname="tests.test_ops_recovery_p20" name="test_verified_restore_new_inactive_epoch_and_wal_snapshot" time="0.074" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[checksum]" time="0.040" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[extra]" time="0.041" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[symlink]" time="0.041" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[traversal]" time="0.045" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[schema]" time="0.043" /><testcase classname="tests.test_ops_recovery_p20" name="test_post_backup_rights_consent_session_deletion_and_test_kill_preserved" time="0.121" /><testcase classname="tests.test_ops_recovery_p20" name="test_newer_serving_generation_and_snapshot_preserved_together" time="0.073" /><testcase classname="tests.test_ops_recovery_p20" name="test_mixed_serving_state_rejected" time="0.057" /><testcase classname="tests.test_ops_recovery_p20" name="test_unattested_change_missing_authority_and_rollback_fail_closed" time="0.074" /><testcase classname="tests.test_ops_recovery_p20" name="test_restore_requires_quiescence_and_reconcile_interruption" time="0.042" /><testcase classname="tests.test_ops_recovery_p20" name="test_online_per_component_backup_cannot_be_cross_store_restored" time="0.042" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_restore_keeps_last_good_and_cleans_stage" time="0.047" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_backup_keeps_previous_generation" time="0.041" /><testcase classname="tests.test_ops_recovery_p20" name="test_signed_unsafe_member_path_still_rejected" time="0.052" /><testcase classname="tests.test_ops_recovery_p20" name="test_revocation_during_restore_aborts_before_epoch_publish" time="0.073" /><testcase classname="tests.test_ops_recovery_p20" name="test_corrupt_native_registry_checkpoint_refuses_backup" time="0.036" /><testcase classname="tests.test_ops_recovery_p20" name="test_wholly_deleted_model_kill_cannot_be_reattested[False]" time="0.032" /><testcase classname="tests.test_ops_recovery_p20" name="test_wholly_deleted_model_kill_cannot_be_reattested[True]" time="0.038" /><testcase classname="tests.test_ops_recovery_p20" name="test_native_consumed_test_window_survives_stale_backup_restore" time="0.167"><failure message="app.research.lab.contracts.LabError: REGISTRY_ORDER_VIOLATION: test reservation needs a selection and cannot follow the test">self = &lt;sqlalchemy.engine.base.Connection object at 0x110863590&gt;
+dialect = &lt;sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x11087eea0&gt;
+context = &lt;sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x110860bc0&gt;
+statement = &lt;sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x110861c10&gt;
+parameters = [('exp_be8deb74e741fe8defc14a7a', 'TEST_STARTED', 'test_started', '{"status":"RESERVED"}', '8dd54c4a73d444a3d8ff4680a7dcbfdf2552b309846912e7c3a05039af7a0d42', '1b57a1042d322b07f2ef53ed9c7fb9a2179a6407cd07381c647eaa027ea1abf2', ...)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -&gt; CursorResult[Unpack[TupleAny]]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        evt_handled: bool = False
+        try:
+            if self._has_events or self.engine._has_events:
+                for fn in self.dispatch.before_cursor_execute:
+                    str_statement, effective_parameters = fn(
+                        self,
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                        context.executemany,
+                    )
+    
+            if self._echo:
+                self._log_info(str_statement)
+    
+                stats = context._get_cache_stats()
+    
+                if not self.engine.hide_parameters:
+                    self._log_info(
+                        "[%s] %r",
+                        stats,
+                        sql_util._repr_params(
+                            effective_parameters,
+                            batches=10,
+                            ismulti=context.executemany,
+                        ),
+                    )
+                else:
+                    self._log_info(
+                        "[%s] [SQL parameters hidden due to "
+                        "hide_parameters=True]",
+                        stats,
+                    )
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+&gt;                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1958: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x11087eea0&gt;
+cursor = &lt;sqlite3.Cursor object at 0x1109a5fc0&gt;
+statement = 'INSERT INTO tr_lab_record (experiment_id, kind, rkey, payload_json, payload_hash, chain_hash, at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+parameters = ('exp_be8deb74e741fe8defc14a7a', 'TEST_STARTED', 'test_started', '{"status":"RESERVED"}', '8dd54c4a73d444a3d8ff4680a7dcbfdf2552b309846912e7c3a05039af7a0d42', '1b57a1042d322b07f2ef53ed9c7fb9a2179a6407cd07381c647eaa027ea1abf2', ...)
+context = &lt;sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x110860bc0&gt;
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+&gt;       cursor.execute(statement, parameters)
+E       sqlite3.IntegrityError: test reservation needs a selection and cannot follow the test
+
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;app.research.lab.registry.LabStore object at 0x11087dd30&gt;
+experiment_id = 'exp_be8deb74e741fe8defc14a7a'
+items = [('TEST_STARTED', 'test_started', {'status': 'RESERVED'})]
+
+    @locked
+    def append_many(self, experiment_id: str, items: list[tuple[str, str, dict]]) -&gt; list[dict]:
+        """Commit one complete batch, then checkpoint its transaction snapshot.
+    
+        A partial batch never commits; interruption after commit fails closed
+        until explicit checkpoint recovery. Each record chains to its predecessor
+        as H(previous chain, kind, key, payload hash), rooted in the spec hash.
+        """
+        self.require_active()
+        bodies = []
+        for kind, rkey, payload in items:
+            body = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False, default=str)
+            if len(body) &gt; MAX_PAYLOAD:
+                raise LabError("RECORD_TOO_LARGE", 422)
+            bodies.append(body)
+        out = []
+        anchor = self._read_checkpoint()
+        conn = self.engine.connect()
+        try:
+            try:
+                conn.exec_driver_sql("BEGIN IMMEDIATE")
+                self._guards(conn)
+                prev = conn.execute(text("SELECT chain_hash FROM tr_lab_record WHERE experiment_id = :e ORDER BY seq DESC LIMIT 1"), {"e": experiment_id}).scalar()
+                if prev is None:
+                    prev = conn.execute(text("SELECT spec_hash FROM tr_lab_experiment WHERE experiment_id = :e"), {"e": experiment_id}).scalar()
+                if prev is None:
+                    raise LabError("EXPERIMENT_NOT_FOUND", 404)
+                for (kind, rkey, payload), body in zip(items, bodies):
+                    ph = digest_json(payload)
+                    prev = digest_json([prev, kind, rkey, ph])
+&gt;                   conn.execute(text("INSERT INTO tr_lab_record (experiment_id, kind, rkey, payload_json, payload_hash, chain_hash, at) VALUES (:e, :k, :r, :p, :h, :c, :at)"),
+                                 {"e": experiment_id, "k": kind, "r": rkey, "p": body, "h": ph, "c": prev, "at": iso_instant(self.clock())})
+
+app/research/lab/registry.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1463: in execute
+    return meth(
+.venv312/lib/python3.12/site-packages/sqlalchemy/sql/elements.py:533: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1683: in _execute_clauseelement
+    ret = self._execute_context(
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1837: in _execute_context
+    return self._exec_single_context(
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:2347: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1958: in _exec_single_context
+    self.dialect.do_execute(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x11087eea0&gt;
+cursor = &lt;sqlite3.Cursor object at 0x1109a5fc0&gt;
+statement = 'INSERT INTO tr_lab_record (experiment_id, kind, rkey, payload_json, payload_hash, chain_hash, at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+parameters = ('exp_be8deb74e741fe8defc14a7a', 'TEST_STARTED', 'test_started', '{"status":"RESERVED"}', '8dd54c4a73d444a3d8ff4680a7dcbfdf2552b309846912e7c3a05039af7a0d42', '1b57a1042d322b07f2ef53ed9c7fb9a2179a6407cd07381c647eaa027ea1abf2', ...)
+context = &lt;sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x110860bc0&gt;
+
+    def do_execute(self, cursor, statement, parameters, context=None):
+&gt;       cursor.execute(statement, parameters)
+E       sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) test reservation needs a selection and cannot follow the test
+E       [SQL: INSERT INTO tr_lab_record (experiment_id, kind, rkey, payload_json, payload_hash, chain_hash, at) VALUES (?, ?, ?, ?, ?, ?, ?)]
+E       [parameters: ('exp_be8deb74e741fe8defc14a7a', 'TEST_STARTED', 'test_started', '{"status":"RESERVED"}', '8dd54c4a73d444a3d8ff4680a7dcbfdf2552b309846912e7c3a05039af7a0d42', '1b57a1042d322b07f2ef53ed9c7fb9a2179a6407cd07381c647eaa027ea1abf2', '2026-11-05T19:56:18.515340Z')]
+E       (Background on this error at: https://sqlalche.me/e/21/gkpj)
+
+.venv312/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+setup = (&lt;app.ops.recovery.RecoveryManager object at 0x11087df70&gt;, {'SQLITE_DB_PATH': PosixPath('/private/var/folders/jn/5rd8j...nsumed_test_wind0/workspace/monitor.sqlite'), ...}, '7d17aa0f1c5f53a2686d4b31592f5aec3ee2d35a8d1a2a8bec0a2e356040dbcf')
+
+    def test_native_consumed_test_window_survives_stale_backup_restore(setup):
+        from tests.test_lab_registry_recovery_p16 import _selected
+        mgr, paths, _ = setup
+        lab = LabStore(create_engine(f"sqlite:///{paths['TR_LAB_DB_PATH']}", poolclass=NullPool))
+        lab.upgrade()
+        experiment = _selected(lab)
+        mgr.attest_current_governance()
+        backup = mgr.create_backup(quiesced=True)
+        assert lab.reserve_test(experiment)
+        lab.append(experiment, "TEST", "test", {"status":"FAILED"})
+        current_head = mgr.attest_current_governance()
+        result = mgr.restore_to_epoch(backup["backup_id"], expected_authority_head=current_head, quiesced=True)
+        restored = LabStore(create_engine(f"sqlite:///{Path(result['epoch_path']) / 'TR_LAB_DB_PATH'}", poolclass=NullPool))
+        assert restored.records(experiment, "TEST_STARTED") and restored.records(experiment, "TEST")
+&gt;       assert not restored.reserve_test(experiment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ops_recovery_p20.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/research/lab/registry.py:131: in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/research/lab/registry.py:479: in reserve_test
+    self.append(experiment_id, "TEST_STARTED", "test_started", {"status": "RESERVED"})
+app/research/lab/registry.py:131: in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/research/lab/registry.py:417: in append
+    return self.append_many(experiment_id, [(kind, rkey, payload)])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/research/lab/registry.py:131: in call
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;app.research.lab.registry.LabStore object at 0x11087dd30&gt;
+experiment_id = 'exp_be8deb74e741fe8defc14a7a'
+items = [('TEST_STARTED', 'test_started', {'status': 'RESERVED'})]
+
+    @locked
+    def append_many(self, experiment_id: str, items: list[tuple[str, str, dict]]) -&gt; list[dict]:
+        """Commit one complete batch, then checkpoint its transaction snapshot.
+    
+        A partial batch never commits; interruption after commit fails closed
+        until explicit checkpoint recovery. Each record chains to its predecessor
+        as H(previous chain, kind, key, payload hash), rooted in the spec hash.
+        """
+        self.require_active()
+        bodies = []
+        for kind, rkey, payload in items:
+            body = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False, default=str)
+            if len(body) &gt; MAX_PAYLOAD:
+                raise LabError("RECORD_TOO_LARGE", 422)
+            bodies.append(body)
+        out = []
+        anchor = self._read_checkpoint()
+        conn = self.engine.connect()
+        try:
+            try:
+                conn.exec_driver_sql("BEGIN IMMEDIATE")
+                self._guards(conn)
+                prev = conn.execute(text("SELECT chain_hash FROM tr_lab_record WHERE experiment_id = :e ORDER BY seq DESC LIMIT 1"), {"e": experiment_id}).scalar()
+                if prev is None:
+                    prev = conn.execute(text("SELECT spec_hash FROM tr_lab_experiment WHERE experiment_id = :e"), {"e": experiment_id}).scalar()
+                if prev is None:
+                    raise LabError("EXPERIMENT_NOT_FOUND", 404)
+                for (kind, rkey, payload), body in zip(items, bodies):
+                    ph = digest_json(payload)
+                    prev = digest_json([prev, kind, rkey, ph])
+                    conn.execute(text("INSERT INTO tr_lab_record (experiment_id, kind, rkey, payload_json, payload_hash, chain_hash, at) VALUES (:e, :k, :r, :p, :h, :c, :at)"),
+                                 {"e": experiment_id, "k": kind, "r": rkey, "p": body, "h": ph, "c": prev, "at": iso_instant(self.clock())})
+                    out.append({"kind": kind, "key": rkey, "hash": ph})
+                expected = self._snapshot(conn)
+                self._assert_extension(anchor, expected)
+                conn.commit()
+            except IntegrityError as exc:
+                conn.rollback()
+                message = str(exc.orig)
+                if "UNIQUE" in message:
+                    raise LabError("RECORD_ALREADY_EXISTS", 409, "record exists") from exc
+&gt;               raise LabError("REGISTRY_ORDER_VIOLATION", 409, message[:120]) from exc
+E               app.research.lab.contracts.LabError: REGISTRY_ORDER_VIOLATION: test reservation needs a selection and cannot follow the test
+
+app/research/lab/registry.py:460: LabError</failure></testcase><testcase classname="tests.test_ops_recovery_p20" name="test_concurrent_sqlite_writer_never_torn_backup" time="1.837" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_export_restores_same_pin_with_private_artifacts" time="1.501" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_mixed_pin_rejected_then_newer_triple_preserved" time="1.013" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_verification_job_is_idempotent_read_only_and_reports_durable_outcome" time="0.916" /><testcase classname="tests.test_ops_runtime_p20" name="test_maintenance_fences_actual_api_and_jobs" time="0.587" /><testcase classname="tests.test_ops_runtime_p20" name="test_worker_expiry_during_callback_never_reports_success" time="0.004" /><testcase classname="tests.test_ops_runtime_p20" name="test_optional_invalid_store_does_not_block_core_but_is_unavailable_in_health" time="0.534" /><testcase classname="tests.test_ops_runtime_p20" name="test_bounded_metrics_have_no_arbitrary_labels_and_expire" time="0.000" /><testcase classname="tests.test_ops_runtime_p20" name="test_same_run_different_source_manifest_is_not_healthy" time="0.519" /><testcase classname="tests.test_ops_runtime_p20" name="test_actual_cli_backup_health_and_inactive_restore" time="0.819" /><testcase classname="tests.test_ops_jobs_p20" name="test_idempotency_queue_bounds_and_no_payload_or_key_storage" time="0.003" /><testcase classname="tests.test_ops_jobs_p20" name="test_claim_is_atomic_across_two_instances_and_fenced_after_expiry" time="0.005" /><testcase classname="tests.test_ops_jobs_p20" name="test_bounded_retries_exhaustion_and_drain" time="0.004" /><testcase classname="tests.test_ops_jobs_p20" name="test_runner_uses_injected_handler_only_and_sanitizes_failure" time="0.006" /><testcase classname="tests.test_ops_jobs_p20" name="test_idempotency_survives_process_restart" time="0.265" /><testcase classname="tests.test_ops_jobs_p20" name="test_sqlite_busy_is_typed_and_does_not_accept_job" time="0.177" /><testcase classname="tests.test_ops_jobs_p20" name="test_expired_recovery_preserves_pending_limit" time="0.004" /><testcase classname="tests.test_ops_jobs_p20" name="test_heartbeat_retains_lease_and_wrong_fence_cannot_extend" time="0.003" /><testcase classname="tests.test_ops_jobs_p20" name="test_failure_cannot_overfill_queue_while_another_job_is_pending" time="0.003" /><testcase classname="tests.test_ops_providers_p20" name="test_actual_ingestion_rechecks_rights_before_retry_after_503" time="0.011" /><testcase classname="tests.test_ops_providers_p20" name="test_circuit_opens_after_bounded_retry_exhaustion_then_half_open_recovers" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_rate_limit_and_late_answer_never_escape_retry_budget" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_bulkhead_rejects_concurrent_excess_without_queuing" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_noncooperative_adapter_returns_typed_deadline_and_retains_worker_slot" time="0.062" /><testcase classname="tests.test_ops_providers_p20" name="test_scheduler_requires_explicit_fixture_executor" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_guard_default_deadline_is_backwards_compatible_and_finite" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_process_worker_ceiling_applies_across_distinct_guard_instances" time="0.057" /><testcase classname="tests.test_ops_providers_p20" name="test_failed_worker_start_releases_both_admission_slots" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_worker_scheduled_only_after_deadline_does_not_begin_callback" time="0.028" /><testcase classname="tests.test_ops_integration_p20" name="test_actual_discovery_evidence_context_monitor_snapshot_journey" time="0.648" /><testcase classname="tests.test_ops_integration_p20" name="test_concurrent_publication_api_snapshot_reads_never_mix_generations" time="4.941" /><testcase classname="tests.test_ops_integration_p20" name="test_outage_corrupt_snapshot_and_rights_withdrawal_are_explicit" time="0.661" /><testcase classname="tests.test_ops_integration_p20" name="test_p01_identity_to_p02_available_bars_and_actual_api_gates" time="0.507" /><testcase classname="tests.test_ops_integration_p20" name="test_current_source_rights_revocation_withholds_context_without_disabling_core" time="0.873" /></testsuite></testsuites>

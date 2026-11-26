@@ -1,0 +1,18 @@
+{
+ "candidate_digest": "1bc6b7a6ffe4f60822639d1085bac44325b99af2d8d24fddc5fb1ad424fb2454",
+ "counts": {
+  "npm_full_moderate_findings": 8,
+  "npm_production_vulnerabilities": 0,
+  "pip_audit_packages": 55,
+  "pip_audit_vulnerabilities": 0
+ },
+ "gate_id": "CORE.TECH.DEPENDENCY_AUDIT",
+ "note": "NOT CLEAN: the full npm audit still reports 8 moderate development-tool findings (unchanged from P20; the historical 16-finding item stays open). Hosted CI is NOT_RUN.",
+ "result": "PASS",
+ "sources": [
+  "docs/phase-reports/P21-evidence/ci/deps/ci-dependencies-verdict.json",
+  "docs/phase-reports/P21-evidence/ci/deps/pip-audit.log",
+  "docs/phase-reports/P21-evidence/ci/deps/npm-production.log",
+  "docs/phase-reports/P21-evidence/ci/deps/npm-full-diagnostic.log"
+ ]
+}

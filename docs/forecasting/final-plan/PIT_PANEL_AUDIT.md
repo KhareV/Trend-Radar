@@ -1,0 +1,21 @@
+# Historical traded-universe panel: audit (20 Nov 2026)
+
+**Wording rule:** this panel is a *historical traded-universe panel (survivorship-reduced)*. It is **not** called survivorship-free. Built by `bhavpanel.py` from the NSE daily CM bhavcopy archive (4,805 files, 2007-06 to 2026-11, EQ/BE/BZ series); audited by `tools/personal/pit_audit.py` (`private-data/research/pit/pit-audit.json`).
+
+## 1. Scope
+4,134 identities traded on at least one session; 2,260 kept (ever in the top 700 by trailing 60-session median traded value; data to t-1); of those 503 ended before the last session. The survivor panel has about 500 securities. Securities with bars per year rise from about 1,200 (2007) to about 3,000 (2026) in the raw archive.
+
+## 2. Session coverage
+4,704 benchmark sessions; 1 without a file (a Saturday budget-day session, 2025-02-01, not requested because the downloader skips weekends); 102 files on non-benchmark days (warm-up files before 2007-09 and special days); 275 weekdays recorded absent by NSE (none is a benchmark session). **Unresolved:** special weekend sessions are not downloaded.
+
+## 3. Identifiers
+ISIN share of rows: {'2010': 0.0, '2011': 0.527, '2012': 1.0} (0% through 2010, 100% from 2012): renames before 2011 cannot be joined by ISIN. **Bug found and fixed during the audit:** missing ISINs were treated as one shared key, which wrongly joined unrelated companies (first build: 699 joins, 2008 showed 27,870 spurious "rebase events"); now only genuine ISIN strings join, a regression test guards it. NSE's symbol-change file (independent evidence) joins renames: of 462 equity symbol changes with both symbols in the panel, 459 are joined, 3 are not; 82 have one symbol outside the panel. 139 symbols have more than one identity (reuse after a gap over 60 sessions, treated as different companies). **Unresolved:** 107 identities have no ISIN at all; renames with changed ISIN are not assumed.
+
+## 4. Corporate actions
+The exchange's PREVCLOSE is **not** a reliable adjustment: rebase events by year {'2008': 1263, '2012': 7061, '2016': 2678, '2017': 45, '2019': 3828, '2021': 15, '2022': 31, '2024': 3155, '2026': 3580}: thousands in 2012, 2019, 2024, 2026 but almost none in 2017, 2021, 2022, so splits/bonuses and dividends are adjusted in some periods and not in others (dividend treatment is therefore inconsistent across years: UNRESOLVED). Of 1,663 single-day drops beyond 35% in the first build, 1,292 were not re-based. Mitigation: a volume signature (traded quantity scales with the inverse price ratio) neutralises 596 events. Residual: 1,519 single-day moves beyond 35% remain (real collapses and undetected splits cannot be told apart without a corporate-action table). Check against the Yahoo series on 497 shared securities: only 450 of 1.65 million (security, day) pairs differ by more than 10% in log-return (about 0.03%). Two bracket variants are built and reported: `panel.npz` keeps residual big moves (pessimistic: undetected splits appear as fake collapses) and `panel_neutral.npz` neutralises every move beyond 35% (optimistic: also erases genuine collapses such as a fraud revelation).
+
+## 5. Terminal outcomes
+1,129 identities end before the last session (by year: {'2007': 11, '2008': 24, '2009': 25, '2010': 35, '2011': 25, '2012': 39, '2013': 77, '2014': 36, '2015': 98, '2016': 39, '2017': 74, '2018': 50, '2019': 63, '2020': 72, '2021': 86, '2022': 62, '2023': 92, '2024': 81, '2025': 86, '2026': 54}). Explained: 49 match NSE's `delisted.csv` (which stops in 2020-11-09), 105 involve an old symbol of a rename (approximate), 5 continue in another series; the rest (975) are unexplained (post-2020 exits, mergers, schemes, long suspensions). 21% end after a collapse of more than 30% in the last 20 sessions. **No file contains a delisting payoff**; exit returns are a sensitivity grid (0, -30%, -55%), never a measurement.
+
+## 6. Unresolved gaps (explicit)
+Delisting/merger payoffs; dividends inconsistently adjusted; residual unadjusted splits and demergers; pre-2011 renames; special weekend sessions; identities that never entered the liquid top-700 filter; point-in-time fundamentals, sectors and index membership (not rebuilt); BSE-only listings; SME series.

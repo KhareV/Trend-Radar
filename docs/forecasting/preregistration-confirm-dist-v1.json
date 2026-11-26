@@ -1,0 +1,44 @@
+{
+ "schema": "TR_PREREG_CONFIRM_DIST_V1",
+ "registered_utc": "2026-11-21T14:45:06+00:00",
+ "registered_before": "any prospective outcome of candidate DIST_RISK_v1 had matured (no outcome exists: the first record has not reached its exit); registered after the development result of preregistration-long-v13-distribution.json (verdict INCONCLUSIVE) and after the first draft of this contract's endpoint was checked against the development power figures below",
+ "candidate": {
+  "candidate_version": "DIST_RISK_v1",
+  "models": "D_RISK is the candidate; B_HIST (the stock's own trailing 3-year quantiles) is the locked comparator; D_EWMA and B_POOL are reported only",
+  "code_and_weights": "the saved weights file hashed into every record (distshadow.save_artifact); refit every 63 sessions per the study; no tuning, no change of features, quantile levels, windows or the standardisation after this registration; any change is a new candidate version with its own contract"
+ },
+ "claim_tested": "for a named stock, the five quantiles (5/25/50/75/95%) of the log return from the next session's open to the close of the 20th session after the origin form a CALIBRATED range that is not worse than the stock's own trailing history. It is NOT a claim about direction, expected return, probability of rising or any portfolio result.",
+ "universe": "the stocks of the configured TrendRadar universe (about 499 current NSE names) that pass the as-of eligibility rules of panelfeat.compute at the origin (about 487); survivor-conditioned: names that left the configured universe are absent",
+ "information_cutoff": "the official NSE close of the origin session (15:30 Asia/Kolkata) plus the data being in the local store; the record must be WRITTEN before the planned entry open (09:15 Asia/Kolkata = 03:45 UTC of the next weekday); a record written later is graded SHADOW_ENTRY_KNOWN and never counts",
+ "entry_exit": {
+  "entry": "open of the first session after the origin",
+  "exit": "close of the 20th session after the origin",
+  "target": "Y_EXEC_LOG_v1 = log(exchange-adjusted close(t+20) / exchange-adjusted open(t+1))",
+  "missing_prices": "a stock with no entry open or no exit close is UNRESOLVED and reported, not scored and not imputed"
+ },
+ "corporate_actions": "exchange-adjusted prices as provided by the data source at scoring time; windows containing an absolute daily log return above 0.35 are 'unclean' (suspected unadjusted corporate action): the PRIMARY scoring uses clean windows, the all-windows scoring is reported beside it",
+ "costs": "none: an interval forecast is not a trading claim and no portfolio return is claimed from it",
+ "benchmark": "B_HIST on identical (origin, stock) observations (every model must have a finite forecast)",
+ "counted_origins": "one origin per ISO calendar week: the EARLIEST strictly prospective, non-excluded record of the week; midweek records are kept but do not count, so overlapping windows are not double counted; the first counted origin is the first strictly prospective origin after this registration",
+ "endpoint": {
+  "sample": "the first 26 matured counted origins (about 7 months of weekly origins plus the 20-session window of the last one); minimum 20 matured counted origins before anything is read; ONE decision, no interim look",
+  "decision_date": "not before 2027-06-14 (earliest estimate: first counted origin the week of 2026-11-20, 26th week 2027-05-14, plus 20 sessions); if the 26th origin has not matured, the decision waits"
+ },
+ "primary_metric": "per counted origin: mean pinball loss over the five levels on the clean windows, averaged over the resolved stocks; paired difference d_t = L_HIST - L_DRISK; relative improvement r = mean(d)/mean(L_HIST)",
+ "claims_and_rules": {
+  "CALIBRATED (supported scope: 'calibrated range')": "ALL of: (1) pooled coverage of the central 90% range within [0.86, 0.94] and of the central 50% range within [0.44, 0.56]; (2) the 90% coverage lies within +-0.07 of nominal in at least 70% of the counted months (a month = a calendar month with at least 3 counted origins); (3) NON-INFERIORITY to B_HIST: the one-sided 95% upper confidence bound of the relative DEterioration (-r) is below 1.0% (conservative stack interval on d_t, size-gated); (4) calibration is not worse than the baseline's: |coverage90(D_RISK) - 0.90| <= |coverage90(B_HIST) - 0.90| (this REPLACES the width criterion of the development rule, which compared widths of ranges with different coverage); (5) forecasted share of eligible stocks at least 0.95 at every counted origin and unresolved outcomes below 2%",
+  "SUPERIORITY over history (supported scope: 'sharper than history')": "CALIBRATED and the lower 95% bound of r is at least +1.0%; it is only EVALUABLE if the minimum detectable relative improvement at the decision (80% power, one-sided 5%, from the effective independent origins) is at most 1.0%; otherwise the verdict is UNDERPOWERED, not 'failed'",
+  "UNCALIBRATED": "criterion (1) or (4) fails; the range is then shown only as EXPERIMENTAL with the failure stated",
+  "INCONCLUSIVE": "anything else"
+ },
+ "power_from_development_data": {
+  "source": "v13: effective independent origins per weekly origin 0.22 (ALL) / 0.24 (PIT250); development MDE 0.80% / 1.07% at 715 origins",
+  "at_26_weekly_origins": "effective n about 5.7-6.2, MDE about 4.2% (ALL) / 5.6% (PIT250): a +1.5% improvement CANNOT be confirmed at the endpoint",
+  "origins_needed_for_MDE_1.0%": "about 460 weekly origins (about 9 years); MDE 1.3% at 260 origins (5 years)",
+  "consequence": "the endpoint above can support a calibrated, non-inferior range; superiority over history stays EXPERIMENTAL/UNDERPOWERED for years, and the product states that"
+ },
+ "multiplicity": "one primary claim (CALIBRATED) with its five criteria evaluated together once; SUPERIORITY is a second claim evaluated only if EVALUABLE; Bonferroni 0.025 each; the global development ledger family is not applied to a prospective test",
+ "drift_and_rollback": "if two consecutive calendar months have pooled 90% coverage outside [0.80, 0.97], the range is withdrawn to UNAVAILABLE until a new candidate version is registered; the previous journal and weights files are retained",
+ "separation": "this contract concerns the return RANGE only; the ranking candidates (promotion standard G), the risk forecast (preregistration-long-v9.json) and the earnings candidate (FUTILE) have their own contracts and counters",
+ "sha256_of_body_without_hash": "26667e7ddcf1924be96b43106d5101857458eba3c4678814c845a294883adde5"
+}

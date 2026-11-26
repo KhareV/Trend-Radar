@@ -1,0 +1,254 @@
+{
+  "version": "P08_FIELDS_V1",
+  "screen_version": "P08_AST_V1",
+  "limits": {
+    "bytes": 32768,
+    "depth": 8,
+    "nodes": 128,
+    "children": 32,
+    "in_values": 100,
+    "string_length": 256,
+    "sort": 4,
+    "columns": 16,
+    "limit": 10000,
+    "universe": 10000,
+    "evaluations": 1000000,
+    "chart_bars": 1000000
+  },
+  "defaults": {
+    "sort": [
+      {
+        "field": "composite_score",
+        "direction": "desc"
+      }
+    ],
+    "columns": [
+      "ticker",
+      "sector",
+      "last_price",
+      "rs_rank",
+      "composite_score"
+    ],
+    "limit": 10000,
+    "rank_scope": "UNIVERSE"
+  },
+  "rank_basis": {
+    "UNIVERSE": "ELIGIBLE_PINNED_GENERATION_PAYLOAD",
+    "SECTOR": "RAW_P05_SECTOR_LABEL_UNVERIFIED"
+  },
+  "turnover_basis": "Latest 20 observed chart bars, close*volume mean; all 20 require finite strictly positive close and finite nonnegative volume; the mean is accumulated left to right in binary64 (identical in API and browser); bars are used exactly as supplied, and the P05 contract does not assert split-adjusted versus unadjusted close or the volume unit, so this is not a traded-value statement; last bar must equal as_of_session_date. No exchange-calendar completeness claim.",
+  "fields": {
+    "listing_id": {
+      "type": "string",
+      "unit": "label",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid"
+      ],
+      "bounds": null,
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "ticker": {
+      "type": "string",
+      "unit": "label",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid"
+      ],
+      "bounds": null,
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "name": {
+      "type": "string",
+      "unit": "label",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid"
+      ],
+      "bounds": null,
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "sector": {
+      "type": "string",
+      "unit": "label",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid"
+      ],
+      "bounds": null,
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "last_price": {
+      "type": "number",
+      "unit": "INR/share",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        0,
+        1000000000000.0
+      ],
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "rs_rank": {
+      "type": "number",
+      "unit": "legacy_v1 RS score",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        -1000000000000000.0,
+        1000000000000000.0
+      ],
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "composite_score": {
+      "type": "number",
+      "unit": "legacy_v1 weighted score",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        -1000000000000000.0,
+        1000000000000000.0
+      ],
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "trend_template_pass": {
+      "type": "boolean",
+      "unit": "boolean",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid"
+      ],
+      "bounds": null,
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "vcp_detected": {
+      "type": "boolean",
+      "unit": "boolean",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid"
+      ],
+      "bounds": null,
+      "method": "P05_V1/legacy_v1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "avg_turnover_20": {
+      "type": "number",
+      "unit": "INR/observed session",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        0,
+        1e+30
+      ],
+      "method": "P08_OBSERVED_TURNOVER_20_V1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "composite_rank": {
+      "type": "number",
+      "unit": "competition rank (1 highest)",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        1,
+        10000
+      ],
+      "method": "P08_COMPETITION_RANK_V1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "rs_rank_position": {
+      "type": "number",
+      "unit": "competition rank (1 highest)",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        1,
+        10000
+      ],
+      "method": "P08_COMPETITION_RANK_V1",
+      "null_meaning": "Unavailable or insufficient evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    },
+    "return_1_fraction": {
+      "type": "number",
+      "unit": "fraction",
+      "operators": [
+        "eq",
+        "in",
+        "is_missing",
+        "is_valid",
+        "gte",
+        "lte",
+        "between"
+      ],
+      "bounds": [
+        -1,
+        1000000
+      ],
+      "method": "P08_OBSERVED_RETURN_1_V1",
+      "null_meaning": "Insufficient, stale, unordered, nonfinite, negative-close, zero-previous-close, or out-of-policy evidence; comparisons return unknown; is_missing=true and is_valid=false."
+    }
+  },
+  "return_basis": "Latest two strictly ordered observed chart bars, current close / previous close - 1 as a fraction (0.05 means 5%). Both closes must be finite and strictly positive, final bar equal to as_of_session_date, and derived value within [-1, 1000000], then normalized to 12 decimal places with floor(x*1e12+0.5)/1e12 so decimal thresholds such as 0.05 behave as written; otherwise missing. Bars are used as supplied: the P05 contract does not assert split adjustment, so a raw split would appear as a return. No exchange-calendar completeness claim."
+}

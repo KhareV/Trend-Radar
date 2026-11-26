@@ -1,109 +1,44 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-
-const KEY = "trendradar.watchlist.v1";
-
-function rawRead(): string | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return window.localStorage.getItem(KEY);
-  } catch {
-    return null;
-  }
-}
-
-function parse(raw: string | null): Set<string> {
-  if (!raw) return new Set();
-  try {
-    const arr = JSON.parse(raw);
-    return new Set(Array.isArray(arr) ? arr.filter((s) => typeof s === "string") : []);
-  } catch {
-    return new Set();
-  }
-}
-
-/** Read the watchlist from localStorage.  Safe on SSR (returns empty set). */
-function read(): Set<string> {
-  return parse(rawRead());
-}
-
-function write(set: Set<string>) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(KEY, JSON.stringify([...set]));
-  } catch {
-    /* private mode or quota — fail silently, watchlist is best-effort */
-  }
-  // Notify every useWatchlist hook via a storage-like event
-  window.dispatchEvent(new Event("trendradar:watchlist"));
-}
-
-/** Tiny pub/sub for cross-component updates without Context. */
-const listeners = new Set<() => void>();
-function subscribe(fn: () => void) {
-  listeners.add(fn);
-  if (typeof window !== "undefined") {
-    window.addEventListener("trendradar:watchlist", fn);
-  }
-  return () => {
-    listeners.delete(fn);
-    if (typeof window !== "undefined") {
-      window.removeEventListener("trendradar:watchlist", fn);
-    }
-  };
-}
+import { browserStore } from "./monitor/store";
 
 /**
- * Cached snapshot.
- *
- * `useSyncExternalStore` requires `getSnapshot` to return the SAME object
- * reference until the store actually changes — returning a fresh Set every
- * call makes React think the store changed on every render and loops forever
- * ("Maximum update depth exceeded").  We cache by the raw localStorage string
- * and only re-parse when it changes.
+ * The original star-button API, now a thin facade over the versioned local-first store (lib/monitor). The default list is mirrored to the legacy
+ * `trendradar.watchlist.v1` key on every write, so the previous build still reads it and a rollback loses nothing.
  */
-let cachedRaw: string | null | undefined; // undefined = not yet read
-let cachedSet: Set<string> = new Set();
+const SERVER_SET = new Set<string>();
+let cachedRev = -1, cachedSet = new Set<string>();
 
-function getSnapshot(): Set<string> {
-  const raw = rawRead();
-  if (raw !== cachedRaw) {
-    cachedRaw = raw;
-    cachedSet = parse(raw);
+function tickers(): Set<string> {
+  const { state } = browserStore().getSnapshot();
+  if (state.rev !== cachedRev) {
+    cachedRev = state.rev;
+    cachedSet = new Set(state.lists[state.default_list].entries.map(e => e.ticker));
   }
   return cachedSet;
 }
 
-const SERVER_SNAPSHOT = new Set<string>();
-function getServerSnapshot(): Set<string> {
-  return SERVER_SNAPSHOT;
-}
-
-/**
- * Cross-component watchlist state.
- *
- * Each call returns the live Set of tickers + toggle helpers.  Rerenders when
- * the underlying localStorage value changes from any component on the page.
- */
 export function useWatchlist() {
-  const set = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const set = useSyncExternalStore(browserStore().subscribe, tickers, () => SERVER_SET);
+  const store = browserStore();
 
-  function toggle(ticker: string) {
-    const next = new Set(read());
-    if (next.has(ticker)) next.delete(ticker);
-    else next.add(ticker);
-    write(next);
+  /** `listingId` is passed where the caller really knows it (an identity-resolved row); a bare ticker stays UNRESOLVED. */
+  function toggle(ticker: string, listingId?: string | null) {
+    store.mutate((s, now) => {
+      const list = s.lists[s.default_list];
+      const present = list.entries.some(e => e.ticker === ticker || (listingId && e.listing_id === listingId));
+      const found = list.entries.find(e => e.ticker === ticker || (listingId && e.listing_id === listingId));
+      return present && found ? ops().removeEntry(list.id, found.ticker, found.listing_id)(s, now)
+                     : ops().addEntry(list.id, { ticker, listing_id: listingId ?? null })(s, now);
+    });
   }
-
-  function has(ticker: string) {
-    return set.has(ticker);
-  }
-
+  function has(ticker: string) { return set.has(ticker); }
   return { watchlist: set, toggle, has, size: set.size };
 }
+function ops() { return browserStore().edit; }
 
-/** Server-safe: fetch the current watchlist (client-only; empty during SSR). */
+/** Client-only; empty during SSR. */
 export function getWatchlistTickers(): string[] {
-  return [...read()];
+  return typeof window === "undefined" ? [] : [...tickers()];
 }

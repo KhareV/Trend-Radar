@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="32" time="7.007" timestamp="2026-11-06T01:24:46.845870+05:30" hostname="MacBook-Air.local"><testcase classname="tests.test_ops_recovery_p20" name="test_verified_restore_new_inactive_epoch_and_wal_snapshot" time="0.087" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[checksum]" time="0.052" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[extra]" time="0.052" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[symlink]" time="0.047" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[traversal]" time="0.047" /><testcase classname="tests.test_ops_recovery_p20" name="test_tampered_backup_rejected_without_epoch[schema]" time="0.049" /><testcase classname="tests.test_ops_recovery_p20" name="test_post_backup_rights_consent_session_deletion_and_test_kill_preserved" time="0.127" /><testcase classname="tests.test_ops_recovery_p20" name="test_newer_serving_generation_and_snapshot_preserved_together" time="0.078" /><testcase classname="tests.test_ops_recovery_p20" name="test_mixed_serving_state_rejected" time="0.056" /><testcase classname="tests.test_ops_recovery_p20" name="test_unattested_change_missing_authority_and_rollback_fail_closed" time="0.069" /><testcase classname="tests.test_ops_recovery_p20" name="test_restore_requires_quiescence_and_reconcile_interruption" time="0.045" /><testcase classname="tests.test_ops_recovery_p20" name="test_online_per_component_backup_cannot_be_cross_store_restored" time="0.050" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_restore_keeps_last_good_and_cleans_stage" time="0.050" /><testcase classname="tests.test_ops_recovery_p20" name="test_interrupted_backup_keeps_previous_generation" time="0.048" /><testcase classname="tests.test_ops_recovery_p20" name="test_signed_unsafe_member_path_still_rejected" time="0.046" /><testcase classname="tests.test_ops_recovery_p20" name="test_revocation_during_restore_aborts_before_epoch_publish" time="0.075" /><testcase classname="tests.test_ops_recovery_p20" name="test_corrupt_native_registry_checkpoint_refuses_backup" time="0.034" /><testcase classname="tests.test_ops_recovery_p20" name="test_wholly_deleted_model_kill_cannot_be_reattested[False]" time="0.029"><failure message="sqlite3.IntegrityError: append-only">setup = (&lt;app.ops.recovery.RecoveryManager object at 0x10bf3fa10&gt;, {'SQLITE_DB_PATH': PosixPath('/private/var/folders/jn/5rd8j...leted_model_kill0/workspace/monitor.sqlite'), ...}, '641050085fdad492d965dc4577953fd3f51d988b71a19f7aa3a34ec76254c647')
+retain_other_model = False
+
+    @pytest.mark.parametrize("retain_other_model", [False, True])
+    def test_wholly_deleted_model_kill_cannot_be_reattested(setup, retain_other_model):
+        mgr, paths, _ = setup
+        database = paths["TR_CANDIDATE_OPS_DB_PATH"]
+        checkpoint = database.with_suffix(".checkpoint.json")
+        store = OpsStore(create_engine(f"sqlite:///{database}", poolclass=NullPool),
+                         lambda: datetime(2026, 11, 5, tzinfo=timezone.utc), checkpoint)
+        store.upgrade()
+        if retain_other_model:
+            store.append("model_other", "KILL", "other-kill", {})
+        store.append("model_fixture", "KILL", "kill-withdrawal", {})
+        with sqlite3.connect(database) as conn:
+&gt;           conn.execute("DELETE FROM tr_cand_event WHERE model_id='model_fixture'")
+E           sqlite3.IntegrityError: append-only
+
+tests/test_ops_recovery_p20.py:296: IntegrityError</failure></testcase><testcase classname="tests.test_ops_recovery_p20" name="test_wholly_deleted_model_kill_cannot_be_reattested[True]" time="0.033"><failure message="sqlite3.IntegrityError: append-only">setup = (&lt;app.ops.recovery.RecoveryManager object at 0x10bf3e300&gt;, {'SQLITE_DB_PATH': PosixPath('/private/var/folders/jn/5rd8j...leted_model_kill1/workspace/monitor.sqlite'), ...}, 'c2d8f8af35e731fe31446b0906374974afc6557d85accb1e6c48b632e1ce4ec3')
+retain_other_model = True
+
+    @pytest.mark.parametrize("retain_other_model", [False, True])
+    def test_wholly_deleted_model_kill_cannot_be_reattested(setup, retain_other_model):
+        mgr, paths, _ = setup
+        database = paths["TR_CANDIDATE_OPS_DB_PATH"]
+        checkpoint = database.with_suffix(".checkpoint.json")
+        store = OpsStore(create_engine(f"sqlite:///{database}", poolclass=NullPool),
+                         lambda: datetime(2026, 11, 5, tzinfo=timezone.utc), checkpoint)
+        store.upgrade()
+        if retain_other_model:
+            store.append("model_other", "KILL", "other-kill", {})
+        store.append("model_fixture", "KILL", "kill-withdrawal", {})
+        with sqlite3.connect(database) as conn:
+&gt;           conn.execute("DELETE FROM tr_cand_event WHERE model_id='model_fixture'")
+E           sqlite3.IntegrityError: append-only
+
+tests/test_ops_recovery_p20.py:296: IntegrityError</failure></testcase><testcase classname="tests.test_ops_recovery_p20" name="test_concurrent_sqlite_writer_never_torn_backup" time="1.535" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_export_restores_same_pin_with_private_artifacts" time="1.503" /><testcase classname="tests.test_ops_recovery_p20" name="test_actual_p05_mixed_pin_rejected_then_newer_triple_preserved" time="1.186" /><testcase classname="tests.test_ops_providers_p20" name="test_actual_ingestion_rechecks_rights_before_retry_after_503" time="0.016" /><testcase classname="tests.test_ops_providers_p20" name="test_circuit_opens_after_bounded_retry_exhaustion_then_half_open_recovers" time="0.001" /><testcase classname="tests.test_ops_providers_p20" name="test_rate_limit_and_late_answer_never_escape_retry_budget" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_bulkhead_rejects_concurrent_excess_without_queuing" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_noncooperative_adapter_returns_typed_deadline_and_retains_worker_slot" time="0.062" /><testcase classname="tests.test_ops_providers_p20" name="test_scheduler_requires_explicit_fixture_executor" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_guard_default_deadline_is_backwards_compatible_and_finite" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_process_worker_ceiling_applies_across_distinct_guard_instances" time="0.057" /><testcase classname="tests.test_ops_providers_p20" name="test_failed_worker_start_releases_both_admission_slots" time="0.000" /><testcase classname="tests.test_ops_providers_p20" name="test_worker_scheduled_only_after_deadline_does_not_begin_callback" time="0.028" /></testsuite></testsuites>

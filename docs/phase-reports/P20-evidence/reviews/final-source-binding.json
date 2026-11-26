@@ -1,0 +1,30 @@
+[
+  {
+    "review": "security-native-sol",
+    "mismatches": [
+      "frontend/proxy.ts",
+      "frontend/local-server.mjs",
+      "frontend/next.config.js"
+    ],
+    "disposition": "Earlier frontend anchors superseded by security-frontend-final; backend anchors must match"
+  },
+  {
+    "review": "integrity-critical-final",
+    "mismatches": [],
+    "disposition": "Earlier frontend anchors superseded by security-frontend-final; backend anchors must match"
+  },
+  {
+    "review": "ux-fallback-sol6",
+    "mismatches": [
+      "frontend/proxy.ts",
+      "frontend/local-server.mjs",
+      "frontend/next.config.js"
+    ],
+    "disposition": "Earlier frontend anchors superseded by security-frontend-final; backend anchors must match"
+  },
+  {
+    "review": "security-frontend-final",
+    "mismatches": [],
+    "disposition": "Final frontend anchors"
+  }
+]

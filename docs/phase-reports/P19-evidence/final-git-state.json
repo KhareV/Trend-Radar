@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-05T10:30:05.016813+00:00",
+  "head": "3978dbb79118e08760a55ebfcd6629fb3af69bbb",
+  "branch": "main",
+  "tracked_modified": 37,
+  "untracked": 765,
+  "staged": 0,
+  "git_diff_check": "PASS",
+  "prohibitions_observed": "No reset/clean/stash/revert/discard/commit/push/deploy/provideractivation/productionmigration/scan/notification/trade; all existing uncommitted work preserved.",
+  "initial_P18_recovery": {
+    "tracked_modified": 37,
+    "untracked": 533
+  },
+  "P19_preflight": {
+    "tracked_modified": 37,
+    "untracked": 588
+  }
+}

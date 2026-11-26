@@ -107,7 +107,7 @@ def export_static_snapshot(engine) -> None:
     log.info("Exporting static snapshot to %s", out_dir)
 
     # Leaderboard: full unfiltered list so the frontend can filter/sort offline.
-    leaderboard = build_leaderboard_payload(engine, limit=500)
+    leaderboard = build_leaderboard_payload(engine, limit=100_000)      # the full universe (the original cap of 500 hid stocks of a 504-security universe)
     _write_json(out_dir / "leaderboard.json", leaderboard)
 
     _write_json(out_dir / "sectors.json", get_sectors(engine))
@@ -116,6 +116,12 @@ def export_static_snapshot(engine) -> None:
     # is_stale from last_completed_at at read time.
     status = build_status_payload(engine, is_running=False)
     status["exported_at"] = datetime.utcnow().isoformat() + "Z"
+    from app.database import get_scan_members
+    members = get_scan_members(engine)
+    if members:                                                  # additive: the original status fields are unchanged
+        from collections import Counter
+        status["accounting"] = {"universe": len(members), "dispositions": dict(Counter(d for d, _ in members.values())),
+                                "not_scored": {t: {"disposition": d, "reason": r} for t, (d, r) in sorted(members.items()) if d != "SCORED"}}
     _write_json(out_dir / "status.json", status)
 
     # Per-stock payloads (detail + chart) — the bulk of the export.

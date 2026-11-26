@@ -1,0 +1,45 @@
+{
+ "phase": "P17",
+ "status": "OWNER_ACCEPTED",
+ "scope": "verified technical/synthetic-fixture scope only",
+ "recorded_at_utc": "2026-11-03T20:56:23.903752+00:00",
+ "authority": "owner's conditional authorization in the 4 Nov 2026 migration instruction: record P17 acceptance only after a successful final check",
+ "evidence": {
+  "ledger_files_hash_check": "45/45 implementation files match docs/phase-reports/P17-evidence/implementation-files.json",
+  "full_backend_unmodified_tree": "1700 passed (860.73s)",
+  "full_backend_repaired_tree": "1708 passed (669.90s)",
+  "focused_after_final_repair": "P17+P16 lifecycle+P04 golden 186 passed",
+  "earlier_focused_repaired_tree": "556 passed: P17 119 + P16 274 + P15 153 + P04 golden 10",
+  "frontend_unit": "150 passed",
+  "lint": "pass",
+  "typecheck": "pass",
+  "p17_chrome": "25 passed",
+  "p17_live_full_stack": "1 passed (rerun on the final repaired backend)"
+ },
+ "new_defects_found_by_acceptance_audit_and_repaired": [
+  "syndicated-duplicate representative chosen after the EXCLUDE confounder filter (clean later copy replaced a confounded first report)",
+  "a story's own syndicated copies counted as confounders of its representative (estimation overlap, macro shock)",
+  "participants of one canonical multi-issuer event flagged each other as confounders",
+  "corporate action whose ex-date lies inside the window on no session was silently ignored (now refuses; SYMBOL exempt; RIGHTS/MERGER refuse)",
+  "symbol-change action with textual terms crashed total_return",
+  "TEST record not bound to SELECTION (result substitution): now bound by selection hash, trial id, segment, prior exposure; reproduce typed",
+  "CSV export turned negative numbers into text and mishandled leading-whitespace formulas"
+ ],
+ "regression_file": "backend/tests/test_event_study_acceptance_p17.py (16 cases)",
+ "independent_reviews": "three read-only tr-quant-auditor/tr-security-auditor rounds (Claude Code subagents, configured Sonnet); each found issues that were repaired and rechecked; prior Codex Sol High verdicts retained as recorded; Astra remains INCOMPLETE, never PASS",
+ "residual_not_defects": [
+  "registry has no signature: a code-level forger who knows the manifest can build a self-consistent record (existing trust boundary)",
+  "P11 global source_history_hash invalidates every locked study on any P11 change (fails closed)",
+  "no authentication (RB-P17-01)",
+  "cohort building uses events known by cohort_as_of before the search ceiling (event existence only)"
+ ],
+ "still_blocked": [
+  "licensed historical data (RB-P15-01)",
+  "source redistribution",
+  "real-world inference",
+  "public release",
+  "authentication/tenant isolation (RB-P17-01)",
+  "production activation",
+  "human and empirical validation"
+ ]
+}
