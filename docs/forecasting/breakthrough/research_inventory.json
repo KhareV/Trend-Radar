@@ -1,6 +1,6 @@
 {
  "schema": "TR_RESEARCH_INVENTORY_V2",
- "as_of": "2026-11-26 (free-data run)",
+ "as_of": "2026-11-26 (principal quant-ML run)",
  "rows": [
   {
    "family": "Matured median vs zero",
@@ -226,6 +226,33 @@
    "result": "registered; no outcome",
    "status": "PROSPECTIVE RECORD",
    "reopen_condition": "evaluation after 156 counted origins"
+  },
+  {
+   "family": "CPEER_A1 correlation peer groups",
+   "receipt": "breakthrough/CPEER_A1_20261126.md",
+   "target": "rank IC increment over OPT comparator",
+   "sample": "407 v2 origins",
+   "result": "CPEER_MOM -0.0056 [-0.0126,+0.0029] upper 0.0018; CPEER_REL -0.0037; planted 0.15 recovered +0.032",
+   "status": "TESTED FUTILE",
+   "reopen_condition": "dated economic-link data (customer-supplier, shared analysts) with first-seen dates"
+  },
+  {
+   "family": "Screens H/G/C/A (26 Nov)",
+   "receipt": "breakthrough/SCREENS_20261126.md",
+   "target": "net-of-cost book; regime; concentrated IC; H1-H5",
+   "sample": "407 v2 origins (outcome-blind / placebo / hindsight)",
+   "result": "H MDE 0.63 pp vs expected +0.06; G 4 episodes; C results-window IC 0.37 needed; A breakeven IC 0.054-0.093",
+   "status": "STOPPED BEFORE FIT",
+   "reopen_condition": "see SCREENS_20261126.md per screen"
+  },
+  {
+   "family": "Insider feed (corporates-pit-gg)",
+   "receipt": "breakthrough/SCREENS_20261126.md",
+   "target": "data repair (no outcome)",
+   "sample": "May-Nov 2026 filings",
+   "result": "feed moved, not dead; XBRL parser + equivalence test",
+   "status": "DATA REPAIR (store only; STACK_FWD_v1 unchanged by owner decision)",
+   "reopen_condition": "owner decision on v1 consumption"
   }
  ],
  "version_note": "v1 (19 families, cycle 1) is preserved as research_inventory_v1_cycle1_20261125.json; v2 adds SLB_A1 and the rating census (21 rows); 22nd row SLB_FEE_A1 added in the evening continuation"
