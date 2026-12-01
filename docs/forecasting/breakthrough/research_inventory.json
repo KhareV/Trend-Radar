@@ -1,6 +1,6 @@
 {
  "schema": "TR_RESEARCH_INVENTORY_V2",
- "as_of": "2026-11-26T22:55+05:30",
+ "as_of": "2026-12-02T01:45+05:30",
  "rows": [
   {
    "family": "Matured median vs zero",
@@ -358,9 +358,9 @@
    "receipt": "breakthrough/TRADE_STRUCTURE_20261126.md",
    "target": "H20 v2 rank IC vs STACK (and vs C)",
    "sample": "407 exposed origins",
-   "result": "gates 1/2/4 pass (ats_chg21 R2 0.52 on A1); protocol 5bfea7b5 frozen",
-   "status": "READY, NOT RUN (not before 2026-11-30 06:30 IST)",
-   "reopen_condition": "scheduled run"
+   "result": "TRADE_STACK-STACK -0.0030 [-0.0092,+0.0020] upper 0.0012; TRADE_C-C +0.0013 [-0.0034,+0.0059] upper 0.0052; placebo +0.0008",
+   "status": "FUTILE (EXPLORATORY_HISTORICAL; protocol 5bfea7b5, run 2 Dec 2026)",
+   "reopen_condition": "different microstructure source (order book / ticks) only"
   },
   {
    "family": "Overnight / intraday decomposition",

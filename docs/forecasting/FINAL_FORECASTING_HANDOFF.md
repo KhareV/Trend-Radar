@@ -528,6 +528,25 @@ Evidence: `private-data/research/confirm-repair-20261123/` (scripts, outputs, re
 - **Next:**
   1. The Friday run.
   2. Then, Monday after 06:30 IST: `backend/.venv312/bin/python tools/personal/trade_structure_a1.py run`, about 20 minutes, if backup capacity is in place.
+
+**Checkpoint, 2 Dec 2026 01:20 IST: the week of origin 2026-11-27 was NOT issued (count-only check; no outcome read).**
+- **DIST_RISK_v1:** the operations receipt shows 2026-11-27 **ABSTAINED**.
+  - The scheduled refresh started at 18:30 IST and ended at 18:32 with outcome FAILED. Its prices step reported "the scan did not complete", and every later step was SKIPPED.
+  - The scan finished but scored only **472 of 500** real securities (94.4%), below the 95% guard.
+  - The shortfall is 24 INSUFFICIENT_HISTORY names forming one contiguous alphabetical block (LICI … RVNL), each with exactly 11 valid closes, plus 3 with no usable close. That is the signature of one truncated provider batch; every ticker has a 27 Nov row.
+  - No manual retry (`./trendradar refresh --yes-contact-yahoo`) ran before the Mon 30 Nov 06:30 IST latest start.
+- **The four manual studies** (`range_iv_shadow`, `stack_fwd`, `rev_fwd`, `stack_fwd_v2`) have no 2026-11-27 record. Counted origins are still 0 for each.
+- **Recovery:** the week is lost. Nothing is backdated.
+- **Next opportunity:** Fri 4 Dec 18:30 IST (PENDING).
+- **Proposal (owner decision; scheduler not changed):** let the scheduled job retry the refresh a bounded number of times inside the window when prices fail the coverage guard. Otherwise a person must re-run it before Monday 06:30.
+
+**Checkpoint, 2 Dec 2026 01:45 IST: row 31, TRADE_STRUCTURE_A1, run once: FUTILE.**
+- Protocol `5bfea7b5…`.
+- Primary: TRADE_STACK − STACK −0.0030 [−0.0092, +0.0020], upper 0.0012.
+- Secondary: TRADE_C − C +0.0013 [−0.0034, +0.0059], upper 0.0052.
+- Placebo +0.0008, passes.
+- Receipt: `breakthrough/TRADE_STRUCTURE_20261126.md`.
+- **Next:** the Friday 4 Dec operations.
 - **Unchanged:** contracts, journals, scheduler and product.
 - **Next:** stop until the natural Friday run.
 

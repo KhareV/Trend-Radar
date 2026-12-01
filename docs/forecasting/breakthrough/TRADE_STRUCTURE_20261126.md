@@ -94,3 +94,32 @@ Census of all 4,810 held bhavcopy files (`trade-structure-a1/census_files.csv`):
 - **SEBI/NSE research-data channel.** The December 2024 circular allows up to 2 GB a year free for eligible researchers. It needs an academic project through VIT and the supervisor, and the owner's eligibility check. Nothing was requested.
 - **Trade-wise FPI records.** SEBI publishes them with a six-month delay, so they cannot drive a contemporaneous predictor. Parked. Nothing was downloaded.
 - **CDSL fortnightly sector FPI flows.** The first-publication clock is unverified. Not started.
+
+
+## Gate 5 result (run 2 Dec 2026, 01:16 IST, after the not-before date; one run): FUTILE
+
+**Run details:**
+- **Freeze:** protocol `5bfea7b5…`, script `8c34eab6…`. Both were verified at run time, together with the input and A1-artifact hashes.
+- **Outputs:** results.json `47b9cb13…`, predictions.csv.gz `657e75e4…`.
+- **Sample:** 407 exposed origins. Inference uses the ADR-FC-02 conservative p and a 26-origin block bootstrap.
+
+| Score | IC | 95% CI |
+|---|---|---|
+| STACK (incumbent) | 0.0518 | [0.027, 0.082] |
+| TRADE_STACK (A1 objective + trade family) | 0.0488 | [0.022, 0.081] |
+| C (rank objective, raw average) | 0.0620 | [0.036, 0.091] |
+| TRADE_C (rank objective + trade family) | 0.0633 | [0.037, 0.094] |
+| Placebo (trade features permuted within origin, A1 objective) | 0.0526 | [0.027, 0.083] |
+
+| Comparison | Gain | 95% CI | Holm p | One-sided upper | Positive origins / years | Decision |
+|---|---|---|---|---|---|---|
+| **Primary** TRADE_STACK − STACK | −0.0030 | [−0.0092, +0.0020] | 0.90 | 0.0012 | 45% / 3 of 8 | **FUTILE** |
+| Secondary TRADE_C − C | +0.0013 | [−0.0034, +0.0059] | 0.68 | 0.0052 | 53% / 5 of 8 | **FUTILE** |
+
+**Placebo control:** +0.0008 [−0.0038, +0.0039], passes.
+
+**Reading:** trade-count and average-trade-size information is new relative to A1 (Gate 4: about 48% of the size change is unexplained). Even so, it adds no ranking information on these origins, under either training objective. Every upper bound is below the 0.010 margin.
+
+**Unchanged:** the overnight/intraday decomposition (stopped at Gate 4), and C as an exploratory comparator with no promotion.
+
+**Reopen condition:** none for this family. A different microstructure source (order-book or tick data through the academic channel) would be a new mechanism, not a rerun.
